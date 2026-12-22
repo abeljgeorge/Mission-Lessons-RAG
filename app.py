@@ -77,11 +77,13 @@ def show_workflow(trace):
         if "retrieve" in steps:
             r = steps["retrieve"]
             st.markdown(
-                f"**2. Search the index**: the {r['top_k']} closest of {r['index_size']} chunks, {r['seconds']}s "
-                "(lower distance = closer match)"
+                f"**2. Search the index**: the {r['top_k']} best of {r['index_size']} chunks by meaning and "
+                f"keywords combined, {r['seconds']}s (distance: lower = closer in meaning)"
             )
             for n, hit in enumerate(r["hits"], 1):
-                st.markdown(f"{n}. *{hit['source']}*, distance {hit['distance']}")
+                page = f", page {hit['page']}" if hit.get("page") else ""
+                ranks = f"meaning rank {hit.get('meaning_rank')}, keyword rank {hit.get('keyword_rank') or '-'}"
+                st.markdown(f"{n}. *{hit['source']}{page}*, distance {hit['distance']} ({ranks})")
                 st.text(hit["text"])
         if "generate" in steps:
             g = steps["generate"]

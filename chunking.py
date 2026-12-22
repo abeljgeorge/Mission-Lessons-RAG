@@ -53,6 +53,11 @@ def _split(text, separators, chunk_size):
     separator = separators[0] if separators else ""
     remaining_separators = separators[1:]
     parts = text.split(separator) if separator else list(text)
+    if separator == ". ":
+        # Keep each sentence's full stop. Otherwise a sentence that ends a chunk
+        # loses it, because the separator is only put back between parts.
+        parts = [p + "." for p in parts[:-1]] + parts[-1:]
+        separator = " "
 
     chunks = []
     current = ""
@@ -77,7 +82,8 @@ def _split(text, separators, chunk_size):
 
 
 def _add_overlap(chunks, chunk_overlap):
-    if not chunks:
+    # chunk_overlap 0 must mean no overlap: chunks[i - 1][-0:] would be the whole chunk.
+    if not chunks or chunk_overlap <= 0:
         return chunks
 
     overlapped = [chunks[0]]

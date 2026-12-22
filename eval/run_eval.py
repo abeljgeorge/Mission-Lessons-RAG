@@ -19,6 +19,8 @@ import time
 import unicodedata
 from collections import Counter, defaultdict
 
+DECLINE_PHRASE = "couldn't find that in the reports"
+
 EVAL_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(EVAL_DIR)
 
@@ -57,20 +59,25 @@ def save_json(path, data):
 
 
 def report_index(collection):
-    sources = Counter(m["source"] for m in collection.get(include=["metadatas"])["metadatas"])
-    print(f"Index: {collection.count()} chunks from {len(sources)} document(s)")
-    for name, n in sources.items():
-        print(f"  - {name}: {n} chunks")
-    if len(sources) < len(REPORTS):
-        print(
-            f"WARNING: expected {len(REPORTS)} reports. The index is stale; "
-            "rebuild it with `python ingest.py`."
-        )
+    reports = Counter(m["report"] for m in collection.get(include=["metadatas"])["metadatas"])
+    print(f"Index: {collection.count()} chunks from {len(reports)} report(s)")
+    for report_id, n in reports.items():
+        print(f"  - {report_id}: {n} chunks")
+    missing = [r["id"] for r in REPORTS if r["id"] not in reports]
+    if missing:
+        print(f"Not indexed yet: {', '.join(missing)}. Questions about them will miss; run `python ingest.py`.")
     print()
 
 
+def declined(answer):
+    """True if the answer is the app's decline message."""
+    return DECLINE_PHRASE in normalize(answer or "")
+
+
 def summarize(results):
-    by_cat = defaultdict(lambda: {"n": 0, "retrieval_ok": 0, "with_evidence": 0, "errors": 0})
+    """Search is scored here. Answers are graded by reading results.json (see docs/BUILD_LOG.md)."""
+    by_cat = defaultdict(lambda: {"n": 0, "retrieval_ok": 0, "with_evidence": 0, "page_ok": 0, "with_pages": 0,
+                                  "decline_ok": 0, "should_decline": 0, "errors": 0})
     for r in results.values():
         s = by_cat[r["category"]]
         s["n"] += 1
@@ -80,11 +87,22 @@ def summarize(results):
             s["with_evidence"] += 1
             if r.get("evidence_all_retrieved"):
                 s["retrieval_ok"] += 1
+        if r.get("pages"):
+            s["with_pages"] += 1
+            if r.get("page_retrieved"):
+                s["page_ok"] += 1
+        if r.get("expect") == "decline":
+            s["should_decline"] += 1
+            if r.get("declined"):
+                s["decline_ok"] += 1
 
-    print("\nCategory        Questions  Evidence retrieved  Errors")
+    def frac(a, b):
+        return f"{a}/{b}" if b else "n/a"
+
+    print("\nCategory   Questions  Evidence found  Right page found  Declined  Errors")
     for cat, s in sorted(by_cat.items()):
-        recall = f"{s['retrieval_ok']}/{s['with_evidence']}" if s["with_evidence"] else "n/a"
-        print(f"{cat:<15} {s['n']:>9}  {recall:>18}  {s['errors']:>6}")
+        print(f"{cat:<10} {s['n']:>9}  {frac(s['retrieval_ok'], s['with_evidence']):>14}  "
+              f"{frac(s['page_ok'], s['with_pages']):>16}  {frac(s['decline_ok'], s['should_decline']):>8}  {s['errors']:>6}")
 
 
 def main():
@@ -106,19 +124,28 @@ def main():
 
     for i, q in enumerate(todo, 1):
         print(f"[{i}/{len(todo)}] {q['id']} ({q['category']}): {q['question']}")
-        record = {**q, "answer": None, "retrieved_chunks": [], "evidence_hits": {}, "evidence_all_retrieved": None, "model": None, "error": None}
+        record = {**q, "answer": None, "retrieved_chunks": [], "retrieved_pages": [], "evidence_hits": {},
+                  "evidence_all_retrieved": None, "page_retrieved": None, "declined": None, "model": None, "error": None}
         quota_exhausted = False
         try:
-            answer, chunks, model = answer_query(collection, q["question"])
+            trace = []
+            answer, chunks, model = answer_query(collection, q["question"], trace=trace)
             hits = evidence_hits(q["evidence"], chunks)
+            search = next((t for t in trace if t["step"] == "retrieve"), {"hits": []})
+            pages = [[h["report"], h["page"]] for h in search["hits"]]
             record.update(
                 answer=answer,
                 model=model,
                 retrieved_chunks=chunks,
+                retrieved_pages=pages,
+                distances=[h["distance"] for h in search["hits"]],
                 evidence_hits=hits,
                 evidence_all_retrieved=all(hits.values()) if hits else None,
+                page_retrieved=any(r == q["report"] and p in q["pages"] for r, p in pages) if q.get("pages") else None,
+                declined=declined(answer),
             )
             print(f"    [{model}] -> {answer.strip()[:160]}")
+            print(f"    pages: {[p for _, p in pages]}, declined: {record['declined']}")
             if hits:
                 print(f"    evidence retrieved: {sum(hits.values())}/{len(hits)}")
         except Exception as e:  # record and keep going; a rerun retries it

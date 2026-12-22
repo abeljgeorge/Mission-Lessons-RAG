@@ -12,4 +12,6 @@ __pycache__/
 # Unanswered-question log when running locally (D-011)
 logs/
 
-# chroma_db/ is intentionally tracked: the deployed app reads the pre-built index.
+# The index is rebuilt with `python ingest.py` from data/. It's committed only at deploy time
+# (stage 7), so each rebuild doesn't add another 6 MB binary to git history (D-027).
+chroma_db/

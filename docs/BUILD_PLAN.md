@@ -24,8 +24,8 @@ The repo is a copy of RAG Policy Assistant. What it has, and what has to change:
 | Stage | Result | Test to pass | Status |
 | --- | --- | --- | --- |
 | 0. Foundations | Clean project, renamed, docs in place, first commit | App starts; old BAKA and Drive code gone | **Done** 2026-12-22 |
-| 1. Mars Climate Orbiter text | MCO report indexed with page numbers | MCO typed tests (1–5, 12, 14) | Next |
-| 2. Apollo 13 text | Chapters 4 and 5 indexed, with PDF page numbers | Apollo 13 typed tests (6–10, 13) | Not started |
+| 1. Mars Climate Orbiter text | MCO report indexed with page numbers | MCO typed tests (1–5, 12, 14) | **Done** 2026-12-22: 7 of 7 |
+| 2. Apollo 13 text | Chapters 4 and 5 indexed, with PDF page numbers | Apollo 13 typed tests (6–10, 13) | Next |
 | 3. Citations and declining | Every answer cites report and page; weak evidence gets no answer | All 14 typed tests; page references 9 in 10 | Not started |
 | 4. Galaxy UI | Start screen, answer view, follow-ups, Surprise me | Manual walkthrough against both mockups | Not started |
 | 5. Figures | Reviewed figure descriptions in the index; figures shown with answers | Figure questions return the right figure | Not started |
@@ -64,13 +64,16 @@ Tasks:
 
 Tasks:
 
-- [ ] Write `ingest.py`. It reads `Mars Orbiter Mishap.pdf` page by page and stores per page: report, PDF page number, printed page number, text.
-- [ ] Answers cite PDF page numbers (D-005). Store the printed page too, and check how the two relate on every page.
-- [ ] Chunk within each page. Metadata on every chunk: `report`, `mission`, `pdf_page`, `printed_page`, `section`, `kind=text`.
-- [ ] Build the index with `python ingest.py`. Keep it rebuildable from scratch.
-- [ ] Open the PDF and confirm the page for tests 1–5. Fix the references in the test set if they're wrong, and record the fix.
-- [ ] Write `eval/questions.json` with tests 1–5, 12 and 14, including evidence snippets copied from the page.
-- [ ] Update `run_eval.py`: new question file, reports instead of Drive documents, page-hit check.
+- [x] Write `ingest.py`. It reads `Mars Orbiter Mishap.pdf` page by page and stores per page: report, PDF page number, printed page number, text.
+- [x] Answers cite PDF page numbers (D-005). Store the printed page too, and check how the two relate on every page. Result: the same on every numbered page (2–48); page 1 has no number.
+- [x] Chunk within each page. Metadata on every chunk: `report`, `mission`, `pdf_page`, `printed_page`, `section`, `kind=text`.
+- [x] Build the index with `python ingest.py`. Keep it rebuildable from scratch. 277 chunks; resumes after a quota stop (D-026).
+- [x] Open the PDF and confirm the page for tests 1–5. Fix the references in the test set if they're wrong, and record the fix.
+- [x] Write `eval/questions.json` with tests 1–5, 12 and 14, including evidence snippets copied from the page.
+- [x] Update `run_eval.py`: new question file, reports instead of Drive documents, page-hit check.
+
+- [x] Added hybrid search (meaning + keywords) after test 2 failed on search (D-024).
+- [x] Timeouts and overload fallback after Gemini 503/504 errors (D-025).
 
 **Exit test:** for tests 1–5, the evidence is retrieved and the answer is correct. Test 12 is declined. Test 14 is refused. (Citations come in stage 3, so the answer text isn't checked for pages yet.)
 
