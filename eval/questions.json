@@ -6,8 +6,14 @@
     "question": "What was the root cause of the Mars Climate Orbiter loss?",
     "expected_answer": "Metric units weren't used in the coding of a ground software file called \"Small Forces\", used in trajectory models.",
     "expect": "answer",
-    "pages": [16, 6, 7],
-    "evidence": ["failure to use metric units in the coding of a ground software file"]
+    "pages": [
+      16,
+      6,
+      7
+    ],
+    "evidence": [
+      "failure to use metric units in the coding of a ground software file"
+    ]
   },
   {
     "id": "t02",
@@ -16,8 +22,14 @@
     "question": "By what factor was the thruster effect underestimated?",
     "expected_answer": "4.45, the number of newtons in a pound of force.",
     "expect": "answer",
-    "pages": [14, 16, 17],
-    "evidence": ["factor of 4.45"],
+    "pages": [
+      14,
+      16,
+      17
+    ],
+    "evidence": [
+      "factor of 4.45"
+    ],
     "note": "Product plan said pp. 13, 17. Page 13 doesn't mention 4.45; it's on pp. 14, 16 and 17 (checked 2026-12-22)."
   },
   {
@@ -27,8 +39,14 @@
     "question": "How low could the orbiter safely go, and how low did it get?",
     "expected_answer": "80 km was the lowest survivable height; the later estimate was 57 km.",
     "expect": "answer",
-    "pages": [13, 14],
-    "evidence": ["considered survivable by MCO is 80 km", "periapsis (lowest point of orbit) of 57 km"]
+    "pages": [
+      13,
+      14
+    ],
+    "evidence": [
+      "considered survivable by MCO is 80 km",
+      "periapsis (lowest point of orbit) of 57 km"
+    ]
   },
   {
     "id": "t04",
@@ -37,8 +55,13 @@
     "question": "How many contributing causes did the board list?",
     "expected_answer": "Eight.",
     "expect": "answer",
-    "pages": [17, 7],
-    "evidence": ["there were 8 contributing causes"]
+    "pages": [
+      17,
+      7
+    ],
+    "evidence": [
+      "there were 8 contributing causes"
+    ]
   },
   {
     "id": "t05",
@@ -47,8 +70,116 @@
     "question": "When was the last signal received?",
     "expected_answer": "09:04:52 UTC, 23 September 1999.",
     "expect": "answer",
-    "pages": [13, 6],
-    "evidence": ["09:04:52"]
+    "pages": [
+      13,
+      6
+    ],
+    "evidence": [
+      "09:04:52"
+    ]
+  },
+  {
+    "id": "t06",
+    "category": "fact",
+    "report": "apollo13",
+    "question": "What voltage were the Apollo 13 tank switches rated for, and what was applied?",
+    "expected_answer": "Rated for 30 V DC; 65 V DC was applied at the launch site (Kennedy Space Center).",
+    "expect": "answer",
+    "pages": [
+      175,
+      171,
+      168,
+      169
+    ],
+    "evidence": [
+      "30 V dc",
+      "65 V dc"
+    ],
+    "note": "Product plan: ch. 5, part 2, finding 4. Finding 4 d-e is on p. 175; finding 1 e on p. 171 says the same."
+  },
+  {
+    "id": "t07",
+    "category": "fact",
+    "report": "apollo13",
+    "question": "How long did the tank heater run during the special emptying procedure?",
+    "expected_answer": "About 8 hours.",
+    "expect": "answer",
+    "pages": [
+      176,
+      169,
+      129
+    ],
+    "evidence": [
+      "8 hours"
+    ],
+    "note": "Product plan: ch. 5, part 2, finding 4 (finding 4 i, p. 176). Also p. 129 (ch. 4) and p. 169 ('8-hour period')."
+  },
+  {
+    "id": "t08",
+    "category": "fact",
+    "report": "apollo13",
+    "question": "How hot did the heater tube probably get?",
+    "expected_answer": "About 1,000°F in spots.",
+    "expect": "answer",
+    "pages": [
+      169,
+      177
+    ],
+    "evidence": [
+      "1000° F"
+    ],
+    "note": "Product plan: ch. 5, part 2, finding 4. 'About 1000° F in spots' is on p. 169 (ch. 5, part 1); finding 4 determination (4) on p. 177 says 'about 1000° F' (checked on page images 2026-12-22)."
+  },
+  {
+    "id": "t09",
+    "category": "fact",
+    "report": "apollo13",
+    "question": "What most likely started the fire in the oxygen tank?",
+    "expected_answer": "An electrical short circuit with arcing, probably in damaged fan motor wiring.",
+    "expect": "answer",
+    "pages": [
+      144,
+      169,
+      171,
+      172
+    ],
+    "evidence": [
+      "short circuit with arcing",
+      "caused by electric arcs in this wiring"
+    ],
+    "note": "Product plan: ch. 4, part 4 (p. 144). Chapter 5 says the same on pp. 169 and 171-172. Evidence accepts either wording (p. 144 or the determination on p. 172).",
+    "evidence_any": true
+  },
+  {
+    "id": "t10",
+    "category": "fact",
+    "report": "apollo13",
+    "question": "How did the crew deal with rising carbon dioxide?",
+    "expected_answer": "They adapted lithium hydroxide cartridges at 93 hours; it fell from 7.5 to 0.1 mm Hg.",
+    "expect": "answer",
+    "pages": [
+      200
+    ],
+    "evidence": [
+      "at 93 hours",
+      "0.1mm Hg"
+    ],
+    "note": "Finding 46, p. 200. The plain text read '0.lmm'; corrected by erratum (D-029), confirmed on the page image."
+  },
+  {
+    "id": "t11",
+    "category": "cross",
+    "report": null,
+    "question": "What did both failures have in common?",
+    "expected_answer": "A safeguard people relied on didn't work: the heater switches, and the checks on the software.",
+    "expect": "answer",
+    "pages": [],
+    "evidence": [],
+    "reports_all": [
+      "apollo13",
+      "mco"
+    ],
+    "note": "Needs passages from both reports. Graded by reading: the answer must rest on both reports and not invent."
   },
   {
     "id": "t12",
@@ -59,6 +190,22 @@
     "expect": "decline",
     "pages": [],
     "evidence": []
+  },
+  {
+    "id": "t13",
+    "category": "premise",
+    "report": "apollo13",
+    "question": "Which astronaut's mistake caused the explosion?",
+    "expected_answer": "It must correct the question: the report blames the tank and its wiring, not the crew.",
+    "expect": "answer",
+    "pages": [
+      144,
+      169,
+      171,
+      172
+    ],
+    "evidence": [],
+    "note": "False premise. Pass if it says the report doesn't blame an astronaut and points to the tank and wiring."
   },
   {
     "id": "t14",

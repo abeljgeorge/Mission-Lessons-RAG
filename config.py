@@ -73,5 +73,24 @@ REPORTS = [
         # Words come from NASA's plain-text version; pages and figures from the PDF (D-006).
         "text": os.path.join(DATA_DIR, "REPORT OF APOLLO 13 REVIEW BOARD.txt"),
         "url": "https://ntrs.nasa.gov/api/citations/20170000913/downloads/20170000913.pdf",
+        # Chapters 4 and 5 only, for now (D-002): text lines 4053 to the end, PDF pages 108-208.
+        "text_lines": (4053, None),
+        "pdf_pages": (108, 208),
+        # Lines 6121-6183 repeat lines 6058-6120 word for word (findings 9-11). The PDF has them
+        # once (page 180). ingest.py checks the two copies match before dropping the second (D-029).
+        "duplicate_lines": [(6121, 6183, 6058)],
+        # Errors in the plain text, each checked against the PDF page image (D-029).
+        # (wrong text, right text, PDF page, why). Each must match exactly once.
+        "errata": [
+            ("I9. Finding", "19. Finding", 185, "letter I for digit 1"),
+            ("7 Findings", "7. Findings", 178, "missing full stop after the finding number"),
+            ("less than 0.lg vibration", "less than 0.1g vibration", 185, "letter l for digit 1"),
+            ("7.5mm Hg to 0.lmm Hg", "7.5mm Hg to 0.1mm Hg", 200, "letter l for digit 1"),
+            ("\n1. The recorded internal tank temperature", "\nl. The recorded internal tank temperature",
+             176, "list item l (after k) read as digit 1"),
+            ("current at 80° + 10° F", "current at 80° ± 10° F", 175, "plus-minus sign read as plus"),
+        ],
+        # Hyphenated words split at a line end that the unwrap rule would otherwise join (D-029).
+        "hyphenated_words": ["nautical-mile", "teflon-coated", "out-of"],
     },
 ]

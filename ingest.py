@@ -77,11 +77,177 @@ def check_sections(report, pages):
             raise ValueError(f"{report['id']}: heading {heading!r} not found on PDF page {start}")
 
 
+# --- Reports whose words come from a plain-text version (Apollo 13, D-006 and D-029) ---
+
+
+def read_text_lines(report):
+    """The plain text's lines for the chapters in scope, with duplicates dropped and errata applied."""
+    with open(report["text"], encoding="utf-8-sig") as f:
+        lines = f.read().splitlines()
+
+    first, last = report["text_lines"]
+    keep = [True] * len(lines)
+    for dup_start, dup_end, original_start in report.get("duplicate_lines", []):
+        n = dup_end - dup_start + 1
+        copy = [l.rstrip() for l in lines[dup_start - 1 : dup_end]]
+        original = [l.rstrip() for l in lines[original_start - 1 : original_start - 1 + n]]
+        if copy != original:
+            raise ValueError(f"{report['id']}: lines {dup_start}-{dup_end} no longer repeat lines from {original_start}")
+        for i in range(dup_start - 1, dup_end):
+            keep[i] = False
+
+    end = last if last is not None else len(lines)
+    text = "\n".join(l for i, l in enumerate(lines[first - 1 : end], first - 1) if keep[i])
+    # Every U+FFFD in this text is a lost degree sign ("-297\ufffd F").
+    text = text.replace("\ufffd", "°")
+    for wrong, right, page, why in report.get("errata", []):
+        if text.count(wrong) != 1:
+            raise ValueError(f"{report['id']}: erratum {wrong!r} (p. {page}, {why}) found {text.count(wrong)} times")
+        text = text.replace(wrong, right)
+    return text
+
+
+def unwrap(paragraph, vocabulary):
+    """Join a paragraph's lines, deciding what a hyphen at a line end was:
+    - a split word if the joined word is in the report ("acci-/dent" -> "accident");
+    - a real hyphen if the hyphenated form is in the report, or both halves are words and
+      the joined one isn't ("Earth-/return" -> "Earth-return");
+    - otherwise a split word ("thermo-/static" -> "thermostatic")."""
+    def join(m):
+        left, right = m.group(1), m.group(2)
+        joined, hyphenated = (left + right).lower(), f"{left}-{right}".lower()
+        if joined in vocabulary:
+            return left + right
+        # Halves of 3 letters or fewer are often fragments that happen to be abbreviations ("typ-/ical").
+        both_words = len(left) > 3 and left.lower() in vocabulary and right.lower() in vocabulary
+        if hyphenated in vocabulary or both_words:
+            return f"{left}-{right}"
+        return left + right
+
+    paragraph = re.sub(r"(\w+)-[ \t]*\n[ \t]*(\w+)", join, paragraph)
+    return re.sub(r"\s+", " ", paragraph).strip()
+
+
+def shingles(text, n=3):
+    words = re.findall(r"[a-z0-9]+", text.lower())
+    return {tuple(words[i : i + n]) for i in range(len(words) - n + 1)}
+
+
+def align_to_pages(paragraphs, page_texts):
+    """Give each paragraph the PDF page whose scanned text shares most of its 3-word sequences.
+
+    Pages may only stay the same or go up, because the plain text follows the PDF's order.
+    Without that rule, timeline entries that appear in both Table 4-II (pp. 138-142) and the
+    Part 4 summary (pp. 143-146) match the wrong copy. Solved by dynamic programming:
+    the best total match with page numbers never decreasing. Paragraphs that match nothing
+    (headings like "Determinations", or "ASSESSMENT" scanned as "ASSESSmNT") take the page
+    of the next paragraph that does match, since a heading starts what follows it.
+
+    Returns [(page, score)] where score is the share of the paragraph's sequences found on that page.
+    """
+    page_numbers = sorted(page_texts)
+    page_grams = [shingles(page_texts[p]) for p in page_numbers]
+    para_grams = [shingles(p) for p in paragraphs]
+    scores = [[len(g & pg) / len(g) if g else 0.0 for pg in page_grams] for g in para_grams]
+
+    n_pages = len(page_numbers)
+    best = [0.0] * n_pages  # best total so far, ending on page j
+    back = []
+    for row in scores:
+        running, running_j, choice, new = -1.0, 0, [], []
+        for j in range(n_pages):
+            if best[j] > running:
+                running, running_j = best[j], j
+            new.append(running + row[j])
+            choice.append(running_j)
+        best = new
+        back.append(choice)
+    j = max(range(n_pages), key=lambda k: best[k])
+    path = []
+    for i in range(len(paragraphs) - 1, -1, -1):
+        path.append(j)
+        j = back[i][j]
+    path.reverse()
+
+    result = [(page_numbers[j], scores[i][j]) for i, j in enumerate(path)]
+    next_page = None
+    for i in range(len(result) - 1, -1, -1):
+        if result[i][1] == 0:
+            result[i] = (next_page or result[i][0], 0.0)
+        else:
+            next_page = result[i][0]
+    return result
+
+
+SECTION_PATTERNS = {
+    "chapter": re.compile(r"^CHAPTER (\d+)\b"),  # the title follows on the same unwrapped line
+    "part": re.compile(r"^PART (\d+)\.? +(.+)$"),
+    "finding": re.compile(r"^(\d+)\. Findings?$"),
+    "recommendations": re.compile(r"^PART 4\. +RECOMMENDATIONS$"),
+}
+
+
+ACRONYMS = {"Ksc", "Msc", "Csm", "Sm", "Lm", "Cm", "Nr", "Lox", "Rcs", "Sps", "Ac", "Dc", "Cddt", "Liof"}
+
+
+def sentence_case(heading):
+    """'TESTING AT KSC' -> 'Testing at KSC'."""
+    words = heading.lower().split()
+    words = [w.upper() if w.capitalize() in ACRONYMS else w for w in words]
+    return " ".join(words)[:1].upper() + " ".join(words)[1:]
+
+
+def section_label(state):
+    """'Chapter 5, part 2 (Assessment of accident), finding 4' from the current headings."""
+    label = f"Chapter {state['chapter']}" if state.get("chapter") else ""
+    if state.get("part"):
+        label += f", part {state['part']} ({sentence_case(state['part_title'])})"
+    if state.get("topic"):
+        label += f", {sentence_case(state['topic'])}"
+    if state.get("finding"):
+        label += f", finding {state['finding']}"
+    return label
+
+
+def text_report_chunks(report):
+    """Apollo 13: paragraphs from the plain text, each given its PDF page, then chunked per page."""
+    text = read_text_lines(report)
+    raw_paragraphs = [p for p in re.split(r"\n[ \t]*\n", text) if p.strip()]
+    # The report's own spellings, from words that aren't split across a line break.
+    # (Joining the splits first would put every joined form in the list, so nothing could be tested.)
+    unsplit = re.sub(r"\w+-[ \t]*\n[ \t]*\w+", " ", text).lower()
+    vocabulary = set(re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", unsplit))
+    vocabulary |= {part for word in list(vocabulary) for part in word.split("-")}
+    vocabulary |= set(report.get("hyphenated_words", []))
+    paragraphs = [unwrap(p, vocabulary) for p in raw_paragraphs]
+
+    first_page, last_page = report["pdf_pages"]
+    pdf_pages = {p["pdf_page"]: p for p in read_pdf_pages(report["pdf"])}
+    page_texts = {n: pdf_pages[n]["text"] for n in range(first_page, last_page + 1)}
+    alignment = align_to_pages(paragraphs, page_texts)
+
+    # Track chapter, part, topic heading and finding number while reading in order.
+    state, records = {}, []
+    for para, (page, score) in zip(paragraphs, alignment):
+        line = para.strip()
+        if m := SECTION_PATTERNS["chapter"].match(line):
+            state = {"chapter": int(m.group(1))}
+        elif m := SECTION_PATTERNS["part"].match(line):
+            state = {"chapter": state.get("chapter"), "part": int(m.group(1)), "part_title": m.group(2).strip()}
+        elif m := SECTION_PATTERNS["finding"].match(line):
+            state["finding"] = int(m.group(1))
+        elif line.isupper() and len(line) > 3 and not re.match(r"^\d", line) and state.get("part"):
+            state["topic"] = line
+            state.pop("finding", None)
+        records.append({"text": para, "pdf_page": page, "score": round(score, 2), "section": section_label(state),
+                        "chapter": state.get("chapter"), "part": state.get("part"), "finding": state.get("finding")})
+    return pdf_pages, records
+
+
 def chunks_for_report(report):
     """Chunks of one report, each kept within one page, with metadata."""
     if report.get("text"):
-        # Apollo 13: words from the plain text, pages from the PDF (D-006). Stage 2.
-        raise NotImplementedError(f"{report['id']}: plain-text reports are added in stage 2")
+        return chunks_from_text_report(report)
 
     pages = read_pdf_pages(report["pdf"])
     check_sections(report, pages)
@@ -111,6 +277,47 @@ def chunks_for_report(report):
                 "text": f"{header}\n{body}",
                 "metadata": metadata,
             })
+    return pages, chunks
+
+
+def chunks_from_text_report(report):
+    """Group consecutive paragraphs with the same page and section, then chunk each group."""
+    pdf_pages, records = text_report_chunks(report)
+    groups = []
+    for r in records:
+        key = (r["pdf_page"], r["section"])
+        if groups and groups[-1]["key"] == key:
+            groups[-1]["paragraphs"].append(r["text"])
+        else:
+            groups.append({"key": key, "record": r, "paragraphs": [r["text"]]})
+
+    chunks, per_page = [], {}
+    for g in groups:
+        page, section = g["key"]
+        r = g["record"]
+        header = f"{report['label']}, page {page}" + (f". {section}" if section else "")
+        for body in chunk_text("\n\n".join(g["paragraphs"]), CHUNK_SIZE, CHUNK_OVERLAP):
+            n = per_page.get(page, 0)
+            per_page[page] = n + 1
+            metadata = {
+                "source": report["label"],
+                "report": report["id"],
+                "mission": report["mission"],
+                "pdf_page": page,
+                "section": section,
+                "kind": "text",
+            }
+            for key in ("chapter", "part", "finding"):
+                if r.get(key) is not None:
+                    metadata[key] = r[key]
+            chunks.append({"id": f"{report['id']}-p{page:03d}-c{n:02d}", "text": f"{header}\n{body}", "metadata": metadata})
+
+    # What was used, for review: every paragraph with its page and how well it matched.
+    os.makedirs(PROCESSED_DIR, exist_ok=True)
+    with open(os.path.join(PROCESSED_DIR, f"{report['id']}_alignment.json"), "w", encoding="utf-8") as f:
+        json.dump(records, f, ensure_ascii=False, indent=1)
+    first, last = report["pdf_pages"]
+    pages = [pdf_pages[n] for n in range(first, last + 1)]
     return pages, chunks
 
 
@@ -179,11 +386,7 @@ def main():
         if args.report and report["id"] != args.report:
             continue
         print(f"{report['label']}:")
-        try:
-            pages, chunks = chunks_for_report(report)
-        except NotImplementedError as e:
-            print(f"  Skipped: {e}")
-            continue
+        pages, chunks = chunks_for_report(report)
         save_processed(report, pages, chunks)
         print(f"  {len(pages)} pages, {len(chunks)} chunks.")
         if collection is not None:

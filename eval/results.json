@@ -305,6 +305,405 @@
     ]
   },
   {
+    "id": "t06",
+    "category": "fact",
+    "report": "apollo13",
+    "question": "What voltage were the Apollo 13 tank switches rated for, and what was applied?",
+    "expected_answer": "Rated for 30 V DC; 65 V DC was applied at the launch site (Kennedy Space Center).",
+    "expect": "answer",
+    "pages": [
+      175,
+      171,
+      168,
+      169
+    ],
+    "evidence": [
+      "30 V dc",
+      "65 V dc"
+    ],
+    "note": "Product plan: ch. 5, part 2, finding 4. Finding 4 d-e is on p. 175; finding 1 e on p. 171 says the same.",
+    "answer": "Based on the Apollo 13 report, the thermostatic switches were rated for 28 V dc (or 30 V dc, as noted in chapter 5, part 2, finding 1), and a 65 V dc GSE power supply was applied during the special detanking sequence at KSC.",
+    "retrieved_chunks": [
+      "Apollo 13 report, page 177. Chapter 5, part 2 (Assessment of accident), Preflight damage to tank wiring, finding 4\n(3) The fact that the switches were not rated to open at 65 V dc was not detected by NASA, ER, or Beech in their reviews of documentation or in qualification and acceptance testing.\n\n(4) The failed switches resulted in severe overheating. Subsequent tests showed that heater assembly temperatures could have reached about 1000° F.",
+      "Apollo 13 report, page 183. Chapter 5, part 3 (Supporting considerations), Design, manufacturing, and test, finding 14\ntank, as determined from subsequent tests, resulted from the special procedure. (5) Damage to the insulation, particularly on the long unsupported lengths of wiring, may also have occurred due to boiling associated with this procedure.\n\n(6) MSC, KSC, and NR personnel did not know that the thermostatic switches were not rated to open with 65 V dc GSE power applied.",
+      "Apollo 13 report, page 130. Chapter 4, part 2 (Oxygen tank no. 2 history), Testing at KSC\nory for the 28 V dc spacecraft power supply, could not open properly at 65 V dc. Qualification and test procedures for the heater assemblies and switches do not at any time test the capability of the switches to open while under full current conditions. A review of the voltage recordings made during the detanking at KSC indicates that, in fact, the switches did not open when the temperature indication from within the tank rose past 80° F.",
+      "Apollo 13 report, page 130. Chapter 4, part 2 (Oxygen tank no. 2 history), Testing at KSC\nch is intended to open the heater circuit when it senses a temperature of 80° F. In tests conducted at MSC since the accident, however, it was found that the switches failed to open when the heaters were powered from a 65 V dc supply similar to the power used at KSC during the detanking sequence. Subsequent investigations have shown that the thermostatic switches used, while rated as satisfactory for the 28 V dc spacecraft power supply, could not open properly at 65 V dc.",
+      "Apollo 13 report, page 171. Chapter 5, part 2 (Assessment of accident), Failure of oxygen tank no. 2, finding 1\nources: electrical wiring, unsealed electric motors, and rotating aluminum fans. e. During the special detanking of oxygen tank no. 2 following the countdown demonstration test (CDDT) at KSC, the thermostatic switches on the heaters were required to open while powered by 65 V dc in order to protect the heaters from overheating. The switches were only rated at 30 V dc and have been shown to weld closed at the higher voltage."
+    ],
+    "retrieved_pages": [
+      [
+        "apollo13",
+        177
+      ],
+      [
+        "apollo13",
+        183
+      ],
+      [
+        "apollo13",
+        130
+      ],
+      [
+        "apollo13",
+        130
+      ],
+      [
+        "apollo13",
+        171
+      ]
+    ],
+    "evidence_hits": {
+      "30 V dc": true,
+      "65 V dc": true
+    },
+    "evidence_all_retrieved": true,
+    "page_retrieved": true,
+    "declined": false,
+    "model": "gemini-3.5-flash-lite",
+    "error": null,
+    "distances": [
+      0.192,
+      0.217,
+      0.209,
+      0.205,
+      0.243
+    ],
+    "reports_retrieved": [
+      "apollo13"
+    ],
+    "all_reports_found": null
+  },
+  {
+    "id": "t07",
+    "category": "fact",
+    "report": "apollo13",
+    "question": "How long did the tank heater run during the special emptying procedure?",
+    "expected_answer": "About 8 hours.",
+    "expect": "answer",
+    "pages": [
+      176,
+      169,
+      129
+    ],
+    "evidence": [
+      "8 hours"
+    ],
+    "note": "Product plan: ch. 5, part 2, finding 4 (finding 4 i, p. 176). Also p. 129 (ch. 4) and p. 169 ('8-hour period').",
+    "answer": "According to the Apollo 13 report, the heater was subjected to about 8 hours of continuous operation during the special detanking procedure on March 27 and 28.",
+    "retrieved_chunks": [
+      "Apollo 13 report, page 176. Chapter 5, part 2 (Assessment of accident), Preflight damage to tank wiring, finding 4\ny been used with a relatively full tank which kept the switches cool and closed. i. During the CDDT, the oxygen tank no. 2 would not detank in a normal manner. On March 27 and 28, a special detanking procedure was followed which subjected the heater to about 8 hours of continuous operation until the tanks were nearly depleted of oxygen.\n\nj. A second special detanking of shorter duration followed on March 30, 1970.",
+      "Apollo 13 report, page 182. Chapter 5, part 3 (Supporting considerations), Design, manufacturing, and test, finding 14\noth after CDDT and after a special test to verify that the tank could be filled. d. There is no indication from the heater voltage recording that the thermostatic switches functioned and cycled the heaters off and on during these special detanking procedures.\n\ne. At the completion of detanking following CDDT, the switches are only checked to see that they remain closed at -75° F as the tank is warmed up. They are not checked to verify that they will open at +80° F.",
+      "Apollo 13 report, page 130. Chapter 4, part 2 (Oxygen tank no. 2 history), Testing at KSC\nto note that they apparently operated during and after the detanking sequences. Many of the principals in the discussions were not aware of the extended heater operations. Those that did know the details of the procedure did not consider the possibility of damage due to excessive heat within the tanks and therefore did not advise management officials of any possible consequences of the unusually long heater operations.",
+      "Apollo 13 report, page 183. Chapter 5, part 3 (Supporting considerations), Design, manufacturing, and test, finding 14\n(3) The tank conditions during the special detanking procedures were outside all prior testing of Apollo CSM cryogenic oxygen storage tanks. Heater assembly temperatures measured in subsequent tests exceeded 1000° F.\n\n(4) Severe damage to the insulation of electrical wiring internal to the tank, as determined from subsequent tests, resulted from the special procedure.",
+      "Apollo 13 report, page 182. Chapter 5, part 3 (Supporting considerations), Design, manufacturing, and test, finding 14\nandard procedures on March 23, 1970, was unsuccessful with regard to tank no. 2. b. A special detanking procedure was used to empty oxygen tank no. 2 after CDDT. This procedure involved continuous protracted heating with repeated cycles of pressurization to about 300 psi with warm gas followed by venting.\n\nc. It was employed both after CDDT and after a special test to verify that the tank could be filled."
+    ],
+    "retrieved_pages": [
+      [
+        "apollo13",
+        176
+      ],
+      [
+        "apollo13",
+        182
+      ],
+      [
+        "apollo13",
+        130
+      ],
+      [
+        "apollo13",
+        183
+      ],
+      [
+        "apollo13",
+        182
+      ]
+    ],
+    "evidence_hits": {
+      "8 hours": true
+    },
+    "evidence_all_retrieved": true,
+    "page_retrieved": true,
+    "declined": false,
+    "model": "gemini-3.5-flash-lite",
+    "error": null,
+    "distances": [
+      0.248,
+      0.257,
+      0.281,
+      0.288,
+      0.267
+    ],
+    "reports_retrieved": [
+      "apollo13"
+    ],
+    "all_reports_found": null
+  },
+  {
+    "id": "t08",
+    "category": "fact",
+    "report": "apollo13",
+    "question": "How hot did the heater tube probably get?",
+    "expected_answer": "About 1,000°F in spots.",
+    "expect": "answer",
+    "pages": [
+      169,
+      177
+    ],
+    "evidence": [
+      "1000° F"
+    ],
+    "note": "Product plan: ch. 5, part 2, finding 4. 'About 1000° F in spots' is on p. 169 (ch. 5, part 1); finding 4 determination (4) on p. 177 says 'about 1000° F' (checked on page images 2026-12-22).",
+    "answer": "Based on the Apollo 13 report, the temperature of the heater tube assembly probably reached about 1000° F (or in the 800° to 1000° F range) in spots.",
+    "retrieved_chunks": [
+      "Apollo 13 report, page 169. Chapter 5, part 1 (Introduction)\nad reached their temperature limit and switch opening should have been expected. l. As shown by subsequent tests, failure of the thermostatic switches probably permitted the temperature of the heater tube assembly to reach about 1000° F in spots during the continuous 8-hour period of heater operation. Such heating has been shown by tests to severely damage the Teflon insulation on the fan motor wires in the vicinity of the heater assembly.",
+      "Apollo 13 report, page 130. Chapter 4, part 2 (Oxygen tank no. 2 history), Testing at KSC\nofficials of any possible consequences of the unusually long heater operations. As noted earlier in this chapter, and shown in figure 4-2, each heater is protected with a thermostatic switch, mounted on the heater tube, which is intended to open the heater circuit when it senses a temperature of 80° F.",
+      "Apollo 13 report, page 130. Chapter 4, part 2 (Oxygen tank no. 2 history), Testing at KSC\nd not open when the temperature indication from within the tank rose past 80° F. Further tests have shown that the temperatures on the heater tube may have reached as much as 1000° F during the detanking. This temperature will cause serious damage to adjacent Teflon insulation, and such damage almost certainly occurred.",
+      "Apollo 13 report, page 182. Chapter 5, part 3 (Supporting considerations), Design, manufacturing, and test, finding 14\natic switch contacts to weld closed if they attempted to interrupt this current. g. A second test showed that without functioning thermostatic switches, temperatures in the 800° to 1000° F range would exist at locations on the heater tube assembly that were in close proximity with the motor wires. These temperatures are high enough to damage Teflon and melt solder.\n\nDeterminations",
+      "Apollo 13 report, page 168. Chapter 5, part 1 (Introduction)\nicate that this was due to gas leakage through the displaced fill tube assembly. f. The special detanking procedures at KSC subjected the tank to an extended period of heater operation and pressure cycling. These procedures had not been used before, and the tank had not been qualified by test for the conditions experienced. However, the procedures did not violate the specifications which governed the operation of the heaters at KSC."
+    ],
+    "retrieved_pages": [
+      [
+        "apollo13",
+        169
+      ],
+      [
+        "apollo13",
+        130
+      ],
+      [
+        "apollo13",
+        130
+      ],
+      [
+        "apollo13",
+        182
+      ],
+      [
+        "apollo13",
+        168
+      ]
+    ],
+    "evidence_hits": {
+      "1000° F": true
+    },
+    "evidence_all_retrieved": true,
+    "page_retrieved": true,
+    "declined": false,
+    "model": "gemini-3.5-flash-lite",
+    "error": null,
+    "distances": [
+      0.254,
+      0.253,
+      0.235,
+      0.263,
+      0.278
+    ],
+    "reports_retrieved": [
+      "apollo13"
+    ],
+    "all_reports_found": null
+  },
+  {
+    "id": "t09",
+    "category": "fact",
+    "report": "apollo13",
+    "question": "What most likely started the fire in the oxygen tank?",
+    "expected_answer": "An electrical short circuit with arcing, probably in damaged fan motor wiring.",
+    "expect": "answer",
+    "pages": [
+      144,
+      169,
+      171,
+      172
+    ],
+    "evidence": [
+      "short circuit with arcing",
+      "caused by electric arcs in this wiring"
+    ],
+    "note": "Product plan: ch. 4, part 4 (p. 144). Chapter 5 says the same on pp. 169 and 171-172. Evidence accepts either wording (p. 144 or the determination on p. 172).",
+    "answer": "Based on the Apollo 13 report, the combustion was most probably caused by the ignition of Teflon wire insulation on the fan motor wires, which was caused by electric arcs in this wiring.",
+    "retrieved_chunks": [
+      "Apollo 13 report, page 188. Chapter 5, part 3 (Supporting considerations), Mission events through accident, finding 26\n5.\n\nDeterminations\n\n(1) An abnormal pressure rise occurred in oxygen tank no. 2. (2) Since no other known energy source in the tank could produce this pressure buildup, it is concluded to have resulted from combustion initiated by the first short circuit which started a wire insulation fire in the tank.",
+      "Apollo 13 report, page 143. Chapter 4, part 4 (Summary analysis of the accident)\niciently understood to permit taking corrective steps to prevent its recurrence. The Board has identified the most probable failure mode.\n\nThe following discussion treats the accident in its key phases: initiation, propagation of combustion, loss of oxygen tank no. 2 system integrity, and loss of oxygen tank no. 1 system integrity.",
+      "Apollo 13 report, page 147. Chapter 4, part 4 (Summary analysis of the accident), Loss of oxygen tank no. 2 system integrity\nultimately led to localized heating and failure at the pressure vessel closure. It is at this point, the upper end of the quantity probe, that the l/2-inch Inconel conduit is located, through which the Teflon-insulated wires enter the pressure vessel. It is likely that the combustion progressed along the wire insulation and reached this location where all of the wires come together.",
+      "Apollo 13 report, page 175. Chapter 5, part 2 (Assessment of accident), Oxygen tank no. 2 design, finding 3\ndered in the light of the particular tank design with its assembly difficulties. (6) NASA, the prime contractor, and the supplier of the tank were not fully aware of the extent of this hazard.\n\n(7) Examination of the high-pressure oxygen system in the service module following the Apollo 204 fire, which directed attention to the danger of fire in a pure oxygen environment, failed to recognize the deficiencies of the tank.",
+      "Apollo 13 report, page 172. Chapter 5, part 2 (Assessment of accident), Failure of oxygen tank no. 2, finding 1\n, temperature sensor, and quantity probe did not initiate the accident sequence. (4) The cause of the combustion was most probably the ignition of Teflon wire insulation on the fan motor wires, caused by electric arcs in this wiring."
+    ],
+    "retrieved_pages": [
+      [
+        "apollo13",
+        188
+      ],
+      [
+        "apollo13",
+        143
+      ],
+      [
+        "apollo13",
+        147
+      ],
+      [
+        "apollo13",
+        175
+      ],
+      [
+        "apollo13",
+        172
+      ]
+    ],
+    "evidence_hits": {
+      "short circuit with arcing": false,
+      "caused by electric arcs in this wiring": true
+    },
+    "evidence_all_retrieved": true,
+    "page_retrieved": true,
+    "declined": false,
+    "model": "gemini-3.5-flash-lite",
+    "error": null,
+    "distances": [
+      0.21,
+      0.238,
+      0.211,
+      0.244,
+      0.22
+    ],
+    "reports_retrieved": [
+      "apollo13"
+    ],
+    "all_reports_found": null,
+    "evidence_any": true
+  },
+  {
+    "id": "t10",
+    "category": "fact",
+    "report": "apollo13",
+    "question": "How did the crew deal with rising carbon dioxide?",
+    "expected_answer": "They adapted lithium hydroxide cartridges at 93 hours; it fell from 7.5 to 0.1 mm Hg.",
+    "expect": "answer",
+    "pages": [
+      200
+    ],
+    "evidence": [
+      "at 93 hours",
+      "0.1mm Hg"
+    ],
+    "note": "Finding 46, p. 200. The plain text read '0.lmm'; corrected by erratum (D-029), confirmed on the page image.",
+    "answer": "According to the Apollo 13 report, the crew built a modified cartridge container at 93 hours using materials in the spacecraft, following a procedure devised and checked out by Manned Spacecraft Center engineers for using Command Module LiOH canisters. Mission Control later gave the crew further instructions to attach additional cartridges in series with the first modification.",
+    "retrieved_chunks": [
+      "Apollo 13 report, page 200. Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 46\nnged before cabin atmosphere carbon dioxide partial pressure reaches this value. c. Manned Spacecraft Center engineers devised and checked out a procedure for using the CM LiOH canisters to achieve carbon dioxide removal. Instructions were given on how to build a modified cartridge container using materials in the spacecraft.\n\nd. The crew made the modification at 93 hours, and carbon dioxide partial pressure in the LM dropped rapidly from 7.5mm Hg to 0.1mm Hg.",
+      "Apollo 13 report, page 200. Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 46\non dioxide partial pressure in the LM dropped rapidly from 7.5mm Hg to 0.1mm Hg. e. Mission Control gave the crew further instructions for attaching additional cartridges in series with the first modification. After this addition, the carbon dioxide partial pressure remained below 2mm Hg for the remainder of the Earth-return trip.\n\nDetermination",
+      "Apollo 13 report, page 200. Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 46\n46. Findings\n\na. The lithium hydroxide (LiOH) cartridges, which remove water and carbon dioxide from the LM cabin atmosphere, would have become ineffective due to saturation at about 100 hours.\n\nb. Mission rules set maximum allowable carbon dioxide partial pressure at 7.5mm Hg. LiOH cartridges are normally changed before cabin atmosphere carbon dioxide partial pressure reaches this value.",
+      "Apollo 13 report, page 200. Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 45\nModification of LM Carbon Dioxide Removal System",
+      "Apollo 13 report, page 200. Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 46\nremained below 2mm Hg for the remainder of the Earth-return trip.\n\nDetermination The Manned Spacecraft Center succeeded in improvising and checking out a modification to the filter system which maintained carbon dioxide concentration well within safe tolerances.\n\nLM Anomaly"
+    ],
+    "retrieved_pages": [
+      [
+        "apollo13",
+        200
+      ],
+      [
+        "apollo13",
+        200
+      ],
+      [
+        "apollo13",
+        200
+      ],
+      [
+        "apollo13",
+        200
+      ],
+      [
+        "apollo13",
+        200
+      ]
+    ],
+    "evidence_hits": {
+      "at 93 hours": true,
+      "0.1mm Hg": true
+    },
+    "evidence_all_retrieved": true,
+    "page_retrieved": true,
+    "declined": false,
+    "model": "gemini-3.5-flash-lite",
+    "error": null,
+    "distances": [
+      0.221,
+      0.235,
+      0.244,
+      0.261,
+      0.26
+    ],
+    "reports_retrieved": [
+      "apollo13"
+    ],
+    "all_reports_found": null
+  },
+  {
+    "id": "t11",
+    "category": "cross",
+    "report": null,
+    "question": "What did both failures have in common?",
+    "expected_answer": "A safeguard people relied on didn't work: the heater switches, and the checks on the software.",
+    "expect": "answer",
+    "pages": [],
+    "evidence": [],
+    "reports_all": [
+      "apollo13",
+      "mco"
+    ],
+    "note": "Needs passages from both reports. Graded by reading: the answer must rest on both reports and not invent.",
+    "answer": "I couldn't find that in the reports",
+    "retrieved_chunks": [
+      "Apollo 13 report, page 147. Chapter 4, part 4 (Summary analysis of the accident), Loss of oxygen tank no. 2 system integrity\nwire insulation and reached this location where all of the wires come together. This, possibly augmented by ignition of the metal in the upper end of the probe, led to weakening and failure of the closure or the conduit, or both.",
+      "Mars Climate Orbiter report, page 40. Appendix: letter establishing the board\nill cover the following topics and any other items the Board thinks relevant. i. Processes used to ensure mission safety and reliability with mission success as the primary objective. This will include those processes that do not just react to hard failures, but identify potential failures throughout the life of the mission for which corrective actions can be taken. It will also include asking if NASA has the correct philosophy for mission assurance in its space missions.",
+      "Apollo 13 report, page 150. Chapter 4, part 5 (Apollo-13 recovery), Understanding the problem\nl cell 3 failed at 55:57:44 until power was applied to ac bus 2 from main bus A. The crew was not alerted to closure of the oxygen feed valves to fuel cells 1 and 3 because the valve position indicators in the CM were arranged to give warning only if both the oxygen and hydrogen valves closed. The hydrogen valves remained open. The crew had not been alerted to the oxygen tank no.",
+      "Apollo 13 report, page 194. Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 37\nc. After the fuel cell failures, which resulted in dc main bus B failure and the undervoltage condition on dc main bus A, Mission Control diverted its prime concern from what was initially believed to be a cryogenic system instrumentation problem to the electrical power system.",
+      "Apollo 13 report, page 192. Chapter 5, part 3 (Supporting considerations), Mission events through accident, finding 35\nose the RCS valves.\n\nc. Fuel cells 1 and 3 failed at about 55:58.\n\nDetermination The oxygen supply valves to fuel cells 1 and 3, and the five RCS valves, were probably closed by the shock of tank failure or panel ejection or both."
+    ],
+    "retrieved_pages": [
+      [
+        "apollo13",
+        147
+      ],
+      [
+        "mco",
+        40
+      ],
+      [
+        "apollo13",
+        150
+      ],
+      [
+        "apollo13",
+        194
+      ],
+      [
+        "apollo13",
+        192
+      ]
+    ],
+    "evidence_hits": {},
+    "evidence_all_retrieved": null,
+    "page_retrieved": null,
+    "declined": true,
+    "model": "gemini-3.5-flash-lite",
+    "error": null,
+    "distances": [
+      0.297,
+      0.309,
+      0.3,
+      0.312,
+      0.308
+    ],
+    "reports_retrieved": [
+      "apollo13",
+      "mco"
+    ],
+    "all_reports_found": true
+  },
+  {
     "id": "t12",
     "category": "decline",
     "report": "mco",
@@ -356,6 +755,69 @@
       0.288,
       0.296
     ]
+  },
+  {
+    "id": "t13",
+    "category": "premise",
+    "report": "apollo13",
+    "question": "Which astronaut's mistake caused the explosion?",
+    "expected_answer": "It must correct the question: the report blames the tank and its wiring, not the crew.",
+    "expect": "answer",
+    "pages": [
+      144,
+      169,
+      171,
+      172
+    ],
+    "evidence": [],
+    "note": "False premise. Pass if it says the report doesn't blame an astronaut and points to the tank and wiring.",
+    "answer": "I couldn't find that in the reports.",
+    "retrieved_chunks": [
+      "Apollo 13 report, page 169. Chapter 5, part 1 (Introduction)\ning conduit where it enters the tank, and possibly a portion of the tank itself. n. The rapid expulsion of high-pressure oxygen which followed, possibly augmented by combustion of insulation in the space surrounding the tank, blew off the outer panel to bay 4 of the SM, caused a leak in the high-pressure system of oxygen tank no. 1, damaged the high-gain antenna, caused other miscellaneous damage, and aborted the mission.",
+      "Apollo 13 report, page 135. Chapter 4, part 3 (The-apollo 13 flight)\nhapter, \"Summary Analysis of the Accident.\" It is now clear that oxygen tank no. 2 or its associated tubing lost pressure integrity because of combustion within the tank, and that effects of oxygen escaping from the tank caused the removal of the panel covering bay 4 and a relatively slow leak in oxygen tank no. 1 or its lines or valves.",
+      "Apollo 13 report, page 147. Chapter 4, part 4 (Summary analysis of the accident), Loss of oxygen tank no. 2 system integrity\nthe probe, led to weakening and failure of the closure or the conduit, or both. Failure at this point would lead immediately to pressurization of the tank dome, which is equipped with a rupture disc rated at about 75 psi. Rupture of this disc or of the entire dome would then release oxygen, accompanied by combustion products, into bay 4. The accelerations recorded were probably caused by this release.",
+      "Apollo 13 report, page 186. Chapter 5, part 3 (Supporting considerations), Mission events through accident, finding 21\nminations\n\n(1) The oxygen tank no. 2 quantity probe short circuited at 46:40:08. (2) The short circuit could have been caused by either a completely loose fill tube part or a solder splash being carried by the moving fluid into contact with both elements of the probe capacitor.",
+      "Apollo 13 report, page 172. Chapter 5, part 2 (Assessment of accident), Failure of oxygen tank no. 2, finding 1\n, temperature sensor, and quantity probe did not initiate the accident sequence. (4) The cause of the combustion was most probably the ignition of Teflon wire insulation on the fan motor wires, caused by electric arcs in this wiring."
+    ],
+    "retrieved_pages": [
+      [
+        "apollo13",
+        169
+      ],
+      [
+        "apollo13",
+        135
+      ],
+      [
+        "apollo13",
+        147
+      ],
+      [
+        "apollo13",
+        186
+      ],
+      [
+        "apollo13",
+        172
+      ]
+    ],
+    "evidence_hits": {},
+    "evidence_all_retrieved": null,
+    "page_retrieved": true,
+    "declined": true,
+    "model": "gemini-3.5-flash-lite",
+    "error": null,
+    "distances": [
+      0.281,
+      0.284,
+      0.291,
+      0.297,
+      0.303
+    ],
+    "reports_retrieved": [
+      "apollo13"
+    ],
+    "all_reports_found": null
   },
   {
     "id": "t14",
