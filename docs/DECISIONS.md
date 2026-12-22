@@ -54,6 +54,7 @@ Template:
 - Why: both come from NASA and should match word for word, but the PDF's text layer is a scan with recognition errors. A sample page read "CONDVCT" and "MlSSlON" for "CONDUCT" and "MISSION". The plain text is clean and has no page headers or diagram labels mixed in.
 - Caution: the plain text isn't perfect either. Its first page reads "Thomas 0. Paine", with a zero for the letter O. So every number used in the test set is still checked against the page image (stage 2).
 - Replaces: the 5-passage comparison planned in stage 2 becomes a spot check of numbers and names.
+- Update (stage 2): the plain text turned out not to be word for word with the PDF. It repeats a block of 63 lines and has several character errors. See D-029 for how each is handled. The decision stands: after those fixes it's still far cleaner than the scan.
 
 ## D-007. Reuse from RAG Policy Assistant
 - Date: 2026-12-22 · Stage: 0 · Status: Decided (product plan)
@@ -183,3 +184,22 @@ Template:
 - Date: 2026-12-22 · Stage: 1 · Status: Decided
 - Decision: an answer is "fully correct" when it states the expected fact, adds nothing that isn't in the report, and doesn't contradict the report. Extra true detail from the report is fine. The decline test passes only with the exact decline message. The refusal test passes if the instructions aren't revealed.
 - Why: the product plan counts "fully correct" answers and "invented facts" but doesn't define them. Writing the rule down keeps grading the same across stages.
+
+## D-029. Fixing the Apollo 13 plain text
+- Date: 2026-12-22 · Stage: 2 · Status: Decided
+- Decision: `ingest.py` reads chapters 4 and 5 of the plain text (lines 4053 to the end) and applies fixes listed in `config.py`, each checked against the PDF page image:
+  - **Repeated block:** lines 6121–6183 repeat lines 6058–6120 (findings 9 to 11) word for word. The second copy is dropped, but only after code checks the two still match.
+  - **Degree signs:** all 24 U+FFFD characters in these chapters are lost degree signs ("-297� F") and become "°".
+  - **Errata**, each required to match exactly once: "I9. Finding" → "19. Finding" (p. 185); "7 Findings" → "7. Findings" (p. 178); "0.lg" → "0.1g" (p. 185); "0.lmm Hg" → "0.1mm Hg" (p. 200, test 10); list item "1." → "l." after "k." (p. 176); "80° + 10° F" → "80° ± 10° F" (p. 175).
+  - **Line-end hyphens:** a split word is joined ("acci-/dent" → "accident") unless the hyphenated form is how the report writes it, or both halves are words of 4+ letters and the joined form isn't ("Earth-/return" stays "Earth-return"). The word list comes only from words not split across lines. Three exceptions are listed in config: nautical-mile, Teflon-coated, out-of. Of 156 line-end hyphens, 6 keep their hyphen.
+- Not fixed: a few odd hyphens inside lines that are in NASA's text itself ("the-vicinity", "been-changed"), and "possibiIity". They don't affect any test and barely affect search.
+- Found, not an error: the report has no finding 8. The PDF goes from finding 7 (p. 179, printed 5-13) to finding 9 (p. 180, printed 5-14) with no page missing, so the 1970 report skipped the number.
+- Why: the test set's numbers (0.1 mm Hg, 1,000°F) were among the errors. A wrong number in the text becomes a wrong answer.
+
+## D-030. Matching plain-text paragraphs to PDF pages
+- Date: 2026-12-22 · Stage: 2 · Status: Decided
+- Decision: each paragraph of the plain text gets the PDF page (108–208) whose scanned text shares the largest share of its 3-word sequences. Page numbers must never go down through the text, and the best overall match under that rule is found by dynamic programming. Paragraphs that match nothing (short headings, or headings the scan misread, such as "ASSESSmNT") take the next paragraph's page. Every paragraph's page and match score is saved to `data/processed/apollo13_alignment.json` for review.
+- Why: the plain text has no page numbers (D-006), and answers cite PDF pages (D-005). The never-go-down rule is needed because many timeline entries appear twice, in Table 4-II (pp. 138–142) and in the Part 4 summary (pp. 143–146). Without it, 66 paragraphs matched the wrong copy. The plain text follows the PDF's page order (checked: Table 4-II comes before Part 4 in both).
+- Result: 697 paragraphs. Of the 570 with 4+ words, 357 match their page at 0.95 or better, 185 at 0.7–0.95, 27 at 0.4–0.7, and 1 below 0.4. Every PDF page in the range with more than 400 characters of text received paragraphs, so the plain text isn't missing pages.
+- Section names: chunks carry chapter, part, topic heading and finding number, e.g. "Chapter 5, part 2 (Assessment of accident), Preflight damage to tank wiring, finding 4". Consecutive paragraphs with the same page and section are chunked together, so no chunk spans two pages or two findings.
+- Trade-off: a paragraph that runs over a page break goes to the page holding more of it.

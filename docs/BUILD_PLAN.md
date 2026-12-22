@@ -25,8 +25,8 @@ The repo is a copy of RAG Policy Assistant. What it has, and what has to change:
 | --- | --- | --- | --- |
 | 0. Foundations | Clean project, renamed, docs in place, first commit | App starts; old BAKA and Drive code gone | **Done** 2026-12-22 |
 | 1. Mars Climate Orbiter text | MCO report indexed with page numbers | MCO typed tests (1–5, 12, 14) | **Done** 2026-12-22: 7 of 7 |
-| 2. Apollo 13 text | Chapters 4 and 5 indexed, with PDF page numbers | Apollo 13 typed tests (6–10, 13) | Next |
-| 3. Citations and declining | Every answer cites report and page; weak evidence gets no answer | All 14 typed tests; page references 9 in 10 | Not started |
+| 2. Apollo 13 text | Chapters 4 and 5 indexed, with PDF page numbers | Apollo 13 typed tests (6–10, 13) | **Done** with exception: 4 of 6 answers pass; t10 and t13 carried to stage 3 (owner, 2026-12-22) |
+| 3. Citations and declining | Every answer cites report and page; weak evidence gets no answer | All 14 typed tests; page references 9 in 10 | In progress |
 | 4. Galaxy UI | Start screen, answer view, follow-ups, Surprise me | Manual walkthrough against both mockups | Not started |
 | 5. Figures | Reviewed figure descriptions in the index; figures shown with answers | Figure questions return the right figure | Not started |
 | 6. Photo questions | Upload a photo of a figure and ask about it | 20 image tests: 18 matched, all unrelated photos declined | Not started |
@@ -87,13 +87,13 @@ Tasks:
 
 Tasks:
 
-- [ ] Find where chapters 4 and 5 start and end, in both the PDF and the plain text.
-- [ ] Use the plain text for the words (D-006). Extract the PDF text layer only to find which page each passage is on.
-- [ ] Split the plain text into chunks, then give each chunk the PDF page whose text matches it best (word overlap). Spot-check 10 chunks by hand.
-- [ ] Spot-check numbers and names in the plain text against the page images (the plain text has at least one error: "Thomas 0. Paine").
-- [ ] Record chapter, part, and finding number where the text has them (tests 6–10 cite findings).
-- [ ] Check every number in tests 6–10 against the page image, not the extracted text.
-- [ ] Add tests 6–10, 11 and 13 to `eval/questions.json`.
+- [x] Find where chapters 4 and 5 start and end, in both the PDF and the plain text. Text lines 4053–7766; PDF pages 108–208.
+- [x] Use the plain text for the words (D-006). Extract the PDF text layer only to find which page each passage is on.
+- [x] Give each paragraph the PDF page whose text matches it best, keeping pages in order (D-030), then chunk per page and section.
+- [x] Spot-check numbers and names in the plain text against the page images. Fixed a repeated block, 24 degree signs and 6 errata (D-029).
+- [x] Record chapter, part, and finding number where the text has them (tests 6–10 cite findings).
+- [x] Check every number in tests 6–10 against the page image, not the extracted text. Pages 144, 169, 175, 176, 177, 185, 200.
+- [x] Add tests 6–10, 11 and 13 to `eval/questions.json`.
 
 **Exit test:** tests 6–10 and 13 pass on retrieval and answer. The page given for each test chunk matches the page image.
 
@@ -110,6 +110,8 @@ Tasks:
 - [ ] New system prompt: answer only from the excerpts, cite each claim with a numbered marker that points to an excerpt, never say "according to NASA", name the report and page instead, decline with "I couldn't find that in the reports", correct false premises (test 13), keep a factual tone.
 - [ ] Ask Gemini for structured output (JSON: answer text, citations used, answered yes/no), so citations can be checked in code instead of parsed from prose.
 - [ ] Drop any citation that doesn't point to a retrieved excerpt.
+- [ ] Questions that name neither mission (t11) search each report separately and take the best from each, so one report can't crowd out the other.
+- [ ] Carried from stage 2: t10 (answer left out the 7.5 → 0.1 mm Hg drop) and t13 (declined a false premise instead of correcting it) must pass.
 - [ ] Add a pre-check: if the closest chunk is further than a set distance, decline without calling the generation model (D-008). Tune the distance on the test set and record the number.
 - [ ] Return a result object: answer, citations (report, page, quote), declined yes/no, trace.
 - [ ] Add scoring to `run_eval.py`: page reference correct, declined when it should be.

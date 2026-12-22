@@ -140,12 +140,18 @@ def main():
                 retrieved_pages=pages,
                 distances=[h["distance"] for h in search["hits"]],
                 evidence_hits=hits,
-                evidence_all_retrieved=all(hits.values()) if hits else None,
+                # "evidence_any": the report states the fact in several places; one is enough (t09).
+                evidence_all_retrieved=((any if q.get("evidence_any") else all)(hits.values())) if hits else None,
                 page_retrieved=any(r == q["report"] and p in q["pages"] for r, p in pages) if q.get("pages") else None,
+                # Questions that need both reports (t11): did search bring back each of them?
+                reports_retrieved=sorted({r for r, _ in pages}),
+                all_reports_found=set(q["reports_all"]) <= {r for r, _ in pages} if q.get("reports_all") else None,
                 declined=declined(answer),
             )
             print(f"    [{model}] -> {answer.strip()[:160]}")
-            print(f"    pages: {[p for _, p in pages]}, declined: {record['declined']}")
+            print(f"    pages: {[f'{r}:{p}' for r, p in pages]}, declined: {record['declined']}")
+            if q.get("reports_all"):
+                print(f"    both reports found: {record['all_reports_found']}")
             if hits:
                 print(f"    evidence retrieved: {sum(hits.values())}/{len(hits)}")
         except Exception as e:  # record and keep going; a rerun retries it

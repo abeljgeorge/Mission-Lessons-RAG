@@ -15,6 +15,46 @@ Template:
 
 ---
 
+## 2026-12-22 · Stage 2: Apollo 13 text (text and search done; two answers carried to stage 3)
+
+- **Done:**
+  - Owner chose to start stage 2 now and rerun all tests on the main model later.
+  - Mapped chapters 4 and 5: plain-text lines 4053–7766, PDF pages 108–208 (printed 4-1 to 5-42). This PDF has chapters 1–5 only, no appendices.
+  - Found and fixed problems in the plain text (D-029): a repeated 63-line block, 24 lost degree signs, and 6 character errors including two in test numbers ("0.lmm Hg", "80° + 10° F").
+  - Fixed the line-end hyphen handling. The first version built its word list after joining splits, so every joined word counted as known and "Earth-return" became "Earthreturn". The word list now comes only from words not split across lines.
+  - Matched each paragraph to its PDF page with an in-order rule (D-030). 542 of 570 paragraphs match at 0.7 or better, and no page with text was left without paragraphs.
+  - Chunks carry chapter, part, topic and finding number. Example label: "Apollo 13 report, page 175. Chapter 5, part 2 (Assessment of accident), Preflight damage to tank wiring, finding 4".
+  - Checked every test number on the page images: pp. 144, 169, 175, 176, 177, 185 and 200.
+  - Embedded 469 Apollo 13 chunks. The 277 MCO chunks weren't touched (D-026). Index: 746 chunks.
+  - Added tests 6–11 and 13. The eval runner now checks whether search brought back both reports (t11), and accepts alternative evidence when a fact is stated in several places (t09).
+- **Found:**
+  - The plain text isn't word for word with the PDF (D-006 updated), but after fixes it's much cleaner than the scan.
+  - The report has no finding 8. Both sources go from 7 to 9 with no page missing; the 1970 report skipped the number.
+  - The report gives two voltages for the switches: "rated as satisfactory for the 28 V dc spacecraft power supply" (p. 130) and "rated at 30 V dc" (pp. 171, 175).
+  - **Test set corrections:** t08's "about 1,000°F in spots" is on p. 169 (ch. 5, part 1); finding 4 on p. 177 says "about 1000° F". t06–t07 are finding 4 d, e and i on pp. 175–176. t10 is finding 46 d on p. 200. t09 is on p. 144 (ch. 4, part 4), and chapter 5 says the same on pp. 171–172.
+  - The main model's daily quota was still used up, so **all 7 answers came from the fallback model** (gemini-3.5-flash-lite).
+- **Tests:**
+
+  | Test | Search | Answer | Grade |
+  | --- | --- | --- | --- |
+  | t06 voltages | evidence 2/2, p. 171 | Rated 30 V dc (also quotes the report's 28 V dc wording); 65 V dc applied at KSC | Pass (hedged, but faithful to the report) |
+  | t07 heater time | p. 176 | About 8 hours of continuous operation, 27–28 March | Pass |
+  | t08 temperature | p. 169 | About 1000° F in spots (800–1000° F range) | Pass |
+  | t09 cause | p. 172 (after the evidence fix) | Teflon insulation on fan motor wires ignited by electric arcs | Pass |
+  | t10 carbon dioxide | p. 200, all 5 passages | Modified cartridges at 93 hours using spacecraft materials; **leaves out the 7.5 → 0.1 mm Hg drop** | Partial |
+  | t11 in common | both reports found, but only 1 MCO passage (p. 40, the board's charter letter) | Declined | Fail |
+  | t13 false premise | pp. 169, 172 (the real cause) | Declined instead of correcting the question | Fail |
+
+  Search: evidence found 10/10, right page 10/10 across all fact tests (MCO and Apollo 13). Invented facts: 0.
+- **Why the three failed, and where they're fixed:**
+  - t13: the prompt has no rule for false premises, so the model declines. Stage 3's new prompt adds the rule (already planned).
+  - t10: search gave the model everything; the weaker fallback model plus "keep answers concise" dropped the outcome. Retest on the main model and with stage 3's prompt.
+  - t11: a question naming neither mission gets mostly Apollo 13 passages, because that report has more chunks. Stage 3 will search each report separately when a question covers both (new task added).
+- **Stage 2 exit test: not fully met.** Text, pages and search pass. Two of six answers (t10, t13) don't. Both are answer-writing problems that stage 3 rewrites.
+- **Owner decision (2026-12-22):** commit stage 2 as it stands and carry t10 and t13 into stage 3's exit test. This is an agreed exception to the rule in CLAUDE.md that a stage's exit test passes before the next stage starts.
+- **Decisions:** D-029, D-030; D-006 updated.
+- **Next:** stage 3. Rerun all 14 tests on the main model once its quota resets.
+
 ## 2026-12-22 · Stage 1: Mars Climate Orbiter text (part 2: index and tests, done)
 
 - **Done:**
