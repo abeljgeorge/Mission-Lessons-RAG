@@ -30,7 +30,7 @@ GEMINI_API_KEY=your-key-here
 ## Run
 
 ```powershell
-python ingest.py        # build the index from data/ (stage 1 onwards)
+python ingest.py        # build or update the index from data/ (resumes after a quota stop)
 streamlit run app.py    # the web app
 python rag_system.py    # questions in the terminal
 python eval/run_eval.py # run the test set
@@ -38,7 +38,7 @@ python eval/run_eval.py # run the test set
 
 ## How it works
 
-Report text is split into chunks that each keep their report and page. Chunks are embedded with Gemini and stored in ChromaDB. A question is embedded, the closest chunks are found, and Gemini writes an answer from those chunks only, citing report and page. Photos of figures are described by Gemini first, so they use the same search.
+Report text is split into chunks that each stay on one page and keep their report, page and section. Chunks are embedded with Gemini and stored in ChromaDB. A question is ranked against every chunk two ways, by meaning (embeddings) and by shared keywords (BM25), and the two rankings are combined. Gemini writes an answer from the top 5 chunks only, citing report and page. Photos of figures are described by Gemini first, so they use the same search.
 
 ## Documentation
 

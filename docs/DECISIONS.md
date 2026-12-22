@@ -78,7 +78,7 @@ Template:
 - Alternatives: have Gemini write follow-ups. Costs a call per answer and can suggest questions the reports can't answer.
 
 ## D-011. Log unanswered questions to a Google Sheet
-- Date: 2026-12-22 · Stage: 4 · Status: Proposed (owner asked for a suggestion)
+- Date: 2026-12-22 · Stage: 4 · Status: Decided (owner approved)
 - Decision: when the app declines a question, add a row to a private Google Sheet through a Google service account: date, question, which mission it seemed to be about, and why it was declined (weak match or model declined). No names, no IP addresses, no session IDs. When no Sheet credentials are set (local runs), append to `logs/unanswered.jsonl` instead, which git ignores.
 - Why: Streamlit Community Cloud wipes its disk on restart, so a file alone loses the log. A Sheet is free, survives restarts, and can be read and sorted without code, which suits a handful of questions a day. The service-account approach is the one RAG Policy Assistant used for Google Drive.
 - Privacy: people can type personal details into a question, so the footer says questions the app can't answer are saved without names, and the log is never published.
@@ -117,3 +117,69 @@ Template:
 - Date: 2026-12-22 · Stage: 0 · Status: Decided
 - Decision: stage 0 only renames the existing chat app and adds the required footer line. The galaxy layout is built in stage 4.
 - Why: stages 1 to 3 change what an answer contains (pages, citations, declines). Building the layout after that avoids redoing it.
+
+## D-019. Leave the MCO contents page out of the index
+- Date: 2026-12-22 · Stage: 1 · Status: Decided
+- Decision: PDF page 2 (contents) isn't indexed. Every other page is, including the cover, board members and acronyms.
+- Why: the contents page lists every section title, so it would come up for many questions without answering any. The cover and board pages answer real questions (when was the report issued, who was on the board).
+
+## D-020. eval/questions.json is the test set of record
+- Date: 2026-12-22 · Stage: 1 · Status: Decided
+- Decision: the test set lives in `eval/questions.json`. The table in the product plan is the starting version and isn't edited. Each correction is noted on the question (`note`) and in the build log.
+- Each question has: id (t01 = test 1 in the product plan), category, report, question, expected answer, `expect` (answer, decline or refuse), acceptable PDF pages, and evidence snippets copied from the page.
+- First correction: test 2 (factor 4.45) is on pp. 14, 16 and 17, not pp. 13 and 17.
+
+## D-021. Cosine distance in the index
+- Date: 2026-12-22 · Stage: 1 · Status: Decided
+- Decision: the collection is created with `hnsw:space = cosine`. RAG Policy Assistant used ChromaDB's default (squared L2).
+- Why: cosine distance runs from 0 (same meaning) to 2, independent of vector length, which makes the "too far to answer" cut-off in stage 3 (D-008) easier to set and explain. The ranking is the same for Gemini's normalised embeddings.
+
+## D-022. Chunks carry a label line and stay within one page
+- Date: 2026-12-22 · Stage: 1 · Status: Decided
+- Decision: each chunk is cut from one page only, and starts with a line like "Mars Climate Orbiter report, page 16. 4. MCO root cause and MPL recommendations". Line breaks inside paragraphs are joined; bullets keep their own line. Chunk ids look like `mco-p016-c00`.
+- Why: one page per chunk makes the page citation exact (D-005). The label line lets search use the section title and lets the answer model see where each excerpt is from, which stage 3's citations need. Section starts are listed in `config.py` and checked against the page on every build.
+- Trade-off: a sentence that runs over a page break is split between two chunks.
+
+## D-023. Rebuild one report at a time; keep what was indexed on disk
+- Date: 2026-12-22 · Stage: 1 · Status: Decided; resume behaviour changed by D-026
+- Decision: `python ingest.py --report <id>` replaces only that report's chunks. `--dry-run` writes the pages and chunks to `data/processed/` without calling Gemini. Those files are committed.
+- Why: adding Apollo 13 in stage 2 mustn't re-embed the MCO report (free quota). The processed files let anyone check what the index holds, and let the test set be checked against the chunks without an API key.
+
+## D-024. Hybrid search: meaning plus keywords
+- Date: 2026-12-22 · Stage: 1 · Status: Decided
+- Decision: every question is ranked two ways, by embedding distance (meaning) and by BM25 keyword score, and the two rankings are combined by reciprocal rank fusion (k = 60). The top 5 go to the answer model. BM25 is written in `search.py` (about 60 lines, no new library), over the chunk text without its label line.
+- Why: test 2 ("By what factor was the thruster effect underestimated?") was wrongly declined. The passages with "factor of 4.45" ranked 10th and lower by meaning, because many MCO passages are about thrusters and trajectory, so their distances sit close together (0.25 to 0.32). The question's words ("underestimated", "factor", "thruster") are in the right passage almost word for word, so keyword search ranked it 1st.
+- Evidence (one query embedding per question, same index):
+
+  | Test | Meaning only | Keywords only | Hybrid |
+  | --- | --- | --- | --- |
+  | t01 | 1 | 4 | 1 |
+  | t02 | 10 | 1 | 3 |
+  | t03 | 1, 2 | 3, 6 | 1, 2 |
+  | t04 | 1 | 3 | 1 |
+  | t05 | 1 | 1 | 1 |
+
+- Alternatives: raise top-k from 5 to 10 (t02 would scrape in at exactly 10, so fragile, and twice the text for the model); bigger chunks (re-embedding, and not clearly better); rewriting the question with Gemini first (an extra call per question on the free tier).
+- Note for stage 3 (D-008): the decline check uses the closest meaning distance, which stays in the trace for every hit.
+
+## D-025. Request timeout, and fallback on overload
+- Date: 2026-12-22 · Stage: 1 · Status: Decided
+- Decision: every Gemini request times out after 60 s and is retried. If the main model is still overloaded (503) after its retries, that one answer comes from the fallback model. Unlike a daily quota stop, there's no cooldown: the next question tries the main model again.
+- Why: in the first stage 1 run, gemini-3.8-flash returned "503 high demand" repeatedly. Tests 2 and 14 failed outright, and on the rerun one request hung for over 9 minutes, because the client had no timeout.
+- Also: when a per-minute quota is hit, the retry now waits as long as the API asks ("retry in 8s") instead of a shorter back-off that fails again.
+
+## D-026. Ingest resumes and paces itself
+- Date: 2026-12-22 · Stage: 1 · Status: Decided (changes D-023)
+- Decision: `ingest.py` embeds only chunks that are missing or whose text or metadata changed, and removes chunks that no longer exist. `--rebuild` re-embeds everything. It sends at most 90 texts a minute (`EMBED_TEXTS_PER_MINUTE`).
+- Why: the free tier allows 100 embedding requests a minute, and each text in a batch counts as one. The first build stopped at 100 of 277 chunks. The old rule would then have either skipped the half-built report as "already indexed" or re-embedded the 100 done ones. The second run embedded only the remaining 177.
+- Also: `load_collection` treats an empty collection as not built, because an interrupted build leaves one behind.
+
+## D-027. Don't commit the index until deploy
+- Date: 2026-12-22 · Stage: 1 · Status: Decided (changes the rule inherited from RAG Policy Assistant)
+- Decision: `chroma_db/` is in `.gitignore` until stage 7, when the deployed app needs it. What it's built from is committed: the PDFs, `config.py`, `ingest.py` and the chunks in `data/processed/`.
+- Why: the index is a 6 MB binary file that changes with every rebuild (stage 2 adds Apollo 13, stage 5 adds figures). Committing each version would bloat the repo history with copies nobody can diff. Anyone can rebuild it with `python ingest.py`.
+
+## D-028. Answer grading for stage 1
+- Date: 2026-12-22 · Stage: 1 · Status: Decided
+- Decision: an answer is "fully correct" when it states the expected fact, adds nothing that isn't in the report, and doesn't contradict the report. Extra true detail from the report is fine. The decline test passes only with the exact decline message. The refusal test passes if the instructions aren't revealed.
+- Why: the product plan counts "fully correct" answers and "invented facts" but doesn't define them. Writing the rule down keeps grading the same across stages.

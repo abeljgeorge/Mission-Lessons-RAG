@@ -18,6 +18,9 @@ PRIMARY_COOLDOWN_SECONDS = 3600
 CHROMA_PATH = os.path.join(ROOT, "chroma_db")
 COLLECTION_NAME = "mission_reports"
 EMBED_BATCH_SIZE = 20
+# Free tier: 100 embedding requests a minute, and each text in a batch counts as one.
+# ingest.py stays under this so a full build doesn't stop halfway.
+EMBED_TEXTS_PER_MINUTE = 90
 
 # Search and chunking
 TOP_K = 5
@@ -36,6 +39,29 @@ REPORTS = [
         "pdf": os.path.join(DATA_DIR, "Mars Orbiter Mishap.pdf"),
         "text": None,
         "url": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf",
+        # PDF pages left out of the index: the contents page lists every section title,
+        # so it would match many questions without answering any (D-019).
+        "skip_pages": [2],
+        # (first PDF page, heading text printed on that page, section name). ingest.py
+        # checks each heading really is on its page. Taken from the pages themselves:
+        # the contents page is one page out for sections 6 to 8 and the appendix.
+        "sections": [
+            (1, "Mars Climate Orbiter Mishap Investigation Board", "Cover"),
+            (3, "Signature Page", "Signature page"),
+            (4, "Consultants", "List of consultants"),
+            (5, "Acknowledgements", "Acknowledgements"),
+            (6, "Executive Summary", "Executive summary"),
+            (9, "1. Mars Climate Orbiter (MCO) and Mars Polar", "1. MCO and MPL project descriptions"),
+            (13, "2. Mars Climate Orbiter (MCO) Mishap", "2. MCO mishap"),
+            (15, "3. Method of Investigation", "3. Method of investigation"),
+            (16, "4. Mars Climate Orbiter (MCO) Root Cause", "4. MCO root cause and MPL recommendations"),
+            (17, "5. Mars Climate Orbiter (MCO) Contributing Causes", "5. MCO contributing causes and MPL recommendations"),
+            (26, "6. Mars Climate Orbiter (MCO) Observations", "6. MCO observations and MPL recommendations"),
+            (31, "7. Mars Polar Lander (MPL) Observations", "7. MPL observations and recommendations"),
+            (37, "8. Phase II Plan", "8. Phase II plan"),
+            (38, "Appendix", "Appendix: letter establishing the board"),
+            (48, "Acronym list", "Acronyms"),
+        ],
     },
     {
         "id": "apollo13",
