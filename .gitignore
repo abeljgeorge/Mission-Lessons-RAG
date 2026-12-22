@@ -1,0 +1,15 @@
+# Secrets
+.env
+.streamlit/secrets.toml
+credentials.json
+token.json
+
+# Python
+__pycache__/
+/venv*/
+
+# Local scratch
+# Unanswered-question log when running locally (D-011)
+logs/
+
+# chroma_db/ is intentionally tracked: the deployed app reads the pre-built index.

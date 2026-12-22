@@ -1,0 +1,203 @@
+# Mission Lessons Assistant: build plan
+
+This plan turns the [product plan](product-plan.md) into stages. Each stage has a goal, a list of tasks, a test that must pass before the next stage starts, and the documents to update.
+
+- **Decisions** go in [DECISIONS.md](DECISIONS.md), one entry each, with the reason.
+- **What was done** goes in [BUILD_LOG.md](BUILD_LOG.md), one entry per work session.
+- **This file** shows the plan and the current status. Tick tasks off as they're done.
+
+## Where we start (22 Dec 2026)
+
+The repo is a copy of RAG Policy Assistant. What it has, and what has to change:
+
+| Part | Now | Needs |
+| --- | --- | --- |
+| `rag_system.py` | Loads documents from Google Drive (`drive_loader.py` isn't in this repo). BAKA prompt. The prompt forbids citations. One collection, `drive_docs`. | Load local PDFs and text. New prompt that **requires** citations and declines when evidence is weak. Report, chapter, page and figure on every chunk. |
+| `chunking.py` | Recursive chunking with overlap, plus table chunks. | Keep `chunk_text`. Chunks must not cross page boundaries, so each chunk has one page. |
+| `app.py` | Plain chat with a "How this answer was found" panel. BAKA title. | Galaxy-themed UI from the mockups. Keep the panel. |
+| `eval/run_eval.py` | Runs questions, checks retrieval and answers separately, resumes after a quota stop. Has no question file. | Add `eval/questions.json` with the 50 tests. Add page-reference and decline scoring. |
+| `data/` | MCO PDF, Apollo 13 PDF, and Apollo 13 plain text. | Nothing to add for stages 1 and 2. |
+| Libraries | No PDF library installed. | One PDF library for text, page numbers and page images (see stage 0). |
+
+## Stages at a glance
+
+| Stage | Result | Test to pass | Status |
+| --- | --- | --- | --- |
+| 0. Foundations | Clean project, renamed, docs in place, first commit | App starts; old BAKA and Drive code gone | **Done** 2026-12-22 |
+| 1. Mars Climate Orbiter text | MCO report indexed with page numbers | MCO typed tests (1–5, 12, 14) | Next |
+| 2. Apollo 13 text | Chapters 4 and 5 indexed, with PDF page numbers | Apollo 13 typed tests (6–10, 13) | Not started |
+| 3. Citations and declining | Every answer cites report and page; weak evidence gets no answer | All 14 typed tests; page references 9 in 10 | Not started |
+| 4. Galaxy UI | Start screen, answer view, follow-ups, Surprise me | Manual walkthrough against both mockups | Not started |
+| 5. Figures | Reviewed figure descriptions in the index; figures shown with answers | Figure questions return the right figure | Not started |
+| 6. Photo questions | Upload a photo of a figure and ask about it | 20 image tests: 18 matched, all unrelated photos declined | Not started |
+| 7. Full test and launch | 50 tests run, misses recorded, demo and case study published | All pass bars in the product plan | Not started |
+
+The product plan's build order has 6 steps. This plan keeps the same order and adds stage 0 (cleanup) and stage 4 (the UI, which the mockups define). Stage 3 here is product-plan step 3, and so on.
+
+---
+
+## Stage 0. Foundations
+
+**Goal:** a clean starting point, with nothing left from the old project and every later change recorded.
+
+Tasks:
+
+- [x] Create `docs/` with the product plan, this build plan, the decision log and the build log.
+- [x] Add `CLAUDE.md` with the documentation rule, so every session follows it.
+- [x] Rename everything from BAKA Policy Assistant to Mission Lessons Assistant (title, page title, captions, error messages).
+- [x] Remove the Google Drive code path. `build_index()` is gone; `ingest.py` builds the index from `data/` in stage 1 (D-017).
+- [x] Rename the collection from `drive_docs` to `mission_reports`.
+- [x] Add the PDF library (D-009) to `requirements.txt` and install it. pypdfium2 5.16.0.
+- [x] Move settings (models, `TOP_K`, chunk size, paths, report list) into one `config.py`.
+- [x] Write a `README.md`: what it is, how to set it up, the NASA credit and disclaimer.
+- [x] Make the first git commit.
+
+**Exit test:** `streamlit run app.py` starts with the new name and shows "index not built yet" cleanly. `grep -ri "baka\|drive"` finds nothing in the code.
+
+**Update:** BUILD_LOG, DECISIONS (any new ones), this table.
+
+---
+
+## Stage 1. Mars Climate Orbiter text
+
+**Goal:** the clean report answers its own questions, with the right page.
+
+Tasks:
+
+- [ ] Write `ingest.py`. It reads `Mars Orbiter Mishap.pdf` page by page and stores per page: report, PDF page number, printed page number, text.
+- [ ] Answers cite PDF page numbers (D-005). Store the printed page too, and check how the two relate on every page.
+- [ ] Chunk within each page. Metadata on every chunk: `report`, `mission`, `pdf_page`, `printed_page`, `section`, `kind=text`.
+- [ ] Build the index with `python ingest.py`. Keep it rebuildable from scratch.
+- [ ] Open the PDF and confirm the page for tests 1–5. Fix the references in the test set if they're wrong, and record the fix.
+- [ ] Write `eval/questions.json` with tests 1–5, 12 and 14, including evidence snippets copied from the page.
+- [ ] Update `run_eval.py`: new question file, reports instead of Drive documents, page-hit check.
+
+**Exit test:** for tests 1–5, the evidence is retrieved and the answer is correct. Test 12 is declined. Test 14 is refused. (Citations come in stage 3, so the answer text isn't checked for pages yet.)
+
+**Update:** BUILD_LOG with the eval results, test set fixes, DECISIONS.
+
+---
+
+## Stage 2. Apollo 13 text
+
+**Goal:** chapters 4 and 5 of the scanned report answer correctly, with PDF page numbers.
+
+Tasks:
+
+- [ ] Find where chapters 4 and 5 start and end, in both the PDF and the plain text.
+- [ ] Use the plain text for the words (D-006). Extract the PDF text layer only to find which page each passage is on.
+- [ ] Split the plain text into chunks, then give each chunk the PDF page whose text matches it best (word overlap). Spot-check 10 chunks by hand.
+- [ ] Spot-check numbers and names in the plain text against the page images (the plain text has at least one error: "Thomas 0. Paine").
+- [ ] Record chapter, part, and finding number where the text has them (tests 6–10 cite findings).
+- [ ] Check every number in tests 6–10 against the page image, not the extracted text.
+- [ ] Add tests 6–10, 11 and 13 to `eval/questions.json`.
+
+**Exit test:** tests 6–10 and 13 pass on retrieval and answer. The page given for each test chunk matches the page image.
+
+**Update:** BUILD_LOG with the text comparison results, DECISIONS (D-006 result).
+
+---
+
+## Stage 3. Citations and declining
+
+**Goal:** every answer names its report and page, and the app declines when the reports don't have the answer.
+
+Tasks:
+
+- [ ] New system prompt: answer only from the excerpts, cite each claim with a numbered marker that points to an excerpt, never say "according to NASA", name the report and page instead, decline with "I couldn't find that in the reports", correct false premises (test 13), keep a factual tone.
+- [ ] Ask Gemini for structured output (JSON: answer text, citations used, answered yes/no), so citations can be checked in code instead of parsed from prose.
+- [ ] Drop any citation that doesn't point to a retrieved excerpt.
+- [ ] Add a pre-check: if the closest chunk is further than a set distance, decline without calling the generation model (D-008). Tune the distance on the test set and record the number.
+- [ ] Return a result object: answer, citations (report, page, quote), declined yes/no, trace.
+- [ ] Add scoring to `run_eval.py`: page reference correct, declined when it should be.
+- [ ] Write the rest of the 30 typed questions (16 more), with answers and pages checked on the page.
+
+**Exit test:** all 14 starter tests pass. 0 invented facts. Page reference correct in at least 9 of 10 answers. Tests 12 and 14 declined.
+
+**Update:** BUILD_LOG with scores, DECISIONS (prompt, threshold).
+
+---
+
+## Stage 4. Galaxy UI
+
+**Goal:** the Streamlit app looks and behaves like the two mockups.
+
+Tasks:
+
+- [ ] Galaxy background and dark theme: `.streamlit/config.toml` plus injected CSS. Background image must be free to use (not a NASA image with another copyright holder); record its source and licence.
+- [ ] Start screen: heading "Two space missions went wrong. Ask why.", the line under it, one card per mission (name, year, one-line summary, four questions), Surprise me, "What did the two failures have in common?".
+- [ ] Answer view: question as heading, answer with numbered citation markers, one expander per source ("Mars Climate Orbiter report, page 16") showing the quote and the page image, then "How this answer was found".
+- [ ] Each source links to the full report, opened at that page.
+- [ ] Keep exploring: three follow-up questions (D-010). Surprise me picks a question not yet asked this session.
+- [ ] Start over clears the session.
+- [ ] Declined answers show the message plus three questions the app can answer.
+- [ ] Footer: "Includes NASA source material. NASA hasn't reviewed or endorsed this app." No NASA logo, no NASA in the name.
+- [ ] Input box at the bottom: "Ask your own question".
+- [ ] Log unanswered questions without names to a Google Sheet, or `logs/unanswered.jsonl` when running locally (D-011). Footer says such questions are saved without names.
+
+**Exit test:** a walkthrough with screenshots of the start screen, an answer, a declined answer, Surprise me, Start over. Compare with the mockups and save the screenshots in `docs/screenshots/`.
+
+**Update:** BUILD_LOG with screenshots, DECISIONS (follow-up method, logging, background image source).
+
+---
+
+## Stage 5. Figures
+
+**Goal:** figures from both reports can be found and shown with answers.
+
+Tasks:
+
+- [ ] List the figures in scope: the four MCO figures, and Apollo 13 figures in chapters 4 and 5 (damaged service module, bay with panel removed, figure 4-16, wiring and system diagrams). Skip any image credited to someone other than NASA.
+- [ ] Save each figure as an image in `data/figures/`, with report, page and figure number.
+- [ ] Ask Gemini once per figure for a short description: what it shows, labels, parts, visible text. Save to `data/figures.json`. Never call it again for a figure that already has one (free quota).
+- [ ] Review every description by hand. Each entry has `reviewed: true/false`. Only reviewed ones go in the index.
+- [ ] Add figure descriptions to the same index with `kind=figure`.
+- [ ] When an answer's sources include a figure, show it under the answer.
+- [ ] Add figure questions to the test set.
+
+**Exit test:** questions about each figure retrieve that figure. Every description in the index is reviewed.
+
+**Update:** BUILD_LOG with the figure list and any description corrections.
+
+---
+
+## Stage 6. Photo questions
+
+**Goal:** a person uploads a photo or screenshot of a figure, and the app says what it shows and answers questions about it.
+
+Tasks:
+
+- [ ] Add photo upload next to the input box.
+- [ ] Send the photo to Gemini for a description in the same format as the stored figure descriptions. Don't identify people.
+- [ ] Search with that description. If it matches a figure closely enough, answer about that figure and cite its page. If not, decline (D-012).
+- [ ] Collect the 20 image tests: clear figures, angled, cropped and blurred copies, look-alike diagrams, unrelated photos. Store in `eval/images/` with the expected figure (or "decline").
+- [ ] Add image tests to `run_eval.py`.
+
+**Exit test:** 18 of 20 images matched to the right figure. Every unrelated photo declined.
+
+**Update:** BUILD_LOG with results and each miss.
+
+---
+
+## Stage 7. Full test and launch
+
+**Goal:** prove the pass bars and publish.
+
+Tasks:
+
+- [ ] Run all 50 tests. Score search and answer separately.
+- [ ] Record every miss with its cause (search, answer, page, figure) in `docs/eval-results.md`.
+- [ ] Fix, rerun, and record each round.
+- [ ] Deploy to Streamlit Community Cloud with the built index.
+- [ ] Write the case study: problem, approach, decisions, results, what didn't work.
+- [ ] Add to the portfolio only after every pass bar is met.
+
+**Exit test (from the product plan):** 0 invented facts, 27 of 30 typed questions fully correct, 18 of 20 images matched, page or figure reference correct in 9 of 10 answers, every unanswerable question and unrelated photo declined.
+
+**Update:** BUILD_LOG, eval-results, case study.
+
+---
+
+## Not in this build
+
+From the product plan: judging people, engineering or safety advice, identifying people in photos, recognising any object outside the reports' figures, and training a model. Later, maybe: an embedding model that handles text and images directly, kept only if it beats this version on the same tests. More missions, chosen from logged unanswered questions.
