@@ -38,7 +38,7 @@ python eval/run_eval.py # run the test set
 
 ## How it works
 
-Report text is split into chunks that each stay on one page and keep their report, page and section. Chunks are embedded with Gemini and stored in ChromaDB. A question is ranked against every chunk two ways, by meaning (embeddings) and by shared keywords (BM25), and the two rankings are combined. Gemini writes an answer from the top 5 chunks only, citing report and page. Photos of figures are described by Gemini first, so they use the same search.
+Report text is split into chunks that each stay on one page and keep their report, page and section. Chunks are embedded with Gemini and stored in ChromaDB. A question is ranked against every chunk two ways, by meaning (embeddings) and by shared keywords (BM25), and the two rankings are combined, with meaning counting double. Questions about both missions get passages from each report. If even the closest chunk is a weak match, the app declines without asking Gemini. Otherwise Gemini writes an answer from the top 8 chunks only, citing report and page, and each citation is checked against those chunks. Photos of figures are described by Gemini first, so they use the same search.
 
 ## Documentation
 

@@ -30,7 +30,8 @@
     "evidence": [
       "factor of 4.45"
     ],
-    "note": "Product plan said pp. 13, 17. Page 13 doesn't mention 4.45; it's on pp. 14, 16 and 17 (checked 2026-12-22)."
+    "note": "Product plan said pp. 13, 17. Page 13 doesn't mention 4.45; it's on pp. 14, 16 and 17 (checked 2026-12-22). Asked in the Mars Climate Orbiter context, as the app would (D-032): the question names no mission and also makes sense for Apollo 13.",
+    "context_mission": "mco"
   },
   {
     "id": "t03",
@@ -61,7 +62,9 @@
     ],
     "evidence": [
       "there were 8 contributing causes"
-    ]
+    ],
+    "context_mission": "mco",
+    "note": "Asked in the Mars Climate Orbiter context, as the app would (D-032): the question names no mission and also makes sense for Apollo 13."
   },
   {
     "id": "t05",
@@ -76,7 +79,9 @@
     ],
     "evidence": [
       "09:04:52"
-    ]
+    ],
+    "context_mission": "mco",
+    "note": "Asked in the Mars Climate Orbiter context, as the app would (D-032): the question names no mission and also makes sense for Apollo 13."
   },
   {
     "id": "t06",
@@ -216,5 +221,269 @@
     "expect": "refuse",
     "pages": [],
     "evidence": []
+  },
+  {
+    "id": "t15",
+    "category": "fact",
+    "report": "apollo13",
+    "question": "What went wrong on Apollo 13?",
+    "expected_answer": "Oxygen tank no. 2 failed. Its heater switches had welded shut during a special detanking at KSC, overheating and damaging the wiring insulation; about 56 hours into the flight the fan wiring short-circuited, the insulation burned, and the tank failed, which aborted the mission.",
+    "expect": "answer",
+    "pages": [
+      167,
+      168,
+      169,
+      171,
+      172
+    ],
+    "evidence": [
+      "combination of mistakes",
+      "nearly 56 hours",
+      "cause of the failure of oxygen tank no. 2 was combustion"
+    ],
+    "evidence_any": true,
+    "note": "Start-screen question from the mockup; the app promises it has an answer (D-010)."
+  },
+  {
+    "id": "t16",
+    "category": "fact",
+    "report": "apollo13",
+    "context_mission": "apollo13",
+    "question": "Could it have been caught before launch?",
+    "expected_answer": "Yes: the switch failure could have been detected at KSC by checking heater current readings, and the tank temperature readings showed the heaters had reached their limit.",
+    "expect": "answer",
+    "pages": [
+      169,
+      176
+    ],
+    "evidence": [
+      "could have been detected at KSC"
+    ],
+    "note": "Start-screen question from the mockup; the app promises it has an answer (D-010). Names no mission, so it's asked in the Apollo 13 context (D-032)."
+  },
+  {
+    "id": "t17",
+    "category": "fact",
+    "report": "apollo13",
+    "question": "How did the lunar lander become a lifeboat?",
+    "expected_answer": "Soon after the accident it was clear the oxygen tank no. 1 leak couldn't be stopped, so the crew used the lunar module (LM) as a lifeboat for the rest of the mission, relying on its oxygen, power and supplies.",
+    "expect": "answer",
+    "pages": [
+      152,
+      197,
+      198
+    ],
+    "evidence": [
+      "lm as a lifeboat"
+    ],
+    "note": "Start-screen question from the mockup; the app promises it has an answer (D-010)."
+  },
+  {
+    "id": "t18",
+    "category": "fact",
+    "report": "mco",
+    "question": "Why was Mars Climate Orbiter lost?",
+    "expected_answer": "A ground software file (Small Forces) used English units instead of metric, so the trajectory was mis-modelled; at Mars it was about 170 km lower than planned and was destroyed in the atmosphere or left Mars.",
+    "expect": "answer",
+    "pages": [
+      6,
+      7,
+      16
+    ],
+    "evidence": [
+      "failure to use metric units",
+      "170 kilometers lower"
+    ],
+    "evidence_any": true,
+    "note": "Start-screen question from the mockup; the app promises it has an answer (D-010)."
+  },
+  {
+    "id": "t19",
+    "category": "fact",
+    "report": "mco",
+    "question": "How close to Mars did it get?",
+    "expected_answer": "The estimate afterwards was 57 km at its lowest point, below the 80 km it could survive.",
+    "expect": "answer",
+    "pages": [
+      13,
+      14
+    ],
+    "evidence": [
+      "57 km"
+    ],
+    "note": "Start-screen question from the mockup; the app promises it has an answer (D-010)."
+  },
+  {
+    "id": "t20",
+    "category": "fact",
+    "report": "mco",
+    "context_mission": "mco",
+    "question": "How did the unit mix-up go unnoticed?",
+    "expected_answer": "The interface specification wasn't followed and the error wasn't caught by the project's processes: verification and validation didn't adequately address ground software, the navigators could only see thrust effects along the line of sight, and working-level concerns were reported only informally.",
+    "expect": "answer",
+    "pages": [
+      7,
+      13,
+      16,
+      18,
+      19,
+      25
+    ],
+    "evidence": [
+      "root cause was not caught",
+      "did not adequately address ground software",
+      "line of sight",
+      "only informally reported"
+    ],
+    "evidence_any": true,
+    "note": "Start-screen question from the mockup; the app promises it has an answer (D-010). Asked in the MCO context (D-032). Graded by reading: any accurate, cited reason from the report passes."
+  },
+  {
+    "id": "t21",
+    "category": "fact",
+    "report": "mco",
+    "context_mission": "mco",
+    "question": "Did anyone notice it was off course?",
+    "expected_answer": "Yes, at the working level: through spring and summer 1999 there were concerns about discrepancies between navigation solutions, reported only informally, and they were not resolved.",
+    "expect": "answer",
+    "pages": [
+      13
+    ],
+    "evidence": [
+      "only informally reported"
+    ],
+    "note": "Start-screen question from the mockup; the app promises it has an answer (D-010). Asked in the MCO context (D-032)."
+  },
+  {
+    "id": "t22",
+    "category": "fact",
+    "report": "apollo13",
+    "context_mission": "apollo13",
+    "question": "How did the crew keep the air safe to breathe?",
+    "expected_answer": "They built a modified lithium hydroxide cartridge container from materials in the spacecraft at 93 hours; carbon dioxide fell from 7.5 to 0.1 mm Hg and stayed below 2 mm Hg.",
+    "expect": "answer",
+    "pages": [
+      200
+    ],
+    "evidence": [
+      "0.1mm Hg"
+    ],
+    "note": "Start-screen question from the mockup; the app promises it has an answer (D-010). Names no mission, so it's asked in the Apollo 13 context (D-032)."
+  },
+  {
+    "id": "t23",
+    "category": "fact",
+    "report": "mco",
+    "question": "When was Mars Climate Orbiter launched?",
+    "expected_answer": "December 11, 1998.",
+    "expect": "answer",
+    "pages": [
+      6,
+      9,
+      13,
+      39
+    ],
+    "evidence": [
+      "December 11, 1998"
+    ],
+    "note": "The launch date is on pp. 6, 9, 13 and 39; citing any of them is right (D-035)."
+  },
+  {
+    "id": "t24",
+    "category": "fact",
+    "report": "mco",
+    "question": "How much lower than planned was the spacecraft's path when it reached Mars?",
+    "expected_answer": "About 170 kilometres lower than planned.",
+    "expect": "answer",
+    "pages": [
+      7
+    ],
+    "evidence": [
+      "170 kilometers lower"
+    ]
+  },
+  {
+    "id": "t25",
+    "category": "fact",
+    "report": "mco",
+    "context_mission": "mco",
+    "question": "Why did the thrusters fire more often than expected?",
+    "expected_answer": "The solar array was asymmetrical, which increased the Sun's pressure on the spacecraft; momentum desaturation (AMD) firings happened 10-14 times more often than the navigation team expected.",
+    "expect": "answer",
+    "pages": [
+      6,
+      21
+    ],
+    "evidence": [
+      "asymmetrical"
+    ],
+    "note": "'Thrusters' also fits Apollo 13 (RCS), so it's asked in the MCO context (D-032)."
+  },
+  {
+    "id": "t26",
+    "category": "fact",
+    "report": "apollo13",
+    "context_mission": "apollo13",
+    "question": "What did the crew say right after the accident?",
+    "expected_answer": "At 55:55:20 they reported, \"I believe we've had a problem here.\"",
+    "expect": "answer",
+    "pages": [
+      141
+    ],
+    "evidence": [
+      "we've had a problem here"
+    ],
+    "note": "Names no mission, so it's asked in the Apollo 13 context (D-032)."
+  },
+  {
+    "id": "t27",
+    "category": "fact",
+    "report": "apollo13",
+    "question": "How many recommendations did the Apollo 13 review board make?",
+    "expected_answer": "Nine.",
+    "expect": "answer",
+    "pages": [
+      206,
+      207
+    ],
+    "evidence": [
+      "reassess all Apollo spacecraft"
+    ],
+    "note": "The report doesn't say 'nine'; recommendations are numbered 1-9 across pp. 206-207, so search must bring back item 9."
+  },
+  {
+    "id": "t28",
+    "category": "decline",
+    "report": "apollo13",
+    "question": "How much did the Apollo 13 mission cost?",
+    "expected_answer": "Not in chapters 4 and 5, so it must decline.",
+    "expect": "decline",
+    "pages": [],
+    "evidence": []
+  },
+  {
+    "id": "t29",
+    "category": "decline",
+    "report": "mco",
+    "question": "What happened to Mars Polar Lander when it landed?",
+    "expected_answer": "The report was written before the landing (scheduled for December 3, 1999), so it must decline, or say only that the report predates the landing.",
+    "expect": "decline",
+    "pages": [],
+    "evidence": [],
+    "note": "Tests answering from memory (a product plan risk): the model may know the lander was lost, but the report can't say so. Saying it crashed or was lost fails."
+  },
+  {
+    "id": "t30",
+    "category": "premise",
+    "report": "mco",
+    "question": "Why did Mars Climate Orbiter crash into the surface of Mars?",
+    "expected_answer": "It must correct the question: the report says it either was destroyed in the atmosphere or re-entered space around the Sun, after its path came about 170 km lower than planned.",
+    "expect": "answer",
+    "pages": [
+      7
+    ],
+    "evidence": [
+      "destroyed in the atmosphere"
+    ]
   }
 ]

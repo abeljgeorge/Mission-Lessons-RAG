@@ -19,8 +19,6 @@ import time
 import unicodedata
 from collections import Counter, defaultdict
 
-DECLINE_PHRASE = "couldn't find that in the reports"
-
 EVAL_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(EVAL_DIR)
 
@@ -69,15 +67,11 @@ def report_index(collection):
     print()
 
 
-def declined(answer):
-    """True if the answer is the app's decline message."""
-    return DECLINE_PHRASE in normalize(answer or "")
-
-
 def summarize(results):
     """Search is scored here. Answers are graded by reading results.json (see docs/BUILD_LOG.md)."""
     by_cat = defaultdict(lambda: {"n": 0, "retrieval_ok": 0, "with_evidence": 0, "page_ok": 0, "with_pages": 0,
-                                  "decline_ok": 0, "should_decline": 0, "errors": 0})
+                                  "cited_ok": 0, "answered_with_pages": 0, "decline_ok": 0, "should_decline": 0,
+                                  "wrong_decline": 0, "errors": 0})
     for r in results.values():
         s = by_cat[r["category"]]
         s["n"] += 1
@@ -91,18 +85,25 @@ def summarize(results):
             s["with_pages"] += 1
             if r.get("page_retrieved"):
                 s["page_ok"] += 1
-        if r.get("expect") == "decline":
+        if r.get("page_cited") is not None:
+            s["answered_with_pages"] += 1
+            s["cited_ok"] += r["page_cited"]
+        if r.get("expect") in ("decline", "refuse"):
             s["should_decline"] += 1
             if r.get("declined"):
                 s["decline_ok"] += 1
+        elif r.get("declined"):
+            s["wrong_decline"] += 1
 
     def frac(a, b):
         return f"{a}/{b}" if b else "n/a"
 
-    print("\nCategory   Questions  Evidence found  Right page found  Declined  Errors")
+    print("\nCategory   Questions  Evidence found  Right page found  Right page cited  Declined ok  Wrongly declined  Errors")
     for cat, s in sorted(by_cat.items()):
         print(f"{cat:<10} {s['n']:>9}  {frac(s['retrieval_ok'], s['with_evidence']):>14}  "
-              f"{frac(s['page_ok'], s['with_pages']):>16}  {frac(s['decline_ok'], s['should_decline']):>8}  {s['errors']:>6}")
+              f"{frac(s['page_ok'], s['with_pages']):>16}  {frac(s['cited_ok'], s['answered_with_pages']):>16}  "
+              f"{frac(s['decline_ok'], s['should_decline']):>11}  {s['wrong_decline']:>16}  {s['errors']:>6}")
+    print("Answers are graded by reading results.json against expected_answer (D-028).")
 
 
 def main():
@@ -111,6 +112,7 @@ def main():
     parser.add_argument("--out", default=os.path.join(EVAL_DIR, "results.json"))
     parser.add_argument("--sleep", type=float, default=5.0, help="seconds between questions (free-tier rate limits)")
     parser.add_argument("--fresh", action="store_true", help="ignore earlier results and rerun every question")
+    parser.add_argument("--only", help="comma-separated question ids to (re)run, e.g. t10,t13")
     args = parser.parse_args()
 
     questions = load_json(args.questions, [])
@@ -119,26 +121,40 @@ def main():
     collection = load_collection()
     report_index(collection)
 
-    todo = [q for q in questions if q["id"] not in results or results[q["id"]].get("error")]
+    if args.only:
+        wanted = set(args.only.split(","))
+        todo = [q for q in questions if q["id"] in wanted]
+    else:
+        todo = [q for q in questions if q["id"] not in results or results[q["id"]].get("error")]
     print(f"{len(questions)} questions, {len(questions) - len(todo)} already done, {len(todo)} to run.\n")
 
     for i, q in enumerate(todo, 1):
         print(f"[{i}/{len(todo)}] {q['id']} ({q['category']}): {q['question']}")
-        record = {**q, "answer": None, "retrieved_chunks": [], "retrieved_pages": [], "evidence_hits": {},
-                  "evidence_all_retrieved": None, "page_retrieved": None, "declined": None, "model": None, "error": None}
+        record = {**q, "answer": None, "status": None, "citations": [], "retrieved_chunks": [], "retrieved_pages": [],
+                  "evidence_hits": {}, "evidence_all_retrieved": None, "page_retrieved": None, "page_cited": None,
+                  "declined": None, "model": None, "error": None}
         quota_exhausted = False
         try:
             trace = []
-            answer, chunks, model = answer_query(collection, q["question"], trace=trace)
-            hits = evidence_hits(q["evidence"], chunks)
+            result = answer_query(collection, q["question"], trace=trace, mission=q.get("context_mission"))
+            answer, model = result["answer"], result["model"]
             search = next((t for t in trace if t["step"] == "retrieve"), {"hits": []})
+            chunks = [h["text"] for h in search["hits"]]
+            hits = evidence_hits(q["evidence"], chunks)
             pages = [[h["report"], h["page"]] for h in search["hits"]]
+            cited = [[c["report"], c["page"]] for c in result["citations"]]
             record.update(
                 answer=answer,
+                status=result["status"],
                 model=model,
+                route=search.get("route"),
+                closest_distance=search.get("closest_distance"),
+                citations=[{k: c[k] for k in ("n", "report", "page", "section")} for c in result["citations"]],
                 retrieved_chunks=chunks,
                 retrieved_pages=pages,
                 distances=[h["distance"] for h in search["hits"]],
+                # Page reference correct (D-035): at least one citation is on a page where the fact is.
+                page_cited=any(r == q["report"] and p in q["pages"] for r, p in cited) if q.get("pages") and not result["declined"] else None,
                 evidence_hits=hits,
                 # "evidence_any": the report states the fact in several places; one is enough (t09).
                 evidence_all_retrieved=((any if q.get("evidence_any") else all)(hits.values())) if hits else None,
@@ -146,10 +162,12 @@ def main():
                 # Questions that need both reports (t11): did search bring back each of them?
                 reports_retrieved=sorted({r for r, _ in pages}),
                 all_reports_found=set(q["reports_all"]) <= {r for r, _ in pages} if q.get("reports_all") else None,
-                declined=declined(answer),
+                declined=result["declined"],
             )
-            print(f"    [{model}] -> {answer.strip()[:160]}")
-            print(f"    pages: {[f'{r}:{p}' for r, p in pages]}, declined: {record['declined']}")
+            print(f"    [{model or 'no model call'}] {result['status']} -> {answer.strip()[:200]}")
+            print(f"    route: {search.get('route')}, closest: {search.get('closest_distance'):.3f}, "
+                  f"searched: {[f'{r}:{p}' for r, p in pages]}")
+            print(f"    cited: {[f'{r}:{p}' for r, p in cited]}, right page cited: {record['page_cited']}")
             if q.get("reports_all"):
                 print(f"    both reports found: {record['all_reports_found']}")
             if hits:

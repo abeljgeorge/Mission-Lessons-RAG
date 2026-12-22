@@ -23,7 +23,19 @@ EMBED_BATCH_SIZE = 20
 EMBED_TEXTS_PER_MINUTE = 90
 
 # Search and chunking
-TOP_K = 5
+TOP_K = 8  # was 5; raised with the keyword weight below (D-037)
+# Weight of the keyword ranking against the meaning ranking (1.0) in fusion (D-037).
+KEYWORD_WEIGHT = 0.5
+# Questions about both missions get, from each report, this many excerpts chosen by the question
+# plus this many from the report's summary pages (D-031, D-036).
+TOP_K_PER_REPORT = 2
+SUMMARY_K_PER_REPORT = 2
+# Summary passages are ranked by this, not by the question's words: a comparison of two failures
+# needs each board's account of what went wrong (D-036).
+OVERVIEW_QUERY = "What caused the failure, what went wrong, and why wasn't it caught?"
+# Decline without calling the answer model when the closest chunk is further than this (D-008).
+# Set from eval/check_search.py: answerable questions <= 0.308, off-topic >= 0.388.
+MAX_DISTANCE = 0.35
 CHUNK_SIZE = 400
 CHUNK_OVERLAP = 80
 
@@ -42,6 +54,8 @@ REPORTS = [
         # PDF pages left out of the index: the contents page lists every section title,
         # so it would match many questions without answering any (D-019).
         "skip_pages": [2],
+        # Where the report states its overall findings: executive summary and root cause (D-036).
+        "summary_pages": [6, 7, 16],
         # (first PDF page, heading text printed on that page, section name). ingest.py
         # checks each heading really is on its page. Taken from the pages themselves:
         # the contents page is one page out for sections 6 to 8 and the appendix.
@@ -75,6 +89,8 @@ REPORTS = [
         "url": "https://ntrs.nasa.gov/api/citations/20170000913/downloads/20170000913.pdf",
         # Chapters 4 and 5 only, for now (D-002): text lines 4053 to the end, PDF pages 108-208.
         "text_lines": (4053, None),
+        # Chapter 5, part 1: the board's account of what happened and why (D-036).
+        "summary_pages": [167, 168, 169],
         "pdf_pages": (108, 208),
         # Lines 6121-6183 repeat lines 6058-6120 word for word (findings 9-11). The PDF has them
         # once (page 180). ingest.py checks the two copies match before dropping the second (D-029).
