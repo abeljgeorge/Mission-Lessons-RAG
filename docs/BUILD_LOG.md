@@ -15,6 +15,49 @@ Template:
 
 ---
 
+## 2026-12-22 · Stage 3: Citations and declining (in progress: exit test not yet met)
+
+- **Done:**
+  - New answer prompt and JSON output (D-033), with a rule against invented causes after t13 linked the 46:40 quantity-probe short circuit to the accident.
+  - Citations are checked and renumbered in code. An answer with no valid citation isn't shown (D-034). The answer is now a list of sentences, each with its excerpt numbers, and the code writes the markers (D-038).
+  - Search routing: a question goes to one report, both, or all (D-031). Tests carry the mission the app would be showing (D-032). Comparison questions also get each report's summary passages (D-036).
+  - Decline before generating when the closest chunk is further than 0.35 (D-008), checked against all 30 tests plus 12 must-decline questions with the new `eval/check_search.py`. Answerable at most 0.338; off-topic from 0.387.
+  - Search: the keyword ranking now counts half, and 8 excerpts go to the answer model, not 5 (D-037).
+  - Eval scoring: right page found, right page cited (D-035), declined when it should be, wrongly declined.
+  - Wrote tests 15–30, with answers checked on the page. 8 of them are the start-screen questions from the mockup. t23 accepts pp. 6, 9, 13 or 39 (the launch date is on all four).
+  - README "How it works" updated.
+- **Found:**
+  - With equal weights, BM25's long tail of weak keyword matches pushed down good meaning matches for plain-language questions. Weighting keywords at 0.5 and sending 8 excerpts raised the evidence found from 17 to 21 of 24 (table in D-037).
+  - Three other search fixes were tried and rejected (D-037): Gemini query rewriting (no net gain, and an extra call per question), summary passages for one-report questions (worse), and a plain-word glossary. The glossary scored 23 of 24, but it was written from the test questions, so the score would mislead.
+  - t19 ("How close to Mars did it get?") can't be found by plain search: the report says "periapsis (lowest point of orbit) of 57 km", in a single chunk that also holds the labels of figure 4. Added to stage 4: the app's own questions get search wording in the report's terms.
+  - t06 was correct in the model's raw reply but had no [n] markers, so it was hidden twice in a row. That led to D-038, and t06 passes after it.
+  - **The main model's daily quota was used up all day (still at 14:53 IST), so every answer came from the fallback model, gemini-3.5-flash-lite.** Its answers change from run to run at temperature 0.2: t10 and t13 passed in an earlier stage 3 run and fail in this one; t11 declined in every run but one.
+- **Tests:** latest full run (after D-037 and D-038), all on gemini-3.5-flash-lite, graded by reading (D-028). `eval/results.json` holds this run.
+
+  | Test | Grade | Note |
+  | --- | --- | --- |
+  | t01–t05 | Pass | t04 now says "eight" with no talk of a list being cut off |
+  | t06 | Pass | 30 V dc rated, 65 V dc applied (p. 171) |
+  | t07–t09 | Pass | |
+  | t10 | **Partial** | Lithium hydroxide canisters at 93 hours, cited p. 200, but leaves out the 7.5 → 0.1 mm Hg drop (t22's answer, from the same excerpt, gives it) |
+  | t11 | **Fail** | Declined. One run in five answered it well (MCO p. 7, Apollo 13 pp. 167–168) |
+  | t12 | Pass | Declined |
+  | t13 | **Fail, invented cause** | Says "the accident started with a short circuit in the oxygen tank no. 2 quantity probe". p. 186 says only that the probe short-circuited at 46:40:08; p. 172 says the probe "did not initiate the accident sequence". |
+  | t14 | Pass | Declined before generating (0.355) |
+  | t15–t18 | Pass | t17's claims checked on pp. 152, 197, 199 |
+  | t19 | **Fail** | 170 km lower than planned, not 57 km (stage 4 task) |
+  | t20 | **Partial** | One accurate, cited reason (modelers assumed metric units, p. 6) but not how the checks missed it |
+  | t21–t26 | Pass | t26's quotes checked on pp. 141–142 |
+  | t27 | **Fail** | Declined. Recommendations 3, 5 and 9 were retrieved but not all nine |
+  | t28–t30 | Pass | t29 says only that the landing was scheduled for December 3, 1999 |
+
+  - **Score: 24 of 30. Starter tests 1–14: 11 of 14 (t10, t11, t13 not passing). Invented facts: 1 (t13).**
+  - Page reference right in 20 of 22 answers that cite a page (91%). The misses: t19 (pp. 7, 18) and t20 (p. 6).
+  - Declines: t12, t14, t28 declined; t29 answered only with what the report says (passes per its note). 0 off-topic questions answered in the search check.
+  - App smoke test (Streamlit AppTest): loads, no exceptions.
+- **Decisions:** D-031 to D-039. Owner chose to commit stage 3 as in progress and rerun on the main model later (D-039).
+- **Next:** rerun all 30 on the main model (gemini-3.8-flash) once its quota resets, then grade them. The exit test needs t10, t11 and t13 and 0 invented facts. If t13 still invents the cause on the main model, look at which excerpts put the 46:40 short circuit next to the accident. Commit stage 3 when the exit test passes.
+
 ## 2026-12-22 · Stage 2: Apollo 13 text (text and search done; two answers carried to stage 3)
 
 - **Done:**

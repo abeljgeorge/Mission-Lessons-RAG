@@ -66,10 +66,48 @@ class KeywordIndex:
         return [id_ for _, id_ in sorted(scores, key=lambda s: -s[0])]
 
 
-def fuse(*rankings):
-    """Reciprocal rank fusion: each list adds 1 / (RRF_K + rank) to a chunk's score."""
+def fuse(*rankings, weights=None):
+    """Weighted reciprocal rank fusion: each list adds weight / (RRF_K + rank) to a chunk's score.
+
+    With equal weights, a long keyword list pushes down good meaning matches that share no word
+    with the question, so the keyword list gets a lower weight (D-037).
+    """
+    weights = weights or [1.0] * len(rankings)
     scores = Counter()
-    for ranking in rankings:
+    for ranking, weight in zip(rankings, weights):
         for rank, id_ in enumerate(ranking, 1):
-            scores[id_] += 1 / (RRF_K + rank)
+            scores[id_] += weight / (RRF_K + rank)
     return [id_ for id_, _ in scores.most_common()]
+
+
+# --- Which report(s) a question is about (D-031) ---
+
+MISSION_PATTERNS = {
+    "apollo13": re.compile(r"\b(apollo|astronauts?|lunar|moon)\b", re.I),
+    "mco": re.compile(r"\b(mars|orbiter|mco)\b", re.I),
+}
+# Questions that ask about the two failures together.
+COMPARISON = re.compile(
+    r"\b(both|in common|compare[ds]?|comparison|differ(ence|ent)?|similar(ity|ities)?|"
+    r"two (missions|failures|accidents|reports|investigations)|each (mission|failure|report))\b",
+    re.I,
+)
+
+
+def route_question(query, mission=None):
+    """('one', report_id), ('both', None) or ('all', None).
+
+    - The app passes `mission` when it knows the context (a mission card, or a follow-up).
+    - A question naming one mission searches only that report.
+    - A question comparing the two, or naming both, searches each report separately, so the
+      longer Apollo 13 report can't crowd out the other (test 11).
+    - Anything else searches everything together.
+    """
+    if mission:
+        return "one", mission
+    named = [m for m, pattern in MISSION_PATTERNS.items() if pattern.search(query)]
+    if COMPARISON.search(query) or len(named) > 1:
+        return "both", None
+    if len(named) == 1:
+        return "one", named[0]
+    return "all", None

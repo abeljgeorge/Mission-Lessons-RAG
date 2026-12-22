@@ -26,7 +26,7 @@ The repo is a copy of RAG Policy Assistant. What it has, and what has to change:
 | 0. Foundations | Clean project, renamed, docs in place, first commit | App starts; old BAKA and Drive code gone | **Done** 2026-12-22 |
 | 1. Mars Climate Orbiter text | MCO report indexed with page numbers | MCO typed tests (1–5, 12, 14) | **Done** 2026-12-22: 7 of 7 |
 | 2. Apollo 13 text | Chapters 4 and 5 indexed, with PDF page numbers | Apollo 13 typed tests (6–10, 13) | **Done** with exception: 4 of 6 answers pass; t10 and t13 carried to stage 3 (owner, 2026-12-22) |
-| 3. Citations and declining | Every answer cites report and page; weak evidence gets no answer | All 14 typed tests; page references 9 in 10 | In progress |
+| 3. Citations and declining | Every answer cites report and page; weak evidence gets no answer | All 14 typed tests; page references 9 in 10 | In progress: 11 of 14 starter tests, 24 of 30 overall, pages 91%, 1 invented fact (t13); all on the fallback model, main-model rerun pending |
 | 4. Galaxy UI | Start screen, answer view, follow-ups, Surprise me | Manual walkthrough against both mockups | Not started |
 | 5. Figures | Reviewed figure descriptions in the index; figures shown with answers | Figure questions return the right figure | Not started |
 | 6. Photo questions | Upload a photo of a figure and ask about it | 20 image tests: 18 matched, all unrelated photos declined | Not started |
@@ -107,15 +107,15 @@ Tasks:
 
 Tasks:
 
-- [ ] New system prompt: answer only from the excerpts, cite each claim with a numbered marker that points to an excerpt, never say "according to NASA", name the report and page instead, decline with "I couldn't find that in the reports", correct false premises (test 13), keep a factual tone.
-- [ ] Ask Gemini for structured output (JSON: answer text, citations used, answered yes/no), so citations can be checked in code instead of parsed from prose.
-- [ ] Drop any citation that doesn't point to a retrieved excerpt.
-- [ ] Questions that name neither mission (t11) search each report separately and take the best from each, so one report can't crowd out the other.
-- [ ] Carried from stage 2: t10 (answer left out the 7.5 → 0.1 mm Hg drop) and t13 (declined a false premise instead of correcting it) must pass.
-- [ ] Add a pre-check: if the closest chunk is further than a set distance, decline without calling the generation model (D-008). Tune the distance on the test set and record the number.
-- [ ] Return a result object: answer, citations (report, page, quote), declined yes/no, trace.
-- [ ] Add scoring to `run_eval.py`: page reference correct, declined when it should be.
-- [ ] Write the rest of the 30 typed questions (16 more), with answers and pages checked on the page.
+- [x] New system prompt: answer only from the excerpts, cite each claim with a numbered marker that points to an excerpt, never say "according to NASA", name the report and page instead, decline with "I couldn't find that in the reports", correct false premises (test 13), keep a factual tone.
+- [x] Ask Gemini for structured output (JSON: answer text, citations used, answered yes/no), so citations can be checked in code instead of parsed from prose.
+- [x] Drop any citation that doesn't point to a retrieved excerpt.
+- [x] Questions that name neither mission (t11) search each report separately and take the best from each, so one report can't crowd out the other.
+- [ ] Carried from stage 2: t10 (answer left out the 7.5 → 0.1 mm Hg drop) and t13 (declined a false premise instead of correcting it) must pass. (Each passed in one stage 3 run; both fail in the latest fallback-model run. Rerun on the main model.)
+- [x] Add a pre-check: if the closest chunk is further than a set distance, decline without calling the generation model (D-008). Tune the distance on the test set and record the number.
+- [x] Return a result object: answer, citations (report, page, quote), declined yes/no, trace.
+- [x] Add scoring to `run_eval.py`: page reference correct, declined when it should be.
+- [x] Write the rest of the 30 typed questions (16 more), with answers and pages checked on the page.
 
 **Exit test:** all 14 starter tests pass. 0 invented facts. Page reference correct in at least 9 of 10 answers. Tests 12 and 14 declined.
 
@@ -134,6 +134,7 @@ Tasks:
 - [ ] Answer view: question as heading, answer with numbered citation markers, one expander per source ("Mars Climate Orbiter report, page 16") showing the quote and the page image, then "How this answer was found".
 - [ ] Each source links to the full report, opened at that page.
 - [ ] Keep exploring: three follow-up questions (D-010). Surprise me picks a question not yet asked this session.
+- [ ] Questions the app offers (start screen, follow-ups) are a fixed, checked list, so each can carry search wording in the report's own terms, kept next to the question and recorded as a decision. Needed for t19 ("How close to Mars did it get?"): the report says "periapsis ... 57 km", which plain search misses (D-037).
 - [ ] Start over clears the session.
 - [ ] Declined answers show the message plus three questions the app can answer.
 - [ ] Footer: "Includes NASA source material. NASA hasn't reviewed or endorsed this app." No NASA logo, no NASA in the name.

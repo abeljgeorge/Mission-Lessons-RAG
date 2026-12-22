@@ -14,7 +14,7 @@ import os
 
 import streamlit as st
 
-from config import APP_NAME
+from config import APP_NAME, REPORTS
 from rag_system import IndexNotBuiltError, answer_query, get_client, is_daily_quota_error, load_collection
 
 st.set_page_config(page_title=APP_NAME, page_icon="🚀")
@@ -64,6 +64,23 @@ except Exception:
     st.stop()
 
 
+ROUTE_TEXT = {
+    "one": "only the {mission} report, because the question is about that mission",
+    "both": "each report separately, because the question is about both missions",
+    "all": "both reports together",
+}
+MISSION_NAMES = {r["id"]: r["mission"] for r in REPORTS}
+
+
+def show_sources(citations):
+    """One expander per cited source, numbered as in the answer. The full galaxy layout comes in stage 4."""
+    for c in citations:
+        with st.expander(f"{c['n']}. {c['label']}, page {c['page']}"):
+            if c.get("section"):
+                st.caption(c["section"])
+            st.text(c["text"])
+
+
 def show_workflow(trace):
     """Show how one answer was made: the steps answer_query ran, with timings and results."""
     if not trace:
@@ -76,8 +93,9 @@ def show_workflow(trace):
             st.markdown(f"**1. Embed the question**: `{e['model']}`, {e['dimensions']} numbers, {e['seconds']}s")
         if "retrieve" in steps:
             r = steps["retrieve"]
+            where = ROUTE_TEXT[r["route"]].format(mission=MISSION_NAMES.get(r.get("mission"), ""))
             st.markdown(
-                f"**2. Search the index**: the {r['top_k']} best of {r['index_size']} chunks by meaning and "
+                f"**2. Search** {where}: the {r['top_k']} best of {r['index_size']} chunks by meaning and "
                 f"keywords combined, {r['seconds']}s (distance: lower = closer in meaning)"
             )
             for n, hit in enumerate(r["hits"], 1):
@@ -85,10 +103,16 @@ def show_workflow(trace):
                 ranks = f"meaning rank {hit.get('meaning_rank')}, keyword rank {hit.get('keyword_rank') or '-'}"
                 st.markdown(f"{n}. *{hit['source']}{page}*, distance {hit['distance']} ({ranks})")
                 st.text(hit["text"])
+        if "check" in steps:
+            c = steps["check"]
+            verdict = "close enough to answer" if c["passed"] else "too far from anything in the reports, so no answer"
+            st.markdown(f"**3. Check the evidence**: closest distance {c['closest_distance']:.3f} "
+                        f"(limit {c['max_distance']}), {verdict}")
         if "generate" in steps:
             g = steps["generate"]
-            note = " (fallback: the main model's daily quota is used up)" if g["fallback"] else ""
-            st.markdown(f"**3. Write the answer from those chunks**: `{g['model']}`{note}, {g['seconds']}s")
+            note = " (fallback model: the main one is busy or out of quota)" if g["fallback"] else ""
+            st.markdown(f"**4. Write the answer from those chunks**: `{g['model']}`{note}, {g['seconds']}s, "
+                        f"result: {g['status']}, {g.get('citations', 0)} source(s) cited")
 
 
 if "messages" not in st.session_state:
@@ -97,6 +121,7 @@ if "messages" not in st.session_state:
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
+        show_sources(message.get("citations", []))
         show_workflow(message.get("trace"))
 
 if prompt := st.chat_input("Ask your own question"):
@@ -105,10 +130,11 @@ if prompt := st.chat_input("Ask your own question"):
         st.markdown(prompt)
 
     with st.chat_message("assistant"):
-        trace = []
+        trace, citations = [], []
         with st.spinner("Searching the reports..."):
             try:
-                answer, _, _ = answer_query(collection, prompt, trace=trace)
+                result = answer_query(collection, prompt, trace=trace)
+                answer, citations = result["answer"], result["citations"]
             except Exception as e:
                 logging.exception("answer_query failed")
                 if is_daily_quota_error(e):
@@ -116,5 +142,6 @@ if prompt := st.chat_input("Ask your own question"):
                 else:
                     answer = "Sorry, something went wrong while answering. Please try again in a moment."
         st.markdown(answer)
+        show_sources(citations)
         show_workflow(trace)
-    st.session_state.messages.append({"role": "assistant", "content": answer, "trace": trace})
+    st.session_state.messages.append({"role": "assistant", "content": answer, "citations": citations, "trace": trace})
