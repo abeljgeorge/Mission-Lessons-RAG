@@ -384,6 +384,9 @@ def _trace(trace, step, started, **details):
 
 
 _primary_exhausted_at = None
+# The app always may fall back. The eval sets this to False (run_eval.py --main-only) so a test
+# run is graded on one model, and stops at the quota instead of mixing in fallback answers (D-040).
+ALLOW_FALLBACK = True
 
 
 def _is_overload(exc):
@@ -408,8 +411,12 @@ def _generate(contents):
         _primary_exhausted_at is not None
         and time.time() - _primary_exhausted_at < PRIMARY_COOLDOWN_SECONDS
     )
-    models = [FALLBACK_MODEL] if primary_cooling else [GENERATION_MODEL, FALLBACK_MODEL]
+    if not ALLOW_FALLBACK:
+        models = [GENERATION_MODEL]
+    else:
+        models = [FALLBACK_MODEL] if primary_cooling else [GENERATION_MODEL, FALLBACK_MODEL]
     for model in models:
+        can_fall_back = model != models[-1]
         try:
             response = _call_with_retry(
                 get_client().models.generate_content, model=model, contents=contents, config=config
@@ -418,9 +425,11 @@ def _generate(contents):
         except (errors.APIError, httpx.TimeoutException) as e:
             if model == GENERATION_MODEL and is_daily_quota_error(e):
                 _primary_exhausted_at = time.time()
+                if not can_fall_back:
+                    raise
                 print(f"{GENERATION_MODEL} daily quota used up; falling back to {FALLBACK_MODEL}.")
                 continue
-            if model == GENERATION_MODEL and _is_overload(e):
+            if model == GENERATION_MODEL and _is_overload(e) and can_fall_back:
                 # Overload is usually short, so no cooldown: the next question tries the primary again.
                 print(f"{GENERATION_MODEL} overloaded; falling back to {FALLBACK_MODEL} for this answer.")
                 continue
