@@ -55,8 +55,9 @@ Template:
   - Page reference right in 20 of 22 answers that cite a page (91%). The misses: t19 (pp. 7, 18) and t20 (p. 6).
   - Declines: t12, t14, t28 declined; t29 answered only with what the report says (passes per its note). 0 off-topic questions answered in the search check.
   - App smoke test (Streamlit AppTest): loads, no exceptions.
+  - **Main-model rerun attempted at 15:00 IST and not possible:** the 429 names the quota `GenerateRequestsPerDayPerProjectPerModel-FreeTier`, value 20, retry in 80,946 s (about 13:29 IST on 2026-12-23, midnight Pacific). 20 answers a day is fewer than one 30-test run, so a free-tier rerun has to be split across two days with `--only` (the 14 starter tests first). The same limit means the app answers with the fallback model after 20 questions a day; to weigh before launch (stage 7).
 - **Decisions:** D-031 to D-039. Owner chose to commit stage 3 as in progress and rerun on the main model later (D-039).
-- **Next:** rerun all 30 on the main model (gemini-3.8-flash) once its quota resets, then grade them. The exit test needs t10, t11 and t13 and 0 invented facts. If t13 still invents the cause on the main model, look at which excerpts put the 46:40 short circuit next to the accident. Commit stage 3 when the exit test passes.
+- **Next:** rerun on the main model only, split over two days (D-040). Day 1, after 13:29 IST on 2026-12-23: `venv/Scripts/python.exe eval/run_eval.py --main-only --only t01,t02,t03,t04,t05,t06,t07,t08,t09,t10,t11,t12,t13,t14,t19,t20,t27,t30`. Day 2: `--main-only --only t15,t16,t17,t18,t21,t22,t23,t24,t25,t26,t28,t29`. Added `--main-only` to `run_eval.py`: no fallback, and it stops at the quota (tested at 15:05 IST: stopped on the 429 without falling back). Grade each day's answers. The exit test needs t10, t11 and t13 and 0 invented facts. If t13 still invents the cause on the main model, look at which excerpts put the 46:40 short circuit next to the accident. Commit stage 3 when the exit test passes.
 
 ## 2026-12-22 · Stage 2: Apollo 13 text (text and search done; two answers carried to stage 3)
 

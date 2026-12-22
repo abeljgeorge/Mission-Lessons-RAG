@@ -282,3 +282,12 @@ Template:
 - Decision: the stage 3 work is committed with the stage marked in progress, not done. Stage 4 doesn't start until stage 3's exit test passes. All 30 tests are rerun on the main model (gemini-3.8-flash) once its daily quota resets, and graded then.
 - Why: the code and documents are complete for every stage 3 task, but the exit test isn't met (11 of 14 starter tests, 1 invented fact in t13). Every answer so far came from the fallback model, whose answers to t10, t11 and t13 change from run to run, so further prompt changes would be tuned to the weaker model's noise.
 - Not chosen: waiting to commit until the main-model rerun (leaves a day of work uncommitted); marking stage 3 done with an exception, as for stage 2 (an invented fact breaks the plan's pass bar of 0, D-003).
+
+## D-040. The main-model rerun is split over two days and uses the main model only
+- Date: 2026-12-22 · Stage: 3 · Status: Decided (owner chose the split)
+- Decision: the stage 3 rerun runs on gemini-3.8-flash only (`run_eval.py --main-only`): no fallback, and the run stops at the daily quota. It's split over two days, starter tests first:
+  - Day 1 (2026-12-23, after the 13:29 IST reset): t01–t14 plus t19, t20, t27, t30. That's 17 model calls (t14 declines before generating), leaving 3 of the 20 for retries.
+  - Day 2 (2026-12-24): t15–t18, t21–t26, t28, t29. That's 12 calls.
+  The stage 3 exit test (starter tests, 0 invented facts, pages 9 in 10) is judged on day 1. Day 2 completes the 30-test picture.
+- Why: the free tier allows the main model 20 requests a day (quota `GenerateRequestsPerDayPerProjectPerModel-FreeTier`), and a full run needs 29. Without `--main-only`, a run that hits the quota quietly switches to the fallback model, so one results file would mix answers from two models and the grade wouldn't say which model passed.
+- Not chosen: turning on billing to run all 30 at once (costs money; owner chose the free split); running on the fallback model again (its answers to t10, t11 and t13 change from run to run, D-039).
