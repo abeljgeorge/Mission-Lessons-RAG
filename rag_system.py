@@ -99,26 +99,30 @@ def _server_retry_delay(exc):
     return float(match.group(1)) if match else None
 
 
-def _call_with_retry(fn, *args, **kwargs):
-    delay = 2
-    for attempt in range(1, MAX_RETRIES + 1):
+def _call_with_retry(fn, *args, attempts=MAX_RETRIES, first_delay=2, **kwargs):
+    """Call fn, retrying timeouts and retryable API errors up to `attempts` times in all.
+
+    Every attempt counts against a daily request quota, failed ones included (D-041).
+    """
+    delay = first_delay
+    for attempt in range(1, attempts + 1):
         try:
             return fn(*args, **kwargs)
         except httpx.TimeoutException as e:
             # No response within REQUEST_TIMEOUT_SECONDS: the server is likely overloaded.
-            if attempt == MAX_RETRIES:
+            if attempt == attempts:
                 raise
-            print(f"[timeout] {type(e).__name__} - retrying in {delay}s (attempt {attempt}/{MAX_RETRIES})...")
+            print(f"[timeout] {type(e).__name__} - retrying in {delay}s (attempt {attempt}/{attempts})...")
             time.sleep(delay)
-            delay = min(delay * 2, 30)
+            delay = min(delay * 2, 60)
         except errors.APIError as e:
-            if e.code not in RETRYABLE_CODES or attempt == MAX_RETRIES or is_daily_quota_error(e):
+            if e.code not in RETRYABLE_CODES or attempt == attempts or is_daily_quota_error(e):
                 raise
             # A per-minute quota says how long to wait; backing off by less just fails again.
             wait = max(delay, (_server_retry_delay(e) or 0) + 1)
-            print(f"[{e.code}] {e.message[:120]} - retrying in {wait:.0f}s (attempt {attempt}/{MAX_RETRIES})...")
+            print(f"[{e.code}] {e.message[:120]} - retrying in {wait:.0f}s (attempt {attempt}/{attempts})...")
             time.sleep(wait)
-            delay = min(delay * 2, 30)
+            delay = min(delay * 2, 60)
 
 
 _client = None
@@ -387,6 +391,9 @@ _primary_exhausted_at = None
 # The app always may fall back. The eval sets this to False (run_eval.py --main-only) so a test
 # run is graded on one model, and stops at the quota instead of mixing in fallback answers (D-040).
 ALLOW_FALLBACK = True
+PRIMARY_ATTEMPTS_WITH_FALLBACK = 1
+PRIMARY_ATTEMPTS_ALONE = 2
+PRIMARY_RETRY_WAIT_SECONDS = 60
 
 
 def _is_overload(exc):
@@ -396,7 +403,7 @@ def _is_overload(exc):
 
 def _generate(contents):
     """Answer with GENERATION_MODEL, falling back to FALLBACK_MODEL when its daily quota is
-    used up, or when it's still overloaded (503, 504 or timeout) after its retries.
+    used up, or when it's overloaded (503, 504 or timeout) on its one try (D-041).
 
     Returns (text, model_used). Raises the fallback's error if both fail.
     """
@@ -417,9 +424,18 @@ def _generate(contents):
         models = [FALLBACK_MODEL] if primary_cooling else [GENERATION_MODEL, FALLBACK_MODEL]
     for model in models:
         can_fall_back = model != models[-1]
+        # The main model's free tier is 20 requests a day and failed attempts count, so it gets
+        # one try when the fallback can take over, and two, a minute apart, when it can't (D-041).
+        if model != GENERATION_MODEL:
+            attempts, first_delay = MAX_RETRIES, 2
+        elif can_fall_back:
+            attempts, first_delay = PRIMARY_ATTEMPTS_WITH_FALLBACK, 2
+        else:
+            attempts, first_delay = PRIMARY_ATTEMPTS_ALONE, PRIMARY_RETRY_WAIT_SECONDS
         try:
             response = _call_with_retry(
-                get_client().models.generate_content, model=model, contents=contents, config=config
+                get_client().models.generate_content, model=model, contents=contents, config=config,
+                attempts=attempts, first_delay=first_delay,
             )
             return response.text, model
         except (errors.APIError, httpx.TimeoutException) as e:

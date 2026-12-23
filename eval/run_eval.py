@@ -138,7 +138,7 @@ def main():
         record = {**q, "answer": None, "status": None, "citations": [], "retrieved_chunks": [], "retrieved_pages": [],
                   "evidence_hits": {}, "evidence_all_retrieved": None, "page_retrieved": None, "page_cited": None,
                   "declined": None, "model": None, "error": None}
-        quota_exhausted = False
+        quota_exhausted = overloaded = False
         try:
             trace = []
             result = answer_query(collection, q["question"], trace=trace, mission=q.get("context_mission"))
@@ -180,7 +180,15 @@ def main():
         except Exception as e:  # record and keep going; a rerun retries it
             record["error"] = f"{type(e).__name__}: {e}"
             quota_exhausted = is_daily_quota_error(e)
+            # With the main model alone, an overload hits every question alike, and each try
+            # spends daily quota: stop and run again later the same day (D-041).
+            overloaded = args.main_only and rag_system._is_overload(e)
             print(f"    ERROR {record['error'][:200]}")
+            earlier = results.get(q["id"])
+            if earlier and earlier.get("answer") is not None:
+                # Keep the last real answer, so one failed attempt doesn't erase a graded result.
+                print(f"    kept the earlier answer ({earlier.get('model')}); this attempt is not saved")
+                record = earlier
 
         results[q["id"]] = record
         order = {q["id"]: n for n, q in enumerate(questions)}
@@ -188,6 +196,10 @@ def main():
 
         if quota_exhausted:
             print(f"\nDaily quota exhausted: stopping with {len(todo) - i} question(s) not run. Rerun after the reset.")
+            break
+        if overloaded:
+            print(f"\nMain model overloaded: stopping with {len(todo) - i + 1} question(s) not answered, to save its "
+                  "daily quota. Run the same command again later today.")
             break
 
         if i < len(todo):

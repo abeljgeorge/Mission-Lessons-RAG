@@ -165,7 +165,7 @@ Template:
 - Note for stage 3 (D-008): the decline check uses the closest meaning distance, which stays in the trace for every hit.
 
 ## D-025. Request timeout, and fallback on overload
-- Date: 2026-12-22 · Stage: 1 · Status: Decided
+- Date: 2026-12-22 · Stage: 1 · Status: Decided. Retries on the main model changed by D-041.
 - Decision: every Gemini request times out after 60 s and is retried. If the main model is still overloaded (503) after its retries, that one answer comes from the fallback model. Unlike a daily quota stop, there's no cooldown: the next question tries the main model again.
 - Why: in the first stage 1 run, gemini-3.8-flash returned "503 high demand" repeatedly. Tests 2 and 14 failed outright, and on the rerun one request hung for over 9 minutes, because the client had no timeout.
 - Also: when a per-minute quota is hit, the retry now waits as long as the API asks ("retry in 8s") instead of a shorter back-off that fails again.
@@ -284,10 +284,24 @@ Template:
 - Not chosen: waiting to commit until the main-model rerun (leaves a day of work uncommitted); marking stage 3 done with an exception, as for stage 2 (an invented fact breaks the plan's pass bar of 0, D-003).
 
 ## D-040. The main-model rerun is split over two days and uses the main model only
-- Date: 2026-12-22 · Stage: 3 · Status: Decided (owner chose the split)
+- Date: 2026-12-22 · Stage: 3 · Status: Decided (owner chose the split). Day 1 moved to 2026-12-24 after the failed attempt on 2026-12-23 (D-041).
 - Decision: the stage 3 rerun runs on gemini-3.8-flash only (`run_eval.py --main-only`): no fallback, and the run stops at the daily quota. It's split over two days, starter tests first:
   - Day 1 (2026-12-23, after the 13:29 IST reset): t01–t14 plus t19, t20, t27, t30. That's 17 model calls (t14 declines before generating), leaving 3 of the 20 for retries.
   - Day 2 (2026-12-24): t15–t18, t21–t26, t28, t29. That's 12 calls.
   The stage 3 exit test (starter tests, 0 invented facts, pages 9 in 10) is judged on day 1. Day 2 completes the 30-test picture.
 - Why: the free tier allows the main model 20 requests a day (quota `GenerateRequestsPerDayPerProjectPerModel-FreeTier`), and a full run needs 29. Without `--main-only`, a run that hits the quota quietly switches to the fallback model, so one results file would mix answers from two models and the grade wouldn't say which model passed.
 - Not chosen: turning on billing to run all 30 at once (costs money; owner chose the free split); running on the fallback model again (its answers to t10, t11 and t13 change from run to run, D-039).
+
+## D-041. Fewer tries on the main model, and a main-only eval stops when it's overloaded
+- Date: 2026-12-23 · Stage: 3 · Status: Decided
+- Decision:
+  - The main model (gemini-3.8-flash) gets **one try** when the fallback can take over (the app). If it's overloaded or out of quota, the answer comes from the fallback at once.
+  - With no fallback (`run_eval.py --main-only`), it gets **two tries, 60 s apart**. If both fail on overload (503, 504 or timeout), the eval **stops** rather than moving on to the next question.
+  - The fallback model keeps its 5 tries with backoff.
+  - If a question fails, the eval keeps that question's last real answer instead of overwriting it with the error.
+- Why: day 1 of the rerun (D-040) started at 15:37 IST on 2026-12-23, and the main model was overloaded. t01–t04 each got 503 "high demand" or 504 "deadline expired" through up to 5 tries, and the next request got 429: **failed tries count against the 20-a-day quota**. The whole day's quota went in four questions, with no answer from the main model. Moving on to t02 after t01 failed only spent more, because an overload hits every question alike. The failed tries had also overwritten t01–t05's graded answers in `eval/results.json`; they were restored from a copy taken before the run.
+- In the app, five tries on the main model would have let 4 overloaded questions use up the day, so after that every user got the fallback anyway, only later and slower.
+- Not chosen:
+  - Keeping 5 tries with longer waits (same cost per failure).
+  - Checking the model with a test call before each run (also spends quota, and an overload can start mid-run).
+  - Turning on billing (owner chose the free tier, D-040).
