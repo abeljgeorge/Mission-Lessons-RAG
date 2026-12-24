@@ -284,7 +284,7 @@ Template:
 - Not chosen: waiting to commit until the main-model rerun (leaves a day of work uncommitted); marking stage 3 done with an exception, as for stage 2 (an invented fact breaks the plan's pass bar of 0, D-003).
 
 ## D-040. The main-model rerun is split over two days and uses the main model only
-- Date: 2026-12-22 · Stage: 3 · Status: Decided (owner chose the split). Day 1 moved to 2026-12-24 after the failed attempt on 2026-12-23 (D-041).
+- Date: 2026-12-22 · Stage: 3 · Status: Decided (owner chose the split). Day 1 moved to 2026-12-24 after the failed attempt on 2026-12-23 (D-041). Overloaded again on 2026-12-24, so both parts moved to 2026-12-25: day 1 at 11:30 IST, day 2 at 13:30 IST, either side of the quota reset (owner).
 - Decision: the stage 3 rerun runs on gemini-3.8-flash only (`run_eval.py --main-only`): no fallback, and the run stops at the daily quota. It's split over two days, starter tests first:
   - Day 1 (2026-12-23, after the 13:29 IST reset): t01–t14 plus t19, t20, t27, t30. That's 17 model calls (t14 declines before generating), leaving 3 of the 20 for retries.
   - Day 2 (2026-12-24): t15–t18, t21–t26, t28, t29. That's 12 calls.

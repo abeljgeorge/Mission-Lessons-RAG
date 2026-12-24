@@ -15,6 +15,13 @@ Template:
 
 ---
 
+## 2026-12-24 · Stage 3: main-model rerun, day 1, further tries
+
+- **Found:** first try at 18:05 IST: the main model was overloaded again (503 twice, 60 s apart). The run stopped after 2 requests and kept the earlier answers, as D-041 intends. 18 of the day's 20 requests left. A second try an hour later was cancelled before it ran (owner).
+- **Tests:** none graded.
+- **Decisions:** D-040 dates changed (owner).
+- **Next:** on 2026-12-25, day 1 at about 11:30 IST (uses what's left of the quota before the 13:30 reset) and the second test at about 13:30 IST, just after the reset: day 2's questions, or whatever day 1 didn't answer.
+
 ## 2026-12-23 · Stage 3: main-model rerun, day 1 (failed: model overloaded)
 
 - **Done:**
@@ -24,6 +31,7 @@ Template:
   - Restored t01–t05 in `eval/results.json` from a copy taken before the run.
 - **Found:**
   - The main model was overloaded. t01–t04 failed with 503 and 504 through up to 5 tries each, then t05 got 429 on the daily quota. **Failed tries count against the 20 a day**, so the day's quota went with no answer. `--main-only` worked as meant: no fallback answers were mixed in.
+  - At 16:00 the owner added a new API key. It works (embeddings and the fallback model answered; the main model said 503). Day 1 run again at 16:01: the first question got the daily-quota 429, and the run stopped at once with earlier answers kept (D-041 worked). **The quota belongs to the Google Cloud project, not the key**, so a new key in the same project shares the 20 a day. Extra projects made only to get more free requests aren't used here: that would be working around the usage limit.
 - **Tests:** none graded. `eval/results.json` still holds the fallback-model run of 2026-12-22 (24 of 30).
 - **Decisions:** D-041. D-040 and D-025 marked as changed.
 - **Next:** day 1 moves to 2026-12-24 after 13:29 IST, with the same command: `venv/Scripts/python.exe eval/run_eval.py --main-only --only t01,t02,t03,t04,t05,t06,t07,t08,t09,t10,t11,t12,t13,t14,t19,t20,t27,t30`. If the eval stops on overload, run it again later that day with `--only` listing just the ids that don't yet have a main-model answer (the `model` field in `results.json`), so no quota goes on questions already done. Day 2 follows on 2026-12-25.
