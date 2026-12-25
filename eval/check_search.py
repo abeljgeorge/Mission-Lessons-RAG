@@ -22,6 +22,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, EVAL_DIR)
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
+import questions as app_questions  # noqa: E402
 from rag_system import embed_texts, load_collection, retrieve  # noqa: E402
 from run_eval import evidence_hits  # noqa: E402
 
@@ -49,12 +50,15 @@ def main():
     rows = [(q["id"], q["category"], q["question"], q) for q in questions]
     rows += [(f"x{n:02d}", kind, text, None) for n, (kind, text) in enumerate(DECLINE_SET, 1)]
 
-    embeddings = embed_texts([r[2] for r in rows], task_type="RETRIEVAL_QUERY")
+    # Questions the app offers are searched the way the app does it: with their mission and search wording (D-047).
+    offered = [app_questions.find(r[2]) for r in rows]
+    searched = [o.search if o and o.search else r[2] for o, r in zip(offered, rows)]
+    embeddings = embed_texts(searched, task_type="RETRIEVAL_QUERY")
     out = []
     print(f"{'id':5} {'kind':8} {'route':14} {'closest':>7}  evidence  pages")
-    for (id_, kind, text, q), emb in zip(rows, embeddings):
-        mission = q.get("context_mission") if q else None
-        result = retrieve(collection, text, emb, mission=mission)
+    for (id_, kind, text, q), o, wording, emb in zip(rows, offered, searched, embeddings):
+        mission = (q.get("context_mission") if q else None) or (o.mission if o else None)
+        result = retrieve(collection, wording, emb, mission=mission)
         pages = [f"{h['report']}:{h['page']}" for h in result["hits"]]
         hits = evidence_hits(q["evidence"], [h["text"] for h in result["hits"]]) if q and q["evidence"] else {}
         found = ((any if q.get("evidence_any") else all)(hits.values())) if hits else None

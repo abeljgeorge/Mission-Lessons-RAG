@@ -1,10 +1,10 @@
 """Run the eval questions through the RAG system and save the raw results.
 
 Usage (from the project root):
-    venv/Scripts/python.exe eval/run_eval.py [--sleep 5] [--fresh] [--only t10,t13] [--main-only | --fallback-only]
+    venv/Scripts/python.exe eval/run_eval.py [--sleep 5] [--fresh] [--only t10,t13] [--test-model]
 
 It reuses the real answer_query() from rag_system.py, so it tests exactly what
-users get. Results are written after every question, and a rerun skips
+users get. --test-model tries config.TEST_MODEL instead, and saves to its own file (D-048). Results are written after every question, and a rerun skips
 questions that already have an answer, so hitting a free-tier quota midway
 loses nothing: just run it again later. Grading is done afterwards by reading
 results.json; this script only checks whether the evidence was retrieved.
@@ -28,6 +28,7 @@ sys.path.insert(0, ROOT)
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from config import REPORTS  # noqa: E402
+import questions as app_questions  # noqa: E402
 import rag_system  # noqa: E402
 from rag_system import answer_query, is_daily_quota_error, load_collection  # noqa: E402
 
@@ -110,20 +111,16 @@ def summarize(results):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--questions", default=os.path.join(EVAL_DIR, "questions.json"))
-    parser.add_argument("--out", default=os.path.join(EVAL_DIR, "results.json"))
+    parser.add_argument("--out", help="default: eval/results.json, or eval/results_test_model.json with --test-model")
     parser.add_argument("--sleep", type=float, default=5.0, help="seconds between questions (free-tier rate limits)")
     parser.add_argument("--fresh", action="store_true", help="ignore earlier results and rerun every question")
     parser.add_argument("--only", help="comma-separated question ids to (re)run, e.g. t10,t13")
-    which = parser.add_mutually_exclusive_group()
-    which.add_argument("--main-only", action="store_true",
-                       help="answer with the main model only; stop at its daily quota instead of falling back (D-040)")
-    which.add_argument("--fallback-only", action="store_true",
-                       help="answer with the fallback model only; spends no main-model quota (D-042)")
+    parser.add_argument("--test-model", action="store_true",
+                        help="answer with TEST_MODEL, not the app's model; stops if it's overloaded or out of quota (D-048)")
     args = parser.parse_args()
-    if args.main_only:
-        rag_system.ALLOW_FALLBACK = False
-    if args.fallback_only:
-        rag_system.USE_PRIMARY = False
+    if args.test_model:
+        rag_system.answer_model = rag_system.TEST_MODEL
+    args.out = args.out or os.path.join(EVAL_DIR, "results_test_model.json" if args.test_model else "results.json")
 
     questions = load_json(args.questions, [])
     results = {} if args.fresh else {r["id"]: r for r in load_json(args.out, [])}
@@ -146,7 +143,11 @@ def main():
         quota_exhausted = overloaded = False
         try:
             trace = []
-            result = answer_query(collection, q["question"], trace=trace, mission=q.get("context_mission"))
+            # A question the app offers is asked the way the app asks it: with its mission and search wording (D-047).
+            offered = app_questions.find(q["question"])
+            result = answer_query(collection, q["question"], trace=trace,
+                                  mission=q.get("context_mission") or (offered.mission if offered else None),
+                                  search_text=offered.search if offered else None)
             answer, model = result["answer"], result["model"]
             search = next((t for t in trace if t["step"] == "retrieve"), {"hits": []})
             chunks = [h["text"] for h in search["hits"]]
@@ -185,9 +186,9 @@ def main():
         except Exception as e:  # record and keep going; a rerun retries it
             record["error"] = f"{type(e).__name__}: {e}"
             quota_exhausted = is_daily_quota_error(e)
-            # With the main model alone, an overload hits every question alike, and each try
+            # On the test model, an overload hits every question alike, and each try
             # spends daily quota: stop and run again later the same day (D-041).
-            overloaded = args.main_only and rag_system._is_overload(e)
+            overloaded = args.test_model and rag_system._is_overload(e)
             print(f"    ERROR {record['error'][:200]}")
             earlier = results.get(q["id"])
             if earlier and earlier.get("answer") is not None:
@@ -203,7 +204,7 @@ def main():
             print(f"\nDaily quota exhausted: stopping with {len(todo) - i} question(s) not run. Rerun after the reset.")
             break
         if overloaded:
-            print(f"\nMain model overloaded: stopping with {len(todo) - i + 1} question(s) not answered, to save its "
+            print(f"\nTest model overloaded: stopping with {len(todo) - i + 1} question(s) not answered, to save its "
                   "daily quota. Run the same command again later today.")
             break
 

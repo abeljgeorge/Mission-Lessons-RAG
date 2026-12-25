@@ -165,7 +165,7 @@ Template:
 - Note for stage 3 (D-008): the decline check uses the closest meaning distance, which stays in the trace for every hit.
 
 ## D-025. Request timeout, and fallback on overload
-- Date: 2026-12-22 · Stage: 1 · Status: Decided. Retries on the main model changed by D-041.
+- Date: 2026-12-22 · Stage: 1 · Status: Decided. Retries on the main model changed by D-041. The fallback part is replaced by D-048; the timeout stays.
 - Decision: every Gemini request times out after 60 s and is retried. If the main model is still overloaded (503) after its retries, that one answer comes from the fallback model. Unlike a daily quota stop, there's no cooldown: the next question tries the main model again.
 - Why: in the first stage 1 run, gemini-3.8-flash returned "503 high demand" repeatedly. Tests 2 and 14 failed outright, and on the rerun one request hung for over 9 minutes, because the client had no timeout.
 - Also: when a per-minute quota is hit, the retry now waits as long as the API asks ("retry in 8s") instead of a shorter back-off that fails again.
@@ -284,7 +284,7 @@ Template:
 - Not chosen: waiting to commit until the main-model rerun (leaves a day of work uncommitted); marking stage 3 done with an exception, as for stage 2 (an invented fact breaks the plan's pass bar of 0, D-003).
 
 ## D-040. The main-model rerun is split over two days and uses the main model only
-- Date: 2026-12-22 · Stage: 3 · Status: Decided (owner chose the split). Day 1 moved to 2026-12-24 after the failed attempt on 2026-12-23 (D-041). Overloaded again on 2026-12-24, so both parts moved to 2026-12-25: day 1 at 11:30 IST, day 2 at 13:30 IST, either side of the quota reset (owner). The exit test is now judged on the fallback model (D-043).
+- Date: 2026-12-22 · Stage: 3 · Status: Decided (owner chose the split). Day 1 moved to 2026-12-24 after the failed attempt on 2026-12-23 (D-041). Overloaded again on 2026-12-24, so both parts moved to 2026-12-25: day 1 at 11:30 IST, day 2 at 13:30 IST, either side of the quota reset (owner). The exit test is now judged on the fallback model (D-043). The main-model rerun is dropped; that model is now for test runs only (D-048).
 - Decision: the stage 3 rerun runs on gemini-3.8-flash only (`run_eval.py --main-only`): no fallback, and the run stops at the daily quota. It's split over two days, starter tests first:
   - Day 1 (2026-12-23, after the 13:29 IST reset): t01–t14 plus t19, t20, t27, t30. That's 17 model calls (t14 declines before generating), leaving 3 of the 20 for retries.
   - Day 2 (2026-12-24): t15–t18, t21–t26, t28, t29. That's 12 calls.
@@ -293,7 +293,7 @@ Template:
 - Not chosen: turning on billing to run all 30 at once (costs money; owner chose the free split); running on the fallback model again (its answers to t10, t11 and t13 change from run to run, D-039).
 
 ## D-041. Fewer tries on the main model, and a main-only eval stops when it's overloaded
-- Date: 2026-12-23 · Stage: 3 · Status: Decided
+- Date: 2026-12-23 · Stage: 3 · Status: Decided. In the app, replaced by D-048. The two tries for test runs stay.
 - Decision:
   - The main model (gemini-3.8-flash) gets **one try** when the fallback can take over (the app). If it's overloaded or out of quota, the answer comes from the fallback at once.
   - With no fallback (`run_eval.py --main-only`), it gets **two tries, 60 s apart**. If both fail on overload (503, 504 or timeout), the eval **stops** rather than moving on to the next question.
@@ -316,7 +316,7 @@ Template:
 - Not chosen: larger chunks in the index (search gets less precise, and every page would need embedding again); wording aimed at the three questions themselves (it would flatter the score, as the glossary did in D-037).
 
 ## D-043. Stage 3 is judged on the fallback model while the main model is overloaded
-- Date: 2026-12-25 · Stage: 3 · Status: Decided (owner chose to fix t10, t11 and t13 on the fallback model). Changes D-040, which judged the exit test on the main model.
+- Date: 2026-12-25 · Stage: 3 · Status: Decided (owner chose to fix t10, t11 and t13 on the fallback model). Changes D-040, which judged the exit test on the main model. gemini-3.5-flash-lite is now the app's only answer model (D-048), so no main-model check is needed before launch.
 - Decision: the exit test is judged on gemini-3.5-flash-lite. The main-model rerun stays as a check: the app still tries the main model first, so its answers need grading before launch.
 - Why: the main model gave no answers in any rerun attempt on 23, 24 and 25 December, so the fallback is what readers would mostly get. The app has to be right on it.
 - Not chosen: a different main model (all 30 tests again, and it may have the same daily limit); waiting for the main model.
@@ -334,7 +334,7 @@ Template:
   - The question box sits in the page and is pinned to the bottom with CSS, not in Streamlit's own bottom bar.
   - The footer adds "Answers are written by AI and can be wrong, so check the page each one cites."
 - Why: "Could it have been caught before launch?" names no mission, so search needs the card's. Streamlit's bottom bar scrolls the page to its end on load, which hid the heading on a phone.
-- Known gap: two start-screen questions, "How close to Mars did it get?" (t19) and "How did the unit mix-up go unnoticed?" (t20), don't pass yet. They need search wording in the report's terms before stage 4 is done.
+- Known gap: two start-screen questions, "How close to Mars did it get?" (t19) and "How did the unit mix-up go unnoticed?" (t20), don't pass yet. They need search wording in the report's terms before stage 4 is done. (Resolved by D-047.)
 
 ## D-046. The answer view shows one question at a time, with the page each source is on
 - Date: 2026-12-25 · Stage: 4 · Status: Decided
@@ -347,3 +347,37 @@ Template:
 - Why: Streamlit keeps the old page clickable until a run ends. A click then stopped the answer, was lost, and asked the question again, which spends quota.
 - Known limit: a typed question about the other mission that doesn't name it, such as "How hot did the heater get?" after a Mars Climate Orbiter answer, is searched in the wrong report and probably declined.
 - Not chosen: a chat history (not in the mockup, and it pushes the newest answer down the page); drawing all page pictures in advance (256 pages, most never opened).
+
+## D-047. Offered questions can carry search wording, and four prompt rules are sharper
+- Date: 2026-12-25 · Stage: 4 · Status: Decided (owner asked for t19 and t20 to be fixed on the fallback model only). Closes the known gap in D-045.
+- Decision:
+  - A question the app offers can carry `search` in `questions.py`: the same question in the report's own terms. Only search uses it; the reader and the answer model see the original question, and the wording never states the answer. Four questions have one: t16 (caught before launch), t19 (how close to Mars), t20 (how the mix-up went unnoticed) and t26 (what the crew said).
+  - A typed question that matches an offered one, ignoring capitals, spacing and the final "?", is treated as that question.
+  - The test runs ask offered questions as the app does, with their mission and search wording.
+  - Prompt, for every question: explain a technical word in a few words; for why and how questions, cover the main reasons from different excerpts; when asked what someone said, quote it exactly and name the speaker only as the excerpt does; be exactly as sure as the report is.
+  - For questions about both missions, a note next to the question lists which excerpts belong to which mission, asks what went wrong and which check missed it, and forbids using one report's phrases for the other mission.
+- Why:
+  - t19 and t20: the report says "periapsis", not "how close", so search missed the 57 km estimate and the reasons the checks failed.
+  - t26 named "the Commander" where the report says only "Crew reports". t11 again gave the Apollo 13 board's "unusual combination" as the Mars Climate Orbiter report's finding, so D-042's rule wasn't enough by itself.
+  - t16 sometimes added a warning light during the flight as if it answered "before launch", without saying that nothing could have prevented the failure by then.
+- Known limits:
+  - t16, t19, t20 and t26 now test the offered question. The same question typed in other words is searched as typed and can still miss.
+  - The short explanations of technical words, such as "devices that open a circuit at a set temperature", come from the model, not the report. They carry the sentence's citation.
+- Not chosen:
+  - Adding "how close" and similar words to the glossary (it would fit the test set, D-037).
+  - Having the model reword every question before searching (one more request per question on a limited quota).
+  - Writing the answers to offered questions by hand (they would no longer come from the search and the reports).
+
+## D-048. The app answers with gemini-3.5-flash-lite only
+- Date: 2026-12-25 · Stage: 3 · Status: Decided (owner agreed in advance, if the 14:17 IST run gave no answers). Replaces the fallback in D-025, and D-041 for the app.
+- Decision:
+  - gemini-3.5-flash-lite writes every answer in the app. gemini-3.8-flash is no longer tried first.
+  - There's no second model behind it. If it's busy, the app tries up to 5 times, then says something went wrong. This goes against the product plan, which reuses the fallback model from RAG Policy Assistant.
+  - gemini-3.8-flash stays available for test runs: `run_eval.py --test-model`, saved to `eval/results_test_model.json`. It keeps D-041's two tries, 60 s apart, then stops.
+  - `run_eval.py` with no option now tests the app's model and saves to `eval/results.json`. `--main-only` and `--fallback-only` are gone. `eval/results_fallback.json` stays as the record of the runs before this change.
+- Why:
+  - gemini-3.8-flash gave no answers in any try from 23 to 25 December, the last at 14:17 IST on a fresh quota. Readers would have waited up to a minute for it, then got the other model's answer anyway.
+  - It allows 20 requests a day, so even when it works, most readers wouldn't get it.
+  - gemini-3.5-flash-lite is the model that passes the tests. gemini-3.8-flash has never been graded on the current prompt, so using it as a backup would show readers answers nobody has checked.
+- To switch back: run `--test-model` on all 30 questions, grade the answers, then change `GENERATION_MODEL` in `config.py`.
+- Not chosen: a shorter time limit on gemini-3.8-flash (still a wait, and still ungraded answers); billing (owner stays on the free tier, D-040).
