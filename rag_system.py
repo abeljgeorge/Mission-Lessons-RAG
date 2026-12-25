@@ -181,6 +181,8 @@ def answer_query(collection, query, trace=None, mission=None):
       declined   True unless status is "answered"
       citations  [{"n", "id", "report", "label", "page", "section", "text"}] for each marker
       model      the answer model used, or None if it wasn't called
+      route, mission    which report(s) were searched
+      query_embedding   the question's embedding, used to pick follow-up questions
     If `trace` is a list, one dict per step is appended to it, for "How this answer was found".
     """
     started = time.perf_counter()
@@ -193,7 +195,7 @@ def answer_query(collection, query, trace=None, mission=None):
     _trace(trace, "retrieve", started, index_size=collection.count(), top_k=len(hits), **found)
 
     result = {"answer": "", "status": "", "declined": True, "citations": [], "model": None,
-              "route": found["route"], "mission": found["mission"]}
+              "route": found["route"], "mission": found["mission"], "query_embedding": query_embedding}
 
     # Too far from anything in the reports: decline without calling the answer model (D-008).
     if found["closest_distance"] is None or found["closest_distance"] > MAX_DISTANCE:

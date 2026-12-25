@@ -4,6 +4,7 @@ Every question here must be one the reports answer (D-010). Each has the mission
 so search looks only in that report ("Could it have been caught before launch?" names neither).
 """
 
+import math
 import random
 from dataclasses import dataclass
 
@@ -63,5 +64,19 @@ ALL = [q for card in CARDS for q in card["questions"]] + [COMMON] + MORE
 
 
 def surprise(asked):
-    """A random question whose text isn't in `asked`; any question once all have been asked."""
+    """A random question not in `asked` (a set of question texts); any question once all have been asked."""
     return random.choice([q for q in ALL if q.text not in asked] or ALL)
+
+
+def follow_ups(current, asked, vectors=None, embedding=None, k=3):
+    """The k questions to offer after an answer: the closest in meaning not asked yet (D-010).
+
+    `vectors` holds one embedding per question in ALL, in the same order; `embedding` is the current
+    question's. Without them, the list's own order is used. Asked questions fill in only when fewer
+    than k are left, and the current question is never offered.
+    """
+    order = list(range(len(ALL)))
+    if vectors and embedding:
+        order.sort(key=lambda i: -sum(a * b for a, b in zip(vectors[i], embedding)) / math.hypot(*vectors[i]))
+    ranked = [ALL[i] for i in order if ALL[i].text != current]
+    return ([q for q in ranked if q.text not in asked] + [q for q in ranked if q.text in asked])[:k]

@@ -335,3 +335,15 @@ Template:
   - The footer adds "Answers are written by AI and can be wrong, so check the page each one cites."
 - Why: "Could it have been caught before launch?" names no mission, so search needs the card's. Streamlit's bottom bar scrolls the page to its end on load, which hid the heading on a phone.
 - Known gap: two start-screen questions, "How close to Mars did it get?" (t19) and "How did the unit mix-up go unnoticed?" (t20), don't pass yet. They need search wording in the report's terms before stage 4 is done.
+
+## D-046. The answer view shows one question at a time, with the page each source is on
+- Date: 2026-12-25 · Stage: 4 · Status: Decided
+- Decision:
+  - One question and its answer fill the page, as in the mockup. Earlier answers aren't kept on screen.
+  - Each source opens to the quoted passage, a link to the full report at that page, and a picture of the page. The picture is drawn from the PDF only when the source is opened, then cached.
+  - Follow-ups are chosen as D-010 says, by comparing embeddings. `answer_query` now also returns the question's embedding for this. Answers themselves aren't affected.
+  - A typed question that names neither mission is searched in the report the current answer came from (D-032).
+  - While an answer is being written, everything from the previous one is removed and the question box is locked.
+- Why: Streamlit keeps the old page clickable until a run ends. A click then stopped the answer, was lost, and asked the question again, which spends quota.
+- Known limit: a typed question about the other mission that doesn't name it, such as "How hot did the heater get?" after a Mars Climate Orbiter answer, is searched in the wrong report and probably declined.
+- Not chosen: a chat history (not in the mockup, and it pushes the newest answer down the page); drawing all page pictures in advance (256 pages, most never opened).

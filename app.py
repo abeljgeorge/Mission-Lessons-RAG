@@ -14,9 +14,18 @@ import os
 
 import streamlit as st
 
+import questions
 import ui
-from config import APP_NAME, REPORTS
-from rag_system import IndexNotBuiltError, answer_query, get_client, is_daily_quota_error, load_collection
+from config import APP_NAME
+from rag_system import (
+    IndexNotBuiltError,
+    answer_query,
+    embed_texts,
+    get_client,
+    is_daily_quota_error,
+    load_collection,
+)
+from search import route_question
 
 st.set_page_config(page_title=APP_NAME, page_icon="🚀")
 ui.apply_style()
@@ -61,110 +70,70 @@ except Exception:
     st.stop()
 
 
-ROUTE_TEXT = {
-    "one": "only the {mission} report, because the question is about that mission",
-    "both": "each report separately, because the question is about both missions",
-    "all": "both reports together",
-}
-MISSION_NAMES = {r["id"]: r["mission"] for r in REPORTS}
-
-
-def show_sources(citations):
-    """One expander per cited source, numbered as in the answer. The full galaxy layout comes in stage 4."""
-    for c in citations:
-        with st.expander(f"{c['n']}. {c['label']}, page {c['page']}"):
-            if c.get("section"):
-                st.caption(c["section"])
-            st.text(c["text"])
-
-
-def show_workflow(trace):
-    """Show how one answer was made: the steps answer_query ran, with timings and results."""
-    if not trace:
-        return
-    steps = {t["step"]: t for t in trace}
-    total = sum(t["seconds"] for t in trace)
-    with st.expander(f"How this answer was found ({total:.1f}s)"):
-        if "embed" in steps:
-            e = steps["embed"]
-            st.markdown(f"**1. Embed the question**: `{e['model']}`, {e['dimensions']} numbers, {e['seconds']}s")
-        if "retrieve" in steps:
-            r = steps["retrieve"]
-            where = ROUTE_TEXT[r["route"]].format(mission=MISSION_NAMES.get(r.get("mission"), ""))
-            st.markdown(
-                f"**2. Search** {where}: the {r['top_k']} best of {r['index_size']} chunks by meaning and "
-                f"keywords combined, {r['seconds']}s (distance: lower = closer in meaning)"
-            )
-            for n, hit in enumerate(r["hits"], 1):
-                page = f", page {hit['page']}" if hit.get("page") else ""
-                ranks = f"meaning rank {hit.get('meaning_rank')}, keyword rank {hit.get('keyword_rank') or '-'}"
-                st.markdown(f"{n}. *{hit['source']}{page}*, distance {hit['distance']} ({ranks})")
-                st.text(hit["text"])
-        if "check" in steps:
-            c = steps["check"]
-            verdict = "close enough to answer" if c["passed"] else "too far from anything in the reports, so no answer"
-            st.markdown(f"**3. Check the evidence**: closest distance {c['closest_distance']:.3f} "
-                        f"(limit {c['max_distance']}), {verdict}")
-        if "generate" in steps:
-            g = steps["generate"]
-            note = " (fallback model: the main one is busy or out of quota)" if g["fallback"] else ""
-            st.markdown(f"**4. Write the answer from those chunks**: `{g['model']}`{note}, {g['seconds']}s, "
-                        f"result: {g['status']}, {g.get('citations', 0)} source(s) cited")
+@st.cache_data(show_spinner=False)
+def offered_vectors():
+    """Embeddings of the questions the app offers, made once per server process."""
+    return embed_texts([q.text for q in questions.ALL], task_type="RETRIEVAL_QUERY")
 
 
 def answer(text, mission=None):
-    """Run one question and return the assistant message to store and show."""
-    trace, citations = [], []
-    with st.spinner("Searching the reports..."):
-        try:
-            result = answer_query(collection, text, trace=trace, mission=mission)
-            content, citations = result["answer"], result["citations"]
-        except Exception as e:
-            logging.exception("answer_query failed")
-            if is_daily_quota_error(e):
-                content = "The assistant has reached its daily question limit. Please try again tomorrow."
-            else:
-                content = "Sorry, something went wrong while answering. Please try again in a moment."
-    return {"role": "assistant", "content": content, "citations": citations, "trace": trace}
+    """Run one question. Returns what the answer view shows."""
+    trace, result = [], {}
+    try:
+        result = answer_query(collection, text, trace=trace, mission=mission)
+        content = result["answer"]
+    except Exception as e:
+        logging.exception("answer_query failed")
+        if is_daily_quota_error(e):
+            content = "The assistant has reached its daily question limit. Please try again tomorrow."
+        else:
+            content = "Sorry, something went wrong while answering. Please try again in a moment."
+    try:
+        vectors = offered_vectors() if result else None
+    except Exception:
+        logging.exception("Couldn't embed the offered questions; follow-ups use the list order")
+        vectors = None
+    follow = questions.follow_ups(text, st.session_state.asked, vectors, result.get("query_embedding"))
+    return {"content": content, "citations": result.get("citations", []), "trace": trace,
+            "mission": result.get("mission"), "follow_ups": follow}
 
 
 def ask(text, mission=None):
-    """Queue a question and redraw, so the start screen is gone while the answer is being written."""
-    st.session_state.messages.append({"role": "user", "content": text})
-    st.session_state.pending = (text, mission)
+    """Show a question's page and redraw; the answer is written there."""
+    st.session_state.asked.add(text)
+    st.session_state.current = {"question": text, "mission": mission, "answer": None}
     st.rerun()
 
 
-if "messages" not in st.session_state:
-    st.session_state.messages = []
+def mission_in_context(text):
+    """For a typed question that names neither mission, the one the current answer is about (D-032)."""
+    current = st.session_state.current
+    if not current or not current["answer"] or route_question(text)[0] != "all":
+        return None
+    return current["answer"]["mission"]
 
-if not st.session_state.messages:
-    asked = st.session_state.setdefault("asked", set())
-    picked = ui.start_screen(asked)
-    ui.footer()
-    typed = ui.question_box()
-    if picked:
-        asked.add(picked.text)
-        ask(picked.text, picked.mission)
-    if typed:
-        ask(typed)
-    st.stop()
 
-# The answer view from the mockup comes next in stage 4; until then, answers show as a chat.
-for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
-        st.markdown(message["content"])
-        show_sources(message.get("citations", []))
-        show_workflow(message.get("trace"))
+# asked: questions asked this session, so Surprise me and the follow-ups offer new ones.
+# current: the question on screen, or None for the start screen.
+st.session_state.setdefault("asked", set())
+st.session_state.setdefault("current", None)
+current = st.session_state.current
 
-if pending := st.session_state.pop("pending", None):
-    with st.chat_message("assistant"):
-        st.session_state.messages.append(answer(*pending))
+if current is None:
+    picked = ui.start_screen(st.session_state.asked)
+elif current["answer"] is None:
+    ui.waiting_view(current["question"])
+    current["answer"] = answer(current["question"], current["mission"])
     st.rerun()
-
-if st.button("Start over", key="pill-restart"):
-    st.session_state.messages = []
-    st.rerun()
+else:
+    picked = ui.answer_view(current["question"], current["answer"], st.session_state.asked)
 ui.footer()
-if typed := ui.question_box():
-    ask(typed)
+typed = ui.question_box()
+
+if picked == ui.START_OVER:
+    st.session_state.current = None
+    st.rerun()
+elif picked:
+    ask(picked.text, picked.mission)
+elif typed and typed.strip():
+    ask(typed.strip(), mission_in_context(typed))
