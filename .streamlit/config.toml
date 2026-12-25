@@ -1,0 +1,25 @@
+# The look of the app (stage 4, D-044). Layout details that a theme can't set are in ui.py.
+[server]
+# Serves ./static at /app/static: the background and the font.
+enableStaticServing = true
+
+[client]
+# Hides the Deploy button and developer menu from readers.
+toolbarMode = "minimal"
+
+[theme]
+base = "dark"
+primaryColor = "#9DB8FF"
+backgroundColor = "#04060F"
+secondaryBackgroundColor = "#0B1024"
+textColor = "#EEF1FB"
+borderColor = "#2A3352"
+baseRadius = "14px"
+font = "'Schibsted Grotesk', sans-serif"
+headingFont = "'Schibsted Grotesk', sans-serif"
+
+[[theme.fontFaces]]
+family = "Schibsted Grotesk"
+url = "app/static/fonts/SchibstedGrotesk.ttf"
+weight = "400 900"
+style = "normal"

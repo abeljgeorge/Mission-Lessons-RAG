@@ -14,10 +14,12 @@ import os
 
 import streamlit as st
 
+import ui
 from config import APP_NAME, REPORTS
 from rag_system import IndexNotBuiltError, answer_query, get_client, is_daily_quota_error, load_collection
 
 st.set_page_config(page_title=APP_NAME, page_icon="🚀")
+ui.apply_style()
 
 
 def resolve_api_key():
@@ -43,11 +45,6 @@ def load_resources():
     get_client()
     return collection
 
-
-st.title(APP_NAME)
-st.caption("Ask why Apollo 13 and Mars Climate Orbiter went wrong. Answers come from the official investigation reports.")
-# Required wording (D-004). The full galaxy layout comes in stage 4.
-st.caption("Includes NASA source material. NASA hasn't reviewed or endorsed this app.")
 
 if not resolve_api_key():
     st.error("GEMINI_API_KEY is not set. Add it to .env locally, or to the app's Secrets on Streamlit Cloud.")
@@ -115,33 +112,59 @@ def show_workflow(trace):
                         f"result: {g['status']}, {g.get('citations', 0)} source(s) cited")
 
 
+def answer(text, mission=None):
+    """Run one question and return the assistant message to store and show."""
+    trace, citations = [], []
+    with st.spinner("Searching the reports..."):
+        try:
+            result = answer_query(collection, text, trace=trace, mission=mission)
+            content, citations = result["answer"], result["citations"]
+        except Exception as e:
+            logging.exception("answer_query failed")
+            if is_daily_quota_error(e):
+                content = "The assistant has reached its daily question limit. Please try again tomorrow."
+            else:
+                content = "Sorry, something went wrong while answering. Please try again in a moment."
+    return {"role": "assistant", "content": content, "citations": citations, "trace": trace}
+
+
+def ask(text, mission=None):
+    """Queue a question and redraw, so the start screen is gone while the answer is being written."""
+    st.session_state.messages.append({"role": "user", "content": text})
+    st.session_state.pending = (text, mission)
+    st.rerun()
+
+
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
+if not st.session_state.messages:
+    asked = st.session_state.setdefault("asked", set())
+    picked = ui.start_screen(asked)
+    ui.footer()
+    typed = ui.question_box()
+    if picked:
+        asked.add(picked.text)
+        ask(picked.text, picked.mission)
+    if typed:
+        ask(typed)
+    st.stop()
+
+# The answer view from the mockup comes next in stage 4; until then, answers show as a chat.
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
         show_sources(message.get("citations", []))
         show_workflow(message.get("trace"))
 
-if prompt := st.chat_input("Ask your own question"):
-    st.session_state.messages.append({"role": "user", "content": prompt})
-    with st.chat_message("user"):
-        st.markdown(prompt)
-
+if pending := st.session_state.pop("pending", None):
     with st.chat_message("assistant"):
-        trace, citations = [], []
-        with st.spinner("Searching the reports..."):
-            try:
-                result = answer_query(collection, prompt, trace=trace)
-                answer, citations = result["answer"], result["citations"]
-            except Exception as e:
-                logging.exception("answer_query failed")
-                if is_daily_quota_error(e):
-                    answer = "The assistant has reached its daily question limit. Please try again tomorrow."
-                else:
-                    answer = "Sorry, something went wrong while answering. Please try again in a moment."
-        st.markdown(answer)
-        show_sources(citations)
-        show_workflow(trace)
-    st.session_state.messages.append({"role": "assistant", "content": answer, "citations": citations, "trace": trace})
+        st.session_state.messages.append(answer(*pending))
+    st.rerun()
+
+if st.button("Start over", key="pill-restart"):
+    st.session_state.messages = []
+    st.rerun()
+ui.footer()
+if typed := ui.question_box():
+    ask(typed)
