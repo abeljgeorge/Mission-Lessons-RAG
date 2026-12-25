@@ -68,7 +68,7 @@ CSS = """
 @keyframes waiting { to { color: #EEF1FB; border-color: #9DB8FF; } }
 @media (prefers-reduced-motion: reduce) { .waiting { animation: none; } }
 .answer { font-size: 1.06rem; line-height: 1.75; margin: 0 0 .3rem; }
-.answer sup { color: #FFD58F; font-weight: 700; font-size: .78em; line-height: 0; margin-left: .12em; }
+.answer sup { color: #FFD58F; font-weight: 700; font-size: .78em; line-height: 0; margin-left: .12em; white-space: nowrap; }
 .quote { border-left: 3px solid #FFD58F; margin: .2rem 0 .4rem; padding: .1rem 0 .1rem .9rem; color: #D5DBEE; line-height: 1.6; white-space: pre-line; }
 .st-key-panel [data-testid="stExpander"] summary { min-height: 44px; }
 .st-key-explore { gap: 0; margin-top: .6rem; }
@@ -207,7 +207,8 @@ def show_source(c):
         return
     with box:
         if c.get("section"):
-            st.caption(c["section"])
+            # Escaped, or "2. MCO mishap" turns into a numbered list.
+            st.caption(re.sub(r"^(\d+)\.", r"\1\\.", c["section"]))
         st.html(quote_html(c["text"]))
         st.link_button(f"Open the full report at page {c['page']}", page_link(c["report"], c["page"]))
         try:

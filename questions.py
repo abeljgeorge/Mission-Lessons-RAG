@@ -95,15 +95,25 @@ def surprise(asked):
     return random.choice([q for q in ALL if q.text not in asked] or ALL)
 
 
-def follow_ups(current, asked, vectors=None, embedding=None, k=3):
+def follow_ups(current, asked, vectors=None, embedding=None, mission=None, k=3):
     """The k questions to offer after an answer: the closest in meaning not asked yet (D-010).
 
-    `vectors` holds one embedding per question in ALL, in the same order; `embedding` is the current
-    question's. Without them, the list's own order is used. Asked questions fill in only when fewer
-    than k are left, and the current question is never offered.
+    Questions about the same mission, or about both, come first: "Could it have been caught before
+    launch?" under a Mars Climate Orbiter answer would read as being about the orbiter (D-051).
+    `mission` is the one the answer was about, or None. `vectors` holds one embedding per question in
+    ALL, in the same order; `embedding` is the current question's. An offered question uses its own
+    mission and vector instead, because its search wording can be close to something else. Without
+    vectors, the list's own order is used. Asked questions fill in only when fewer than k are left,
+    and the current question is never offered.
     """
+    here = next((i for i, q in enumerate(ALL) if q.text == current), None)
+    if here is not None:
+        mission = ALL[here].mission
+        embedding = vectors[here] if vectors else None
     order = list(range(len(ALL)))
     if vectors and embedding:
         order.sort(key=lambda i: -sum(a * b for a, b in zip(vectors[i], embedding)) / math.hypot(*vectors[i]))
-    ranked = [ALL[i] for i in order if ALL[i].text != current]
-    return ([q for q in ranked if q.text not in asked] + [q for q in ranked if q.text in asked])[:k]
+    ranked = [ALL[i] for i in order if i != here]
+    # Sorting keeps the order by meaning within each group.
+    ranked.sort(key=lambda q: (q.text in asked, bool(mission) and q.mission not in (mission, None)))
+    return ranked[:k]

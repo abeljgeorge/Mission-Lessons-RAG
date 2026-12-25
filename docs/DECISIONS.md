@@ -74,7 +74,7 @@ Template:
 - Alternatives: PyMuPDF is stronger at pulling out embedded images, but it's AGPL, which puts conditions on the whole app. pypdf reads text but can't render pages.
 
 ## D-010. Follow-up questions come from a checked list
-- Date: 2026-12-22 · Stage: 4 · Status: Decided (owner approved)
+- Date: 2026-12-22 · Stage: 4 · Status: Decided (owner approved). D-051 adds that the same mission comes first.
 - Decision: keep a list of questions the reports are known to answer (start-screen questions plus test questions). After each answer, show the three closest ones not yet asked. Surprise me picks a random one not yet asked.
 - Why: the plan says follow-ups must be questions the reports can answer. A list guarantees that, and it costs no extra Gemini calls.
 - Alternatives: have Gemini write follow-ups. Costs a call per answer and can suggest questions the reports can't answer.
@@ -403,3 +403,9 @@ Template:
   - The script can open only its own Sheet (`@OnlyCurrentDoc`), and can only add rows.
 - Why: the owner's Google Cloud account is in express mode, which sends every other console page back to the Gemini screen, so the Sheets API and service accounts can't be set up there. Leaving express mode means activating a full account, which can involve billing and can't be undone. Apps Script needs neither.
 - Not chosen: activating the full Google Cloud account (above); a service account from another Google account (the owner wants it in this one).
+
+## D-051. Follow-up questions stay with the mission of the answer
+- Date: 2026-12-25 · Stage: 4 · Status: Decided. Adds to D-010.
+- Decision: follow-ups about the same mission, or about both, come first, closest in meaning first. The other mission's questions fill in only when those have all been asked. An offered question is matched on its own words, not its search wording (D-047).
+- Why: many offered questions don't name their mission. "Could it have been caught before launch?" under a Mars Climate Orbiter answer reads as being about the orbiter, but is answered from the Apollo 13 report. In the walkthrough, all three follow-ups to "How close to Mars did it get?" were about Apollo 13, because its search wording was being compared. The mockup's follow-ups are about the same mission or both.
+- Not chosen: adding the mission's name to each question (the start screen's cards already say it, and the wording comes from the mockup).

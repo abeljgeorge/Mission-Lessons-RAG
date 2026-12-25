@@ -15,6 +15,20 @@ Template:
 
 ---
 
+## 2026-12-25 · Stage 4: exit walkthrough (stage 4 done)
+
+- **Done:** one continuous session in Edge at 1280 × 860, compared side by side with the two mockups: start screen, a card question, an opened source, a follow-up, Surprise me three times, a declined question, Start over.
+- **Found and fixed:**
+  - Follow-ups to a Mars Climate Orbiter answer were all about Apollo 13 (D-051).
+  - In an opened source, the section name "2. MCO mishap" was drawn as a numbered list.
+  - A group of citation numbers could split across two lines.
+- **Differences from the mockups, kept:** the galaxy is drawn by our script, so its shape and colours differ (D-044); the footer has two more lines (D-045, D-049); page numbers are the real ones.
+- **Known limits:** two passages from the same page are listed as two sources; an opened source can show a long passage, with the page picture below it.
+- **Tests:** the walkthrough passes after the fixes, with no browser errors. Surprise me never repeated a question. Screen checks 20 of 20. Follow-up checks pass for all 17 offered questions: always three, never the current one, and the same mission first. Other offline checks pass. The 30 tests weren't rerun, because search and answers didn't change.
+- **Screenshots:** [start](screenshots/start-desktop.png), [answer](screenshots/answer-desktop.png), [open source](screenshots/answer-source.png), [Surprise me](screenshots/surprise-desktop.png), [declined](screenshots/declined-desktop.png), [after Start over](screenshots/start-over-desktop.png), [start on a phone](screenshots/start-phone.png), [answer on a phone](screenshots/answer-phone.png).
+- **Decisions:** D-051.
+- **Next:** stage 5, figures.
+
 ## 2026-12-25 · Stage 4: log of unanswered questions
 
 - **Done:** `unanswered.py`, called from `app.py` after each declined question (D-049). Local file and Google Sheet versions, a third footer line, Sheet setup steps in the README. Screenshots retaken with the new footer, except the open source one.
