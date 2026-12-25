@@ -27,6 +27,24 @@ Create a file called `.env` in the project folder:
 GEMINI_API_KEY=your-key-here
 ```
 
+### Log of unanswered questions (optional)
+
+Questions the app can't answer are saved, without names, to `logs/unanswered.jsonl`. To save them to a private Google Sheet instead:
+
+1. Create a blank Google Sheet. In it, open **Extensions > Apps Script**.
+2. Replace everything in the editor with [tools/unanswered_sheet.gs](tools/unanswered_sheet.gs). Put a long random secret in place of `put-your-secret-here`, then save.
+3. Choose **Deploy > New deployment**, and pick **Web app** as the type. Set **Execute as** to **Me** and **Who has access** to **Anyone**, then click **Deploy** and allow access to the Sheet. Requests without the secret are ignored.
+4. Copy the web app address, which ends in `/exec`. Create `.streamlit/secrets.toml` (git ignores it):
+
+   ```toml
+   UNANSWERED_LOG_URL = "the web app address"
+   UNANSWERED_LOG_SECRET = "the same secret as in the script"
+   ```
+
+5. Run `python unanswered.py`. It checks the connection and adds the column names.
+
+On Streamlit Community Cloud, put the same two settings in the app's Secrets.
+
 ## Run
 
 ```powershell

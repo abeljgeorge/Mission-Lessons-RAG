@@ -80,7 +80,7 @@ Template:
 - Alternatives: have Gemini write follow-ups. Costs a call per answer and can suggest questions the reports can't answer.
 
 ## D-011. Log unanswered questions to a Google Sheet
-- Date: 2026-12-22 · Stage: 4 · Status: Decided (owner approved)
+- Date: 2026-12-22 · Stage: 4 · Status: Decided (owner approved). Details in D-049. The service account is replaced by a script in the Sheet (D-050).
 - Decision: when the app declines a question, add a row to a private Google Sheet through a Google service account: date, question, which mission it seemed to be about, and why it was declined (weak match or model declined). No names, no IP addresses, no session IDs. When no Sheet credentials are set (local runs), append to `logs/unanswered.jsonl` instead, which git ignores.
 - Why: Streamlit Community Cloud wipes its disk on restart, so a file alone loses the log. A Sheet is free, survives restarts, and can be read and sorted without code, which suits a handful of questions a day. The service-account approach is the one RAG Policy Assistant used for Google Drive.
 - Privacy: people can type personal details into a question, so the footer says questions the app can't answer are saved without names, and the log is never published.
@@ -381,3 +381,25 @@ Template:
   - gemini-3.5-flash-lite is the model that passes the tests. gemini-3.8-flash has never been graded on the current prompt, so using it as a backup would show readers answers nobody has checked.
 - To switch back: run `--test-model` on all 30 questions, grade the answers, then change `GENERATION_MODEL` in `config.py`.
 - Not chosen: a shorter time limit on gemini-3.8-flash (still a wait, and still ungraded answers); billing (owner stays on the free tier, D-040).
+
+## D-049. How the log of unanswered questions works
+- Date: 2026-12-25 · Stage: 4 · Status: Decided. Fills in D-011. The service account key and the gspread choice are replaced by D-050; the rest stands.
+- Decision:
+  - `unanswered.py` saves every question the app declines: time in UTC, the question (first 500 characters), the mission it seemed to be about, and the reason. The reasons are: no close match, passages found but no answer in them, not a question about the reports, or no usable citation. Errors and quota limits aren't logged.
+  - "Not a question about the reports" is logged too, because a question about another mission can end up there, and those show what to add next.
+  - The Sheet is written in the background, so the reader doesn't wait. If it fails twice, the question goes to the local file.
+  - Questions are written as plain text, so one that starts with "=" can't run as a formula in the Sheet.
+  - The footer says "Questions the app can't answer are saved without names, to help choose what to add next. Please don't type personal details."
+  - The service account's JSON key goes in the secrets file whole, as one text value.
+- Not chosen:
+  - The gspread library (one more dependency for a single request; `google-auth` and `requests` are already installed with `google-genai`).
+  - Removing personal details automatically (unreliable, and it would suggest a promise the app can't keep; the footer asks people not to type them).
+
+## D-050. The Google Sheet is written by a script attached to it
+- Date: 2026-12-25 · Stage: 4 · Status: Decided (owner needs the log in their own Google account). Replaces the service account in D-011 and D-049.
+- Decision:
+  - A small Google Apps Script in the Sheet (`tools/unanswered_sheet.gs`) is deployed as a web app. The app posts each unanswered question to its address, and the script adds the row.
+  - The address is open to anyone, so each request carries a long random secret, and the script ignores requests without it. The address and secret are kept in the secrets file, never in git.
+  - The script can open only its own Sheet (`@OnlyCurrentDoc`), and can only add rows.
+- Why: the owner's Google Cloud account is in express mode, which sends every other console page back to the Gemini screen, so the Sheets API and service accounts can't be set up there. Leaving express mode means activating a full account, which can involve billing and can't be undone. Apps Script needs neither.
+- Not chosen: activating the full Google Cloud account (above); a service account from another Google account (the owner wants it in this one).

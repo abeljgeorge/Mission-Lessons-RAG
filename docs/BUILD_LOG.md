@@ -15,6 +15,18 @@ Template:
 
 ---
 
+## 2026-12-25 · Stage 4: log of unanswered questions
+
+- **Done:** `unanswered.py`, called from `app.py` after each declined question (D-049). Local file and Google Sheet versions, a third footer line, Sheet setup steps in the README. Screenshots retaken with the new footer, except the open source one.
+- **Found:** the first version used a service account. The owner's Google Cloud account is in express mode, and the page for creating a project goes back to the Gemini screen, so it was replaced with a script in the Sheet (D-050).
+- **Tests:**
+  - Offline, with a stand-in server for the Sheet's script: answered questions and errors aren't logged; the four fields are right; long questions are cut; a question starting with "=" is stored as plain text; one failure is retried; two failures, a wrong secret or a sign-in page save to the local file; a fault in the log never reaches the reader.
+  - Screen checks: 20 of 20. The two off-topic questions were logged and none of the answered ones. Test questions go to a separate file, not the real log.
+  - The Sheet's script, in a browser with a stand-in Sheet: requests without the secret are ignored, and the column names are added once.
+  - The owner's real Sheet: `python unanswered.py` connects, and a test row sent the way the app sends it was accepted in 2.9 s, in the background. The owner still has to confirm it looks right in the Sheet.
+- **Decisions:** D-049, D-050.
+- **Next:** the stage 4 exit walkthrough. When the app goes online (stage 7), add the two Sheet settings to its Secrets.
+
 ## 2026-12-25 · Main model still overloaded; the app now uses gemini-3.5-flash-lite only
 
 - **Done:**
