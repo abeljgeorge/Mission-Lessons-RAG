@@ -95,7 +95,8 @@ def answer(text, mission=None, search_text=None):
     except Exception:
         logging.exception("Couldn't embed the offered questions; follow-ups use the list order")
         vectors = None
-    follow = questions.follow_ups(text, st.session_state.asked, vectors, result.get("query_embedding"))
+    follow = questions.follow_ups(text, st.session_state.asked, vectors, result.get("query_embedding"),
+                                  mission=result.get("mission"))
     return {"content": content, "citations": result.get("citations", []), "trace": trace,
             "mission": result.get("mission"), "follow_ups": follow}
 
