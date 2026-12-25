@@ -16,6 +16,7 @@ import streamlit as st
 
 import questions
 import ui
+import unanswered
 from config import APP_NAME
 from rag_system import (
     IndexNotBuiltError,
@@ -82,6 +83,7 @@ def answer(text, mission=None, search_text=None):
     try:
         result = answer_query(collection, text, trace=trace, mission=mission, search_text=search_text)
         content = result["answer"]
+        unanswered.record(text, result)
     except Exception as e:
         logging.exception("answer_query failed")
         if is_daily_quota_error(e):

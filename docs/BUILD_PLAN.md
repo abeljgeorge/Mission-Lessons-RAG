@@ -27,7 +27,7 @@ The repo is a copy of RAG Policy Assistant. What it has, and what has to change:
 | 1. Mars Climate Orbiter text | MCO report indexed with page numbers | MCO typed tests (1–5, 12, 14) | **Done** 2026-12-22: 7 of 7 |
 | 2. Apollo 13 text | Chapters 4 and 5 indexed, with PDF page numbers | Apollo 13 typed tests (6–10, 13) | **Done** with exception: 4 of 6 answers pass; t10 and t13 carried to stage 3 (owner, 2026-12-22) |
 | 3. Citations and declining | Every answer cites report and page; weak evidence gets no answer | All 14 typed tests; page references 9 in 10 | **Done** 2026-12-25. Exit test passed on gemini-3.5-flash-lite (D-043), now the app's only answer model (D-048). Latest run: 14 of 14 starter tests, 29 of 30 overall, right page cited 22 of 22, 0 wrong details |
-| 4. Galaxy UI | Start screen, answer view, follow-ups, Surprise me | Manual walkthrough against both mockups | In progress: theme, start screen, answer view and search wording done (2026-12-25). Left: log of unanswered questions, exit walkthrough |
+| 4. Galaxy UI | Start screen, answer view, follow-ups, Surprise me | Manual walkthrough against both mockups | In progress: theme, start screen, answer view, search wording and the log of unanswered questions done (2026-12-25). Left: exit walkthrough |
 | 5. Figures | Reviewed figure descriptions in the index; figures shown with answers | Figure questions return the right figure | Not started |
 | 6. Photo questions | Upload a photo of a figure and ask about it | 20 image tests: 18 matched, all unrelated photos declined | Not started |
 | 7. Full test and launch | 50 tests run, misses recorded, demo and case study published | All pass bars in the product plan | Not started |
@@ -140,7 +140,7 @@ Tasks:
 - [x] Declined answers show the message plus three questions the app can answer.
 - [x] Footer: "Includes NASA source material. NASA hasn't reviewed or endorsed this app." No NASA logo, no NASA in the name.
 - [x] Input box at the bottom: "Ask your own question".
-- [ ] Log unanswered questions without names to a Google Sheet, or `logs/unanswered.jsonl` when running locally (D-011). Footer says such questions are saved without names.
+- [x] Log unanswered questions without names to a Google Sheet, or `logs/unanswered.jsonl` when running locally (D-011). Footer says such questions are saved without names. (D-049, D-050.)
 
 **Exit test:** a walkthrough with screenshots of the start screen, an answer, a declined answer, Surprise me, Start over. Compare with the mockups and save the screenshots in `docs/screenshots/`.
 
@@ -196,7 +196,7 @@ Tasks:
 - [ ] Run all 50 tests. Score search and answer separately.
 - [ ] Record every miss with its cause (search, answer, page, figure) in `docs/eval-results.md`.
 - [ ] Fix, rerun, and record each round.
-- [ ] Deploy to Streamlit Community Cloud with the built index.
+- [ ] Deploy to Streamlit Community Cloud with the built index. Add the API key and the two Sheet settings to its Secrets.
 - [ ] Write the case study: problem, approach, decisions, results, what didn't work.
 - [ ] Add to the portfolio only after every pass bar is met.
 

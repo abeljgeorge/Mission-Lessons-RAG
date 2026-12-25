@@ -11,7 +11,9 @@ from questions import CARDS, COMMON, HEADING, INTRO, surprise
 
 FOOTER = (
     "Includes NASA source material. NASA hasn't reviewed or endorsed this app.  \n"
-    "Answers are written by AI and can be wrong, so check the page each one cites."
+    "Answers are written by AI and can be wrong, so check the page each one cites.  \n"
+    "Questions the app can't answer are saved without names, to help choose what to add next. "
+    "Please don't type personal details."
 )
 
 # Streamlit gives an element with key="x" the class "st-key-x"; the rules below use those names.
