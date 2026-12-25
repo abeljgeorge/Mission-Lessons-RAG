@@ -1,183 +1,363 @@
 [
  {
   "id": "f01",
+  "category": "figure",
   "question": "Can you show me the planned stages of the Mars Climate Orbiter mission?",
+  "report": "mco",
+  "pages": [
+   11
+  ],
   "figures": [
    "mco-fig1"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: mco-fig1"
  },
  {
   "id": "f02",
+  "category": "figure",
   "question": "Is there a diagram of the Mars Polar Lander mission?",
+  "report": "mco",
+  "pages": [
+   12
+  ],
   "figures": [
    "mco-fig2"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: mco-fig2"
  },
  {
   "id": "f03",
+  "category": "figure",
   "question": "What steps was Mars Polar Lander supposed to go through to land?",
+  "report": "mco",
+  "pages": [
+   12
+  ],
   "figures": [
    "mco-fig3",
    "mco-fig2"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: mco-fig3, mco-fig2"
  },
  {
   "id": "f04",
+  "category": "figure",
   "question": "Is there a diagram of the orbiter's estimated and actual paths at Mars?",
+  "report": "mco",
+  "pages": [
+   14
+  ],
   "figures": [
    "mco-fig4"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: mco-fig4"
  },
  {
   "id": "f05",
+  "category": "figure",
   "question": "What did the Apollo 13 service module look like with the bay 4 panel removed?",
+  "report": "apollo13",
+  "pages": [
+   7
+  ],
   "figures": [
    "apollo13-p007"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: apollo13-p007"
  },
  {
   "id": "f06",
+  "category": "figure",
   "question": "Is there a photo of the damage to the Apollo 13 service module?",
+  "report": "apollo13",
+  "pages": [
+   8
+  ],
   "figures": [
    "apollo13-p008"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: apollo13-p008"
  },
  {
   "id": "f07",
+  "category": "figure",
   "question": "What was inside Apollo 13's oxygen tank no. 2?",
+  "report": "apollo13",
+  "pages": [
+   112
+  ],
   "figures": [
    "apollo13-fig4-1"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: apollo13-fig4-1"
  },
  {
   "id": "f08",
+  "category": "figure",
   "question": "How did the wires get into the Apollo 13 oxygen tank?",
+  "report": "apollo13",
+  "pages": [
+   113
+  ],
   "figures": [
    "apollo13-fig4-2"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: apollo13-fig4-2"
  },
  {
   "id": "f09",
+  "category": "figure",
   "question": "Is there a drawing of the loose fill tube connection in the Apollo 13 oxygen tank?",
+  "report": "apollo13",
+  "pages": [
+   114,
+   115
+  ],
   "figures": [
    "apollo13-fig4-3a",
    "apollo13-fig4-3b"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: apollo13-fig4-3a, apollo13-fig4-3b"
  },
  {
   "id": "f10",
+  "category": "figure",
   "question": "Where were the oxygen tanks inside the Apollo 13 service module?",
+  "report": "apollo13",
+  "pages": [
+   117
+  ],
   "figures": [
    "apollo13-fig4-4"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: apollo13-fig4-4"
  },
  {
   "id": "f11",
+  "category": "figure",
   "question": "What did the Apollo 13 fuel cells look like?",
+  "report": "apollo13",
+  "pages": [
+   119
+  ],
   "figures": [
    "apollo13-fig4-5"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: apollo13-fig4-5"
  },
  {
   "id": "f12",
+  "category": "figure",
   "question": "Is there a photo of the Apollo 13 oxygen tank?",
+  "report": "apollo13",
+  "pages": [
+   120,
+   148
+  ],
   "figures": [
    "apollo13-fig4-6",
    "apollo13-fig4-11"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: apollo13-fig4-6, apollo13-fig4-11"
  },
  {
   "id": "f13",
+  "category": "figure",
   "question": "What did the Apollo 13 hydrogen tanks look like?",
+  "report": "apollo13",
+  "pages": [
+   121
+  ],
   "figures": [
    "apollo13-fig4-7"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: apollo13-fig4-7"
  },
  {
   "id": "f14",
+  "category": "figure",
   "question": "What did the panel that came off Apollo 13 look like?",
+  "report": "apollo13",
+  "pages": [
+   122
+  ],
   "figures": [
    "apollo13-fig4-8"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: apollo13-fig4-8"
  },
  {
   "id": "f15",
+  "category": "figure",
   "question": "How was the oxygen shelf lifted out of the Apollo 13 service module?",
+  "report": "apollo13",
+  "pages": [
+   127
+  ],
   "figures": [
    "apollo13-fig4-9"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: apollo13-fig4-9"
  },
  {
   "id": "f16",
+  "category": "figure",
   "question": "Is there a graph of the Apollo 13 telemetry around the accident?",
+  "report": "apollo13",
+  "pages": [
+   136,
+   137
+  ],
   "figures": [
    "apollo13-fig4-10a",
    "apollo13-fig4-10b"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: apollo13-fig4-10a, apollo13-fig4-10b"
  },
  {
   "id": "f17",
+  "category": "figure",
   "question": "What does the space around the Apollo 13 oxygen tank look like up close?",
+  "report": "apollo13",
+  "pages": [
+   120,
+   148
+  ],
   "figures": [
    "apollo13-fig4-11",
    "apollo13-fig4-6"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: apollo13-fig4-11, apollo13-fig4-6"
  },
  {
   "id": "f18",
+  "category": "figure",
   "question": "Which fuel cell powered which bus on Apollo 13?",
+  "report": "apollo13",
+  "pages": [
+   151
+  ],
   "figures": [
    "apollo13-fig4-12"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: apollo13-fig4-12"
  },
  {
   "id": "f19",
+  "category": "figure",
   "question": "What did the Apollo 13 control panel look like?",
+  "report": "apollo13",
+  "pages": [
+   153,
+   154
+  ],
   "figures": [
    "apollo13-fig4-13a",
    "apollo13-fig4-13b"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: apollo13-fig4-13a, apollo13-fig4-13b"
  },
  {
   "id": "f20",
+  "category": "figure",
   "question": "What route did Apollo 13 take around the Moon and back?",
+  "report": "apollo13",
+  "pages": [
+   157
+  ],
   "figures": [
    "apollo13-fig4-14"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: apollo13-fig4-14"
  },
  {
   "id": "f21",
+  "category": "figure",
   "question": "When were the service module and lunar module jettisoned on Apollo 13?",
+  "report": "apollo13",
+  "pages": [
+   158
+  ],
   "figures": [
    "apollo13-fig4-15"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: apollo13-fig4-15"
  },
  {
   "id": "f22",
+  "category": "figure",
   "question": "What did the crew's homemade carbon dioxide filter look like on Apollo 13?",
+  "report": "apollo13",
+  "pages": [
+   159
+  ],
   "figures": [
    "apollo13-fig4-16"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: apollo13-fig4-16"
  },
  {
   "id": "f23",
+  "category": "figure",
   "question": "How much water did Apollo 13 have left at the end?",
+  "report": "apollo13",
+  "pages": [
+   160
+  ],
   "figures": [
    "apollo13-fig4-17"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: apollo13-fig4-17"
  },
  {
   "id": "f24",
+  "category": "figure",
   "question": "How much electrical power did Apollo 13 have left at the end?",
+  "report": "apollo13",
+  "pages": [
+   161
+  ],
   "figures": [
    "apollo13-fig4-18"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: apollo13-fig4-18"
  },
  {
   "id": "f25",
+  "category": "figure",
   "question": "How much oxygen did Apollo 13 have left at the end?",
+  "report": "apollo13",
+  "pages": [
+   162
+  ],
   "figures": [
    "apollo13-fig4-19"
-  ]
+  ],
+  "evidence": [],
+  "expected_answer": "Agrees with the approved description of: apollo13-fig4-19"
  }
 ]
