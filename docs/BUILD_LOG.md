@@ -15,6 +15,38 @@ Template:
 
 ---
 
+## 2026-12-25 · Stage 3: t10, t11 and t13 fixed; exit test passes on the fallback model
+
+- **Done:**
+  - Each excerpt is sent with its neighbouring chunks from the same page and section, and three prompt rules are sharper (D-042).
+  - `run_eval.py --fallback-only`: spends no main-model quota. Results in `eval/results_fallback.json`; `eval/results.json` is left for the main-model rerun.
+- **Found:**
+  - The three failures had one cause: chunks cut mid-statement (details in D-042).
+  - With wider passages, evidence is found for 22 of 24 questions (was 21; t15 is new). t19 and t20 are still missed.
+  - The fallback model has a per-minute limit: 22 questions sent four at a time hit it.
+- **Tests:** full run at 12:46 IST, all on gemini-3.5-flash-lite, graded by reading, with the less familiar claims checked against the cited page text.
+  - **Starter tests 1–14: 14 of 14. Invented facts: 0. Right page cited: 21 of 22 answers (95%). t12 and t14 declined. The stage 3 exit test passes on the fallback model.**
+  - **All 30: 27 of 30.** Not passing:
+    - t19, fail: gives the 110 km worked out about an hour before arrival, not the later estimate of 57 km (stage 4 task).
+    - t20, partial: one true reason (file format errors kept the files out of use for four months, p. 17), but not how the checks missed the mix-up.
+    - t27, fail: declined; expected nine.
+  - Loose passes: t26 paraphrases "I believe we've had a problem here" instead of quoting it; t30 gives the right outcome without saying outright that the report doesn't describe a crash into the surface.
+  - Repeats on the final version: t10, t11 and t13 pass 4 of 4 each. Reworded versions not in the test set were also run during the work. One, "How were the two failures different?", gave a thin second answer out of two.
+  - Search check: answerable at most 0.338, off-topic from 0.388 (unchanged). Offline checks of the passage widening and of `--fallback-only` pass. App load test: no exceptions.
+- **Decisions:** D-042, D-043.
+- **Next:** the main-model run at about 13:34 IST, as a check on the new prompt. Then stage 4.
+
+## 2026-12-25 · Stage 3: main-model rerun, day 1 (two tries, no answers)
+
+- **Done:** ran day 1 of D-040 at 12:15 IST with `--main-only --sleep 8` (18 questions; planned for 11:30).
+- **Found:**
+  - t01 failed twice, 60 s apart: no reply within 60 s, then 504 "deadline expired". The run stopped after 2 requests (D-041). `eval/results.json` is unchanged. By our count, 4 of this quota day's 20 requests are used (2 at 18:05 on 2026-12-24, 2 now).
+  - **These errors may not mean overload.** The Gemini SDK sends our own 60 s limit (`REQUEST_TIMEOUT_SECONDS`) to the server as its deadline (`X-Server-Timeout`), so a 504 can also mean the answer needed longer than we allow. The code treats timeouts and 504 as overload either way. The 503 "high demand" errors of 23 and 24 December were real overload. Not tested: which of the two it was at 12:15.
+  - **Second try at 12:30 IST, with a new API key from the owner:** t01 got 503 "high demand" twice, 60 s apart, and the run stopped after 2 requests. This one is real overload on Google's side, so neither the key nor our time limit caused it. `eval/results.json` is unchanged. Not known: whether the new key is in the same Google Cloud project, and so shares its quota.
+- **Tests:** none graded. The exit test can't be judged on the main model; the latest grades are still the fallback model's (24 of 30, starter tests 11 of 14, 1 invented fact).
+- **Decisions:** none. Open for the owner: a longer time limit for main-only eval runs, and what to do if the main model stays overloaded (test a less busy main model, or make the app reliable on the fallback).
+- **Next:** the second run, about 13:34 IST today, just after the quota reset. It starts with the questions day 1 didn't answer.
+
 ## 2026-12-24 · Stage 3: main-model rerun, day 1, further tries
 
 - **Found:** first try at 18:05 IST: the main model was overloaded again (503 twice, 60 s apart). The run stopped after 2 requests and kept the earlier answers, as D-041 intends. 18 of the day's 20 requests left. A second try an hour later was cancelled before it ran (owner).

@@ -284,7 +284,7 @@ Template:
 - Not chosen: waiting to commit until the main-model rerun (leaves a day of work uncommitted); marking stage 3 done with an exception, as for stage 2 (an invented fact breaks the plan's pass bar of 0, D-003).
 
 ## D-040. The main-model rerun is split over two days and uses the main model only
-- Date: 2026-12-22 · Stage: 3 · Status: Decided (owner chose the split). Day 1 moved to 2026-12-24 after the failed attempt on 2026-12-23 (D-041). Overloaded again on 2026-12-24, so both parts moved to 2026-12-25: day 1 at 11:30 IST, day 2 at 13:30 IST, either side of the quota reset (owner).
+- Date: 2026-12-22 · Stage: 3 · Status: Decided (owner chose the split). Day 1 moved to 2026-12-24 after the failed attempt on 2026-12-23 (D-041). Overloaded again on 2026-12-24, so both parts moved to 2026-12-25: day 1 at 11:30 IST, day 2 at 13:30 IST, either side of the quota reset (owner). The exit test is now judged on the fallback model (D-043).
 - Decision: the stage 3 rerun runs on gemini-3.8-flash only (`run_eval.py --main-only`): no fallback, and the run stops at the daily quota. It's split over two days, starter tests first:
   - Day 1 (2026-12-23, after the 13:29 IST reset): t01–t14 plus t19, t20, t27, t30. That's 17 model calls (t14 declines before generating), leaving 3 of the 20 for retries.
   - Day 2 (2026-12-24): t15–t18, t21–t26, t28, t29. That's 12 calls.
@@ -305,3 +305,18 @@ Template:
   - Keeping 5 tries with longer waits (same cost per failure).
   - Checking the model with a test call before each run (also spends quota, and an overload can start mid-run).
   - Turning on billing (owner chose the free tier, D-040).
+
+## D-042. The answer model reads each excerpt with its neighbours, and three prompt rules are sharper
+- Date: 2026-12-25 · Stage: 3 · Status: Decided. Adds to D-033 and D-037; search ranking itself is unchanged.
+- Decision:
+  - Search still matches 400-character chunks, but each of the top 8 is sent with the chunk before and after it (`NEIGHBOUR_CHUNKS = 1`, `widen` in `rag_system.py`). Neighbours come only from the same page and section, so citations stay right. Passages that touch become one excerpt.
+  - Prompt: for how a problem was handled, say what was done, when, and what it achieved, with the before and after values. For a comparison, compare cause with cause and why each wasn't caught, name the specific thing in each mission, and keep each report's wording to that report. A sentence saying what a report doesn't say needs no excerpt numbers.
+  - `run_eval.py --fallback-only` answers with the fallback model and spends no main-model quota. Its results are kept in `eval/results_fallback.json`.
+- Why: t10, t11 and t13 all failed on text cut mid-statement. For t13 the model saw ", temperature sensor, and quantity probe did not initiate the accident sequence" without its start, and blamed the probe. For t11 the board's summary stopped at "this is what happened:". For t10 the 7.5 to 0.1 mm Hg drop was split over fragments. Wider passages alone fixed t13 (5 of 5 runs) and got t11 answered (5 of 5), but t10 gave both values in only 2 of 5, and two t11 answers put the Apollo 13 board's phrase "unusual combination" in the Orbiter report's mouth. The prompt rules are for those two.
+- Not chosen: larger chunks in the index (search gets less precise, and every page would need embedding again); wording aimed at the three questions themselves (it would flatter the score, as the glossary did in D-037).
+
+## D-043. Stage 3 is judged on the fallback model while the main model is overloaded
+- Date: 2026-12-25 · Stage: 3 · Status: Decided (owner chose to fix t10, t11 and t13 on the fallback model). Changes D-040, which judged the exit test on the main model.
+- Decision: the exit test is judged on gemini-3.5-flash-lite. The main-model rerun stays as a check: the app still tries the main model first, so its answers need grading before launch.
+- Why: the main model gave no answers in any rerun attempt on 23, 24 and 25 December, so the fallback is what readers would mostly get. The app has to be right on it.
+- Not chosen: a different main model (all 30 tests again, and it may have the same daily limit); waiting for the main model.

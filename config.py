@@ -26,6 +26,9 @@ EMBED_TEXTS_PER_MINUTE = 90
 TOP_K = 8  # was 5; raised with the keyword weight below (D-037)
 # Weight of the keyword ranking against the meaning ranking (1.0) in fusion (D-037).
 KEYWORD_WEIGHT = 0.5
+# Each excerpt is sent with this many chunks before and after it, from the same page and section,
+# so the answer model reads whole statements (D-042).
+NEIGHBOUR_CHUNKS = 1
 # Questions about both missions get, from each report, this many excerpts chosen by the question
 # plus this many from the report's summary pages (D-031, D-036).
 TOP_K_PER_REPORT = 2

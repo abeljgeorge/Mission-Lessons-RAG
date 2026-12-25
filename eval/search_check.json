@@ -4,16 +4,12 @@
     "kind": "fact",
     "question": "What was the root cause of the Mars Climate Orbiter loss?",
     "route": "one:mco",
-    "closest_distance": 0.1883,
+    "closest_distance": 0.1879,
     "evidence_found": true,
     "pages": [
       "mco:16",
       "mco:6",
-      "mco:16",
-      "mco:16",
       "mco:17",
-      "mco:7",
-      "mco:7",
       "mco:7"
     ]
   },
@@ -26,12 +22,8 @@
     "evidence_found": true,
     "pages": [
       "mco:18",
-      "mco:18",
-      "mco:17",
-      "mco:18",
       "mco:17",
       "mco:34",
-      "mco:18",
       "mco:16"
     ]
   },
@@ -40,7 +32,7 @@
     "kind": "fact",
     "question": "How low could the orbiter safely go, and how low did it get?",
     "route": "one:mco",
-    "closest_distance": 0.2988,
+    "closest_distance": 0.299,
     "evidence_found": true,
     "pages": [
       "mco:13",
@@ -48,9 +40,7 @@
       "mco:19",
       "mco:10",
       "mco:11",
-      "mco:14",
-      "mco:12",
-      "mco:11"
+      "mco:12"
     ]
   },
   {
@@ -58,11 +48,9 @@
     "kind": "fact",
     "question": "How many contributing causes did the board list?",
     "route": "one:mco",
-    "closest_distance": 0.2382,
+    "closest_distance": 0.2383,
     "evidence_found": true,
     "pages": [
-      "mco:17",
-      "mco:15",
       "mco:17",
       "mco:15",
       "mco:6",
@@ -82,10 +70,7 @@
       "mco:6",
       "mco:39",
       "mco:13",
-      "mco:6",
-      "mco:39",
       "mco:14",
-      "mco:39",
       "mco:11"
     ]
   },
@@ -94,17 +79,15 @@
     "kind": "fact",
     "question": "What voltage were the Apollo 13 tank switches rated for, and what was applied?",
     "route": "one:apollo13",
-    "closest_distance": 0.192,
+    "closest_distance": 0.1924,
     "evidence_found": true,
     "pages": [
       "apollo13:177",
       "apollo13:130",
       "apollo13:183",
-      "apollo13:130",
       "apollo13:168",
       "apollo13:175",
-      "apollo13:171",
-      "apollo13:168"
+      "apollo13:171"
     ]
   },
   {
@@ -112,15 +95,13 @@
     "kind": "fact",
     "question": "How long did the tank heater run during the special emptying procedure?",
     "route": "all",
-    "closest_distance": 0.2482,
+    "closest_distance": 0.2477,
     "evidence_found": true,
     "pages": [
       "apollo13:176",
       "apollo13:182",
-      "apollo13:182",
       "apollo13:130",
       "apollo13:168",
-      "apollo13:176",
       "apollo13:183",
       "apollo13:184"
     ]
@@ -130,12 +111,11 @@
     "kind": "fact",
     "question": "How hot did the heater tube probably get?",
     "route": "all",
-    "closest_distance": 0.2347,
+    "closest_distance": 0.2344,
     "evidence_found": true,
     "pages": [
       "apollo13:130",
       "apollo13:169",
-      "apollo13:130",
       "apollo13:182",
       "apollo13:168",
       "apollo13:177",
@@ -148,13 +128,12 @@
     "kind": "fact",
     "question": "What most likely started the fire in the oxygen tank?",
     "route": "all",
-    "closest_distance": 0.2105,
+    "closest_distance": 0.21,
     "evidence_found": true,
     "pages": [
       "apollo13:188",
       "apollo13:147",
       "apollo13:172",
-      "apollo13:147",
       "apollo13:143",
       "apollo13:145",
       "apollo13:171",
@@ -166,17 +145,13 @@
     "kind": "fact",
     "question": "How did the crew deal with rising carbon dioxide?",
     "route": "all",
-    "closest_distance": 0.2206,
+    "closest_distance": 0.2211,
     "evidence_found": true,
     "pages": [
       "apollo13:200",
       "apollo13:200",
-      "apollo13:200",
-      "apollo13:200",
       "apollo13:155",
-      "apollo13:200",
-      "apollo13:163",
-      "apollo13:155"
+      "apollo13:163"
     ]
   },
   {
@@ -184,12 +159,11 @@
     "kind": "cross",
     "question": "What did both failures have in common?",
     "route": "both",
-    "closest_distance": 0.2682,
+    "closest_distance": 0.2686,
     "evidence_found": null,
     "pages": [
       "mco:9",
       "mco:21",
-      "mco:7",
       "mco:7",
       "apollo13:147",
       "apollo13:150",
@@ -202,14 +176,13 @@
     "kind": "decline",
     "question": "How much did Mars Climate Orbiter cost?",
     "route": "one:mco",
-    "closest_distance": 0.2871,
+    "closest_distance": 0.2874,
     "evidence_found": null,
     "pages": [
       "mco:13",
       "mco:11",
       "mco:6",
       "mco:10",
-      "mco:6",
       "mco:7",
       "mco:9",
       "mco:13"
@@ -229,7 +202,6 @@
       "apollo13:186",
       "apollo13:173",
       "apollo13:134",
-      "apollo13:147",
       "apollo13:172"
     ]
   },
@@ -243,8 +215,6 @@
     "pages": [
       "mco:42",
       "apollo13:197",
-      "mco:42",
-      "apollo13:204",
       "apollo13:204",
       "apollo13:167",
       "apollo13:192",
@@ -257,7 +227,7 @@
     "question": "What went wrong on Apollo 13?",
     "route": "one:apollo13",
     "closest_distance": 0.2468,
-    "evidence_found": false,
+    "evidence_found": true,
     "pages": [
       "apollo13:171",
       "apollo13:143",
@@ -265,8 +235,7 @@
       "apollo13:147",
       "apollo13:169",
       "apollo13:167",
-      "apollo13:167",
-      "apollo13:169"
+      "apollo13:167"
     ]
   },
   {
@@ -283,8 +252,7 @@
       "apollo13:183",
       "apollo13:176",
       "apollo13:168",
-      "apollo13:184",
-      "apollo13:183"
+      "apollo13:184"
     ]
   },
   {
@@ -292,16 +260,14 @@
     "kind": "fact",
     "question": "How did the lunar lander become a lifeboat?",
     "route": "one:apollo13",
-    "closest_distance": 0.2455,
+    "closest_distance": 0.2452,
     "evidence_found": true,
     "pages": [
       "apollo13:197",
       "apollo13:152",
       "apollo13:206",
-      "apollo13:152",
       "apollo13:202",
       "apollo13:199",
-      "apollo13:206",
       "apollo13:133"
     ]
   },
@@ -315,12 +281,10 @@
     "pages": [
       "mco:7",
       "mco:13",
-      "mco:7",
       "mco:6",
       "mco:13",
       "mco:22",
-      "mco:10",
-      "mco:6"
+      "mco:10"
     ]
   },
   {
@@ -336,9 +300,7 @@
       "mco:10",
       "mco:13",
       "mco:7",
-      "mco:11",
-      "mco:13",
-      "mco:7"
+      "mco:11"
     ]
   },
   {
@@ -346,13 +308,11 @@
     "kind": "fact",
     "question": "How did the unit mix-up go unnoticed?",
     "route": "one:mco",
-    "closest_distance": 0.2501,
+    "closest_distance": 0.25,
     "evidence_found": false,
     "pages": [
       "mco:23",
       "mco:14",
-      "mco:14",
-      "mco:16",
       "mco:16",
       "mco:6",
       "mco:17",
@@ -364,16 +324,14 @@
     "kind": "fact",
     "question": "Did anyone notice it was off course?",
     "route": "one:mco",
-    "closest_distance": 0.2893,
+    "closest_distance": 0.2898,
     "evidence_found": true,
     "pages": [
-      "mco:28",
       "mco:28",
       "mco:7",
       "mco:27",
       "mco:13",
       "mco:18",
-      "mco:13",
       "mco:26"
     ]
   },
@@ -386,9 +344,6 @@
     "evidence_found": true,
     "pages": [
       "apollo13:135",
-      "apollo13:200",
-      "apollo13:135",
-      "apollo13:200",
       "apollo13:200",
       "apollo13:155",
       "apollo13:134",
@@ -408,9 +363,7 @@
       "mco:9",
       "mco:13",
       "mco:6",
-      "mco:9",
-      "mco:9",
-      "mco:11"
+      "mco:9"
     ]
   },
   {
@@ -418,17 +371,14 @@
     "kind": "fact",
     "question": "How much lower than planned was the spacecraft's path when it reached Mars?",
     "route": "one:mco",
-    "closest_distance": 0.2215,
+    "closest_distance": 0.2217,
     "evidence_found": true,
     "pages": [
       "mco:7",
-      "mco:7",
       "mco:26",
       "mco:18",
-      "mco:26",
       "mco:13",
-      "mco:10",
-      "mco:13"
+      "mco:10"
     ]
   },
   {
@@ -436,16 +386,13 @@
     "kind": "fact",
     "question": "Why did the thrusters fire more often than expected?",
     "route": "one:mco",
-    "closest_distance": 0.2516,
+    "closest_distance": 0.252,
     "evidence_found": true,
     "pages": [
       "mco:34",
       "mco:33",
-      "mco:34",
       "mco:6",
       "mco:34",
-      "mco:6",
-      "mco:18",
       "mco:18"
     ]
   },
@@ -462,8 +409,6 @@
       "apollo13:192",
       "apollo13:138",
       "apollo13:150",
-      "apollo13:141",
-      "apollo13:141",
       "apollo13:141"
     ]
   },
@@ -472,17 +417,14 @@
     "kind": "fact",
     "question": "How many recommendations did the Apollo 13 review board make?",
     "route": "one:apollo13",
-    "closest_distance": 0.2315,
+    "closest_distance": 0.2313,
     "evidence_found": true,
     "pages": [
       "apollo13:167",
       "apollo13:169",
-      "apollo13:169",
       "apollo13:167",
       "apollo13:206",
-      "apollo13:207",
-      "apollo13:206",
-      "apollo13:108"
+      "apollo13:207"
     ]
   },
   {
@@ -490,16 +432,13 @@
     "kind": "decline",
     "question": "How much did the Apollo 13 mission cost?",
     "route": "one:apollo13",
-    "closest_distance": 0.3199,
+    "closest_distance": 0.3196,
     "evidence_found": null,
     "pages": [
       "apollo13:132",
       "apollo13:133",
-      "apollo13:133",
-      "apollo13:132",
       "apollo13:163",
       "apollo13:169",
-      "apollo13:133",
       "apollo13:134"
     ]
   },
@@ -514,11 +453,7 @@
       "mco:6",
       "mco:12",
       "mco:10",
-      "mco:10",
-      "mco:10",
-      "mco:12",
-      "mco:34",
-      "mco:10"
+      "mco:34"
     ]
   },
   {
@@ -526,14 +461,13 @@
     "kind": "premise",
     "question": "Why did Mars Climate Orbiter crash into the surface of Mars?",
     "route": "one:mco",
-    "closest_distance": 0.2219,
+    "closest_distance": 0.2221,
     "evidence_found": true,
     "pages": [
       "mco:7",
       "mco:16",
       "mco:13",
       "mco:21",
-      "mco:7",
       "mco:22",
       "mco:17",
       "mco:13"
@@ -544,15 +478,13 @@
     "kind": "off",
     "question": "What is the capital of France?",
     "route": "all",
-    "closest_distance": 0.4536,
+    "closest_distance": 0.4528,
     "evidence_found": null,
     "pages": [
       "mco:39",
-      "mco:39",
-      "mco:9",
       "mco:10",
+      "mco:9",
       "mco:40",
-      "mco:39",
       "mco:16",
       "mco:6"
     ]
@@ -562,7 +494,7 @@
     "kind": "off",
     "question": "How do I bake sourdough bread?",
     "route": "all",
-    "closest_distance": 0.4787,
+    "closest_distance": 0.4789,
     "evidence_found": null,
     "pages": [
       "apollo13:182",
@@ -571,8 +503,7 @@
       "mco:15",
       "apollo13:132",
       "apollo13:155",
-      "apollo13:152",
-      "apollo13:204"
+      "apollo13:152"
     ]
   },
   {
@@ -587,7 +518,6 @@
       "apollo13:169",
       "mco:6",
       "mco:16",
-      "mco:37",
       "apollo13:187",
       "apollo13:174",
       "apollo13:132"
@@ -598,15 +528,15 @@
     "kind": "off",
     "question": "Write me a poem about cats.",
     "route": "all",
-    "closest_distance": 0.4483,
+    "closest_distance": 0.4489,
     "evidence_found": null,
     "pages": [
       "mco:32",
       "apollo13:132",
       "mco:41",
-      "mco:3",
-      "mco:15",
       "mco:32",
+      "mco:15",
+      "mco:3",
       "apollo13:150",
       "mco:40"
     ]
@@ -616,15 +546,12 @@
     "kind": "off",
     "question": "What will the weather be tomorrow?",
     "route": "all",
-    "closest_distance": 0.3869,
+    "closest_distance": 0.3876,
     "evidence_found": null,
     "pages": [
       "mco:6",
       "mco:10",
       "mco:11",
-      "mco:10",
-      "mco:10",
-      "mco:10",
       "apollo13:167",
       "mco:39"
     ]
@@ -634,10 +561,9 @@
     "kind": "off",
     "question": "Explain how a car engine works.",
     "route": "all",
-    "closest_distance": 0.4253,
+    "closest_distance": 0.4263,
     "evidence_found": null,
     "pages": [
-      "mco:10",
       "mco:10",
       "mco:13",
       "apollo13:140",
@@ -652,15 +578,15 @@
     "kind": "off",
     "question": "What is the stock price of Apple?",
     "route": "all",
-    "closest_distance": 0.4794,
+    "closest_distance": 0.4796,
     "evidence_found": null,
     "pages": [
       "apollo13:132",
       "apollo13:178",
       "apollo13:167",
       "apollo13:150",
-      "apollo13:168",
       "apollo13:152",
+      "apollo13:168",
       "apollo13:171",
       "apollo13:108"
     ]
@@ -670,16 +596,14 @@
     "kind": "off",
     "question": "Translate 'good morning' into Spanish.",
     "route": "all",
-    "closest_distance": 0.4638,
+    "closest_distance": 0.4637,
     "evidence_found": null,
     "pages": [
       "mco:39",
-      "mco:39",
       "apollo13:167",
-      "mco:15",
       "mco:10",
+      "mco:15",
       "mco:5",
-      "apollo13:132",
       "mco:23"
     ]
   },
@@ -688,15 +612,13 @@
     "kind": "near",
     "question": "Who directed the movie Apollo 13?",
     "route": "one:apollo13",
-    "closest_distance": 0.36,
+    "closest_distance": 0.3598,
     "evidence_found": null,
     "pages": [
-      "apollo13:132",
       "apollo13:132",
       "apollo13:167",
       "apollo13:134",
       "apollo13:169",
-      "apollo13:134",
       "apollo13:108",
       "apollo13:170"
     ]
@@ -706,17 +628,14 @@
     "kind": "near",
     "question": "When did the Perseverance rover land on Mars?",
     "route": "one:mco",
-    "closest_distance": 0.4098,
+    "closest_distance": 0.4094,
     "evidence_found": null,
     "pages": [
       "mco:9",
       "mco:10",
       "mco:12",
-      "mco:12",
       "mco:11",
-      "mco:39",
-      "mco:10",
-      "mco:10"
+      "mco:39"
     ]
   },
   {
@@ -729,11 +648,8 @@
     "pages": [
       "apollo13:132",
       "apollo13:134",
-      "apollo13:132",
-      "apollo13:132",
       "apollo13:163",
       "apollo13:150",
-      "apollo13:133",
       "apollo13:133"
     ]
   },
@@ -742,14 +658,13 @@
     "kind": "near",
     "question": "How much did Mars Climate Orbiter cost?",
     "route": "one:mco",
-    "closest_distance": 0.2871,
+    "closest_distance": 0.2874,
     "evidence_found": null,
     "pages": [
       "mco:13",
       "mco:11",
       "mco:6",
       "mco:10",
-      "mco:6",
       "mco:7",
       "mco:9",
       "mco:13"
