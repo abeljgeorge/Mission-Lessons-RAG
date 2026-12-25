@@ -1,7 +1,7 @@
 """Run the eval questions through the RAG system and save the raw results.
 
 Usage (from the project root):
-    venv/Scripts/python.exe eval/run_eval.py [--sleep 5] [--fresh] [--only t10,t13] [--main-only]
+    venv/Scripts/python.exe eval/run_eval.py [--sleep 5] [--fresh] [--only t10,t13] [--main-only | --fallback-only]
 
 It reuses the real answer_query() from rag_system.py, so it tests exactly what
 users get. Results are written after every question, and a rerun skips
@@ -114,11 +114,16 @@ def main():
     parser.add_argument("--sleep", type=float, default=5.0, help="seconds between questions (free-tier rate limits)")
     parser.add_argument("--fresh", action="store_true", help="ignore earlier results and rerun every question")
     parser.add_argument("--only", help="comma-separated question ids to (re)run, e.g. t10,t13")
-    parser.add_argument("--main-only", action="store_true",
-                        help="answer with the main model only; stop at its daily quota instead of falling back (D-040)")
+    which = parser.add_mutually_exclusive_group()
+    which.add_argument("--main-only", action="store_true",
+                       help="answer with the main model only; stop at its daily quota instead of falling back (D-040)")
+    which.add_argument("--fallback-only", action="store_true",
+                       help="answer with the fallback model only; spends no main-model quota (D-042)")
     args = parser.parse_args()
     if args.main_only:
         rag_system.ALLOW_FALLBACK = False
+    if args.fallback_only:
+        rag_system.USE_PRIMARY = False
 
     questions = load_json(args.questions, [])
     results = {} if args.fresh else {r["id"]: r for r in load_json(args.out, [])}

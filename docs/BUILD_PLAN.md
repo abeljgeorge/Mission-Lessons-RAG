@@ -26,7 +26,7 @@ The repo is a copy of RAG Policy Assistant. What it has, and what has to change:
 | 0. Foundations | Clean project, renamed, docs in place, first commit | App starts; old BAKA and Drive code gone | **Done** 2026-12-22 |
 | 1. Mars Climate Orbiter text | MCO report indexed with page numbers | MCO typed tests (1–5, 12, 14) | **Done** 2026-12-22: 7 of 7 |
 | 2. Apollo 13 text | Chapters 4 and 5 indexed, with PDF page numbers | Apollo 13 typed tests (6–10, 13) | **Done** with exception: 4 of 6 answers pass; t10 and t13 carried to stage 3 (owner, 2026-12-22) |
-| 3. Citations and declining | Every answer cites report and page; weak evidence gets no answer | All 14 typed tests; page references 9 in 10 | In progress: 11 of 14 starter tests, 24 of 30 overall, pages 91%, 1 invented fact (t13); all on the fallback model, main-model rerun pending |
+| 3. Citations and declining | Every answer cites report and page; weak evidence gets no answer | All 14 typed tests; page references 9 in 10 | **Exit test passed on the fallback model** (2026-12-25, D-043): 14 of 14 starter tests, 27 of 30 overall, pages 95%, 0 invented facts. Main-model check still open: no answers in any try from 23 to 25 December (12:30 IST) |
 | 4. Galaxy UI | Start screen, answer view, follow-ups, Surprise me | Manual walkthrough against both mockups | Not started |
 | 5. Figures | Reviewed figure descriptions in the index; figures shown with answers | Figure questions return the right figure | Not started |
 | 6. Photo questions | Upload a photo of a figure and ask about it | 20 image tests: 18 matched, all unrelated photos declined | Not started |
@@ -111,7 +111,8 @@ Tasks:
 - [x] Ask Gemini for structured output (JSON: answer text, citations used, answered yes/no), so citations can be checked in code instead of parsed from prose.
 - [x] Drop any citation that doesn't point to a retrieved excerpt.
 - [x] Questions that name neither mission (t11) search each report separately and take the best from each, so one report can't crowd out the other.
-- [ ] Carried from stage 2: t10 (answer left out the 7.5 → 0.1 mm Hg drop) and t13 (declined a false premise instead of correcting it) must pass. (Each passed in one stage 3 run; both fail in the latest fallback-model run. Rerun on the main model.)
+- [x] Carried from stage 2: t10 (answer left out the 7.5 → 0.1 mm Hg drop) and t13 (declined a false premise instead of correcting it) must pass. (Both pass on the fallback model after D-042.)
+- [ ] Check the new prompt on the main model, which the app tries first (D-043). Not part of the exit test; needed before launch.
 - [x] Add a pre-check: if the closest chunk is further than a set distance, decline without calling the generation model (D-008). Tune the distance on the test set and record the number.
 - [x] Return a result object: answer, citations (report, page, quote), declined yes/no, trace.
 - [x] Add scoring to `run_eval.py`: page reference correct, declined when it should be.
