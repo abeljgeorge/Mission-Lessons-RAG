@@ -1,7 +1,12 @@
-"""How the app looks: background, styles and the start screen (stage 4, D-044)."""
+"""How the app looks: background, styles, the start screen and the answer view (stage 4, D-044 to D-046)."""
+
+import html
+import re
 
 import streamlit as st
 
+from config import REPORTS
+from pages import page_image, page_link
 from questions import CARDS, COMMON, HEADING, INTRO, surprise
 
 FOOTER = (
@@ -52,8 +57,20 @@ CSS = """
 [class*="st-key-pill-"] button:hover { border-color: #9DB8FF; color: #FFF; }
 .stButton button:focus-visible { outline: 2px solid #9DB8FF; outline-offset: 2px; }
 
-/* Answers: a dark panel, so text never sits on the bright part of the galaxy */
-.stChatMessage { background: rgba(6, 9, 26, .90); border: 1px solid #2A3352; }
+/* Answer view: a dark panel, so text never sits on the bright part of the galaxy */
+.question { font-size: 1.4rem; line-height: 1.3; font-weight: 700; margin: 1.6rem 0 0; padding: 0; overflow-wrap: anywhere;
+  text-shadow: 0 0 14px #04060F, 0 0 5px #04060F, 0 0 2px #04060F; }
+.st-key-panel { background: rgba(6, 9, 26, .90); border: 1px solid #2A3352; border-radius: 14px; padding: 1.35rem 1.35rem 1.1rem; }
+.waiting { background: rgba(6, 9, 26, .90); border: 1px solid #2A3352; border-radius: 14px; padding: 1.6rem 1.35rem; color: #B4BCD6;
+  animation: waiting 1.6s ease-in-out infinite alternate; }
+@keyframes waiting { to { color: #EEF1FB; border-color: #9DB8FF; } }
+@media (prefers-reduced-motion: reduce) { .waiting { animation: none; } }
+.answer { font-size: 1.06rem; line-height: 1.75; margin: 0 0 .3rem; }
+.answer sup { color: #FFD58F; font-weight: 700; font-size: .78em; line-height: 0; margin-left: .12em; }
+.quote { border-left: 3px solid #FFD58F; margin: .2rem 0 .4rem; padding: .1rem 0 .1rem .9rem; color: #D5DBEE; line-height: 1.6; white-space: pre-line; }
+.st-key-panel [data-testid="stExpander"] summary { min-height: 44px; }
+.st-key-explore { gap: 0; margin-top: .6rem; }
+.st-key-explore .stMarkdown p { color: #B4BCD6; padding-bottom: .5rem; text-shadow: 0 0 6px #04060F; }
 
 .st-key-footer { margin-top: 1.6rem; }
 .st-key-footer p { color: #A3ABC6; font-size: .86rem; line-height: 1.5; }
@@ -104,12 +121,127 @@ def start_screen(asked):
     return picked
 
 
-def question_box():
+def question_box(disabled=False):
     """The box for typed questions. Returns the text just sent, or None."""
     with st.container(key="askbox"):
-        return st.chat_input("Ask your own question")
+        return st.chat_input("Ask your own question", disabled=disabled)
 
 
 def footer():
     with st.container(key="footer"):
         st.markdown(FOOTER)
+
+
+START_OVER = "start over"
+ROUTE_TEXT = {
+    "one": "only the {mission} report, because the question is about that mission",
+    "both": "each report separately, because the question is about both missions",
+    "all": "both reports together",
+}
+MISSION_NAMES = {r["id"]: r["mission"] for r in REPORTS}
+
+
+def answer_panel(question):
+    """The question as a heading, and the empty panel its answer goes in."""
+    st.html(f'<h1 class="question">{html.escape(question)}</h1>')
+    return st.container(key="panel")
+
+
+def waiting_view(question):
+    """The whole page while an answer is being written.
+
+    Streamlit leaves the previous page's elements up, still clickable, until a run ends, and a click
+    then would stop the answer and start it again. So the panel, follow-ups and buttons of the last
+    answer are each replaced here by a single element, and the question box is locked.
+    """
+    st.html(f'<h1 class="question">{html.escape(question)}</h1>')
+    st.html('<div class="waiting" role="status">Searching the reports...</div>')
+    st.empty()
+    st.empty()
+    footer()
+    question_box(disabled=True)
+
+
+def answer_html(text):
+    """The answer with its [n] markers as raised numbers. The text is escaped first: a model wrote it."""
+    marked = re.sub(r"\s*((?:\[\d+\])+)", lambda m: "<sup>" + ", ".join(sorted(re.findall(r"\d+", m.group(1)), key=int)) + "</sup>",
+                    html.escape(text))
+    return f'<p class="answer">{marked}</p>'
+
+
+def quote_html(text):
+    """A cited passage. One that starts mid-sentence loses its broken first word and opens with an ellipsis."""
+    if not re.match(r"[A-Z0-9(\"'\u201c]", text):
+        text = "\u2026 " + text.split(" ", 1)[-1]
+    return f'<blockquote class="quote">{html.escape(text)}</blockquote>'
+
+
+def answer_view(question, answer, asked):
+    """One answered question. Returns the Question picked next, START_OVER, or None."""
+    picked = None
+    with answer_panel(question):
+        st.html(answer_html(answer["content"]))
+        for c in answer["citations"]:
+            show_source(c)
+        show_workflow(answer["trace"])
+    with st.container(key="explore"):
+        st.markdown("Keep exploring" if answer["citations"] else "Questions the reports can answer")
+        for n, q in enumerate(answer["follow_ups"]):
+            if st.button(q.text, key=f"ask-next-{n}", type="tertiary"):
+                picked = q
+    with st.container(key="pills", horizontal=True):
+        if st.button("Surprise me", key="pill-surprise"):
+            picked = surprise(asked)
+        if st.button("Start over", key="pill-restart"):
+            picked = START_OVER
+    return picked
+
+
+def show_source(c):
+    """One cited source: the passage, a picture of its page, and a link to the report at that page."""
+    # The page picture is drawn only once the reader opens the source.
+    box = st.expander(f"{c['n']}. {c['label']}, page {c['page']}", key=f"source-{c['id']}-{c['n']}", on_change="rerun")
+    if not box.open:
+        return
+    with box:
+        if c.get("section"):
+            st.caption(c["section"])
+        st.html(quote_html(c["text"]))
+        st.link_button(f"Open the full report at page {c['page']}", page_link(c["report"], c["page"]))
+        try:
+            st.image(page_image(c["report"], c["page"]), width="stretch",
+                     alt=f"Page {c['page']} of the {c['label']}. The passage quoted above is on it.")
+        except Exception:
+            st.caption("The picture of this page couldn't be loaded.")
+
+
+def show_workflow(trace):
+    """How one answer was made: the steps answer_query ran, with timings and results."""
+    if not trace:
+        return
+    steps = {t["step"]: t for t in trace}
+    total = sum(t["seconds"] for t in trace)
+    with st.expander("How this answer was found"):
+        if "embed" in steps:
+            e = steps["embed"]
+            st.markdown(f"**1. Turn the question into numbers** that capture its meaning: `{e['model']}`, "
+                        f"{e['dimensions']} numbers, {e['seconds']}s")
+        if "retrieve" in steps:
+            r = steps["retrieve"]
+            where = ROUTE_TEXT[r["route"]].format(mission=MISSION_NAMES.get(r.get("mission"), ""))
+            st.markdown(f"**2. Search** {where}: the best matches out of {r['index_size']} short passages, by meaning and "
+                        f"by shared words, {r['seconds']}s. A lower distance means a closer match.")
+            st.markdown("\n".join(
+                f"- {hit['source']}, page {hit['page']}: distance {hit['distance']}, rank {hit.get('meaning_rank')} by meaning, "
+                f"{hit.get('keyword_rank') or 'none'} by shared words" for hit in r["hits"]))
+        if "check" in steps:
+            c = steps["check"]
+            verdict = "close enough to answer" if c["passed"] else "too far from anything in the reports, so no answer"
+            distance = "none" if c["closest_distance"] is None else f"{c['closest_distance']:.3f}"
+            st.markdown(f"**3. Check the evidence**: closest distance {distance} (limit {c['max_distance']}), {verdict}")
+        if "generate" in steps:
+            g = steps["generate"]
+            note = " (the backup model: the main one is busy or out of quota)" if g["fallback"] else ""
+            st.markdown(f"**4. Write the answer from those passages only**: `{g['model']}`{note}, {g['seconds']}s, "
+                        f"{g.get('citations', 0)} source(s) cited")
+        st.caption(f"Total: {total:.1f}s")

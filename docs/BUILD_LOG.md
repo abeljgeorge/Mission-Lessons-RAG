@@ -15,6 +15,15 @@ Template:
 
 ---
 
+## 2026-12-25 · Stage 4: answer view
+
+- **Done:** the mockup's answer view (D-046): question as heading, raised gold citation numbers, one section per source with the quote, page picture and report link, "How this answer was found" in plainer words, three follow-ups, Surprise me, Start over. Declined questions offer three the reports can answer. Page pictures and links are in `pages.py`.
+- **Found:** clicking an old button while a new answer was being written stopped it and asked the question again. Fixed: the old answer is cleared at once and the question box is locked.
+- **Tests:** clicked through in Edge on the fallback model only: 19 of 19 checks pass, at 1280 × 860 and, for the start screen and an answer, 390 × 844. They cover the citations, a source's page picture and link, follow-ups not repeating, a declined question, typed HTML shown as plain text, a typed follow-up staying on its mission, and the waiting screen. Both reports' web links return a PDF.
+  - Screenshots: [answer](screenshots/answer-desktop.png), [open source](screenshots/answer-source.png), [declined](screenshots/declined-desktop.png), [phone](screenshots/answer-phone.png).
+- **Decisions:** D-046.
+- **Next:** search wording for t19 and t20, then the log of unanswered questions (D-011), which needs a Google Sheet from the owner for the online version.
+
 ## 2026-12-25 · Stage 4: galaxy theme and start screen
 
 - **Done:**
