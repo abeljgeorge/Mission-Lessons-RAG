@@ -28,7 +28,7 @@ The repo is a copy of RAG Policy Assistant. What it has, and what has to change:
 | 2. Apollo 13 text | Chapters 4 and 5 indexed, with PDF page numbers | Apollo 13 typed tests (6–10, 13) | **Done** with exception: 4 of 6 answers pass; t10 and t13 carried to stage 3 (owner, 2026-12-22) |
 | 3. Citations and declining | Every answer cites report and page; weak evidence gets no answer | All 14 typed tests; page references 9 in 10 | **Done** 2026-12-25. Exit test passed on gemini-3.5-flash-lite (D-043), now the app's only answer model (D-048). Latest run: 14 of 14 starter tests, 29 of 30 overall, right page cited 22 of 22, 0 wrong details |
 | 4. Galaxy UI | Start screen, answer view, follow-ups, Surprise me | Manual walkthrough against both mockups | **Done** 2026-12-25: walkthrough passes against both mockups (D-044 to D-051) |
-| 5. Figures | Reviewed figure descriptions in the index; figures shown with answers | Figure questions return the right figure | In progress 2026-12-25: 25 figures described and corrected; waiting for the owner's review (D-052 to D-054) |
+| 5. Figures | Reviewed figure descriptions in the index; figures shown with answers | Figure questions return the right figure | In progress 2026-12-25: 25 figures described and corrected; all approved by the owner; adding them to the index waits for the embedding quota (D-052 to D-054) |
 | 6. Photo questions | Upload a photo of a figure and ask about it | 20 image tests: 18 matched, all unrelated photos declined | Not started |
 | 7. Full test and launch | 50 tests run, misses recorded, demo and case study published | All pass bars in the product plan | Not started |
 
@@ -157,8 +157,8 @@ Tasks:
 - [x] List the figures in scope: the four MCO figures, and Apollo 13 figures in chapters 4 and 5 (damaged service module, bay with panel removed, figure 4-16, wiring and system diagrams). Skip any image credited to someone other than NASA.
 - [x] Save each figure as an image in `data/figures/`, with report, page and figure number.
 - [x] Ask Gemini once per figure for a short description: what it shows, labels, parts, visible text. Save to `data/figures.json`. Never call it again for a figure that already has one (free quota).
-- [ ] Review every description by hand. Each entry has `reviewed: true/false`. Only reviewed ones go in the index. *(Checked and corrected; waiting for the owner's approval in `tools/review_figures.py`.)*
-- [ ] Add figure descriptions to the same index with `kind=figure`. *(Code ready and tested on a copy; runs after the approval.)*
+- [x] Review every description by hand. Each entry has `reviewed: true/false`. Only reviewed ones go in the index. *(Owner approved all 28 on 2026-12-25.)*
+- [ ] Add figure descriptions to the same index with `kind=figure`. *(Code ready and tested on a copy; runs when the embedding quota resets.)*
 - [x] When an answer's sources include a figure, show it under the answer.
 - [ ] Add figure questions to the test set. *(25 written, in `eval/figure_questions.json`; search passes 25 of 25 on a copy; answers to 12 still to run.)*
 

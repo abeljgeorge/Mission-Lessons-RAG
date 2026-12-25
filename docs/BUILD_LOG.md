@@ -15,6 +15,13 @@ Template:
 
 ---
 
+## 2026-12-25 · Stage 5: all figures approved, index waits for the quota
+
+- **Done:** the owner approved all 28 descriptions in the review page, without changing any text. The 25 figure questions can now be run as tests by `eval/run_eval.py`, which also reports whether a right figure is cited.
+- **Found:** `python ingest.py` at 16:22 IST was refused: the daily embedding limit is still used up. A single test request had gone through just before. The index is unchanged (746 text chunks, no figures).
+- **Tests:** the new figure scoring was checked with stand-in answers only. The real tests haven't been rerun.
+- **Next:** after the reset (about 13:30 IST on 2026-12-26), add the figures and run the figure search, the search check, the 30 tests, the 25 figure questions and the screen checks.
+
 ## 2026-12-25 · Stage 5: figures described, waiting for the owner's review
 
 - **Done:** 25 figures cropped (28 images) and described once by Gemini; every description compared with its picture and corrected; a review page; figures in search and under answers (D-052 to D-054). No figure is in the real index yet, because none has been approved.

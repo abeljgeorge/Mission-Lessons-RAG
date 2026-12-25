@@ -35,7 +35,7 @@
       "Aerobraking"
     ],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This diagram illustrates the mission profile of the Mars Climate Orbiter, starting from launch inside a fairing on the left, proceeding through a 10-month cruise phase with 4 midcourse maneuvers, transitioning to Mars Orbit Insertion and Aerobraking around Mars depicted at the top right, and concluding with the mapping and relay phase shown at the bottom. Each mission phase includes accompanying text detailing dates, spacecraft configuration, and maneuver specifications.",
     "check": "Added what the orbits show. The first version said only that the stages were there."
   },
@@ -81,7 +81,7 @@
       "Commanding via Mars Climate Orbiter or direct-to-Earth high-gain antenna"
     ],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This diagram illustrates the mission profile of the Mars Polar Lander. It is arranged in a sequence showing the stages from Launch, Cruise, Entry, Descent, and Landing, to Landed Operations. Each stage includes illustrations of the spacecraft and bullet points detailing specific mission events and parameters.",
     "check": "Added what the four pictures show."
   },
@@ -113,7 +113,7 @@
       "SOLAR PANEL / INSTRUMENT DEPLOYMENTS (L + 20 min)"
     ],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This diagram illustrates the Entry, Descent, and Landing Phase for a spacecraft descending onto a planetary surface. It traces the sequence of events from guidance system initialization and turn to entry attitude, through atmospheric entry, parachute deployment, heatshield jettison, radar ground acquisition, lander separation, and powered descent, down to touchdown and subsequent solar panel or instrument deployments.",
     "check": "Named the lander: figure 2, on the same page, is Mars Polar Lander, and the steps match. Gemini said \"a spacecraft\"."
   },
@@ -144,7 +144,7 @@
       "To Earth"
     ],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This diagram shows a schematic encounter of the Mars Climate Orbiter with Mars, illustrating both estimated and actual trajectories with AMD delta-V vectors. The upper trajectory indicates the estimated path passing 226 kilometers from Mars, while the lower trajectory indicates the actual path passing 57 kilometers from Mars. Labeled features include TCM-4 maneuvers, Mars, and a directional indicator toward Earth.",
     "check": "Added the point of the diagram: the arrows are larger on the actual path."
   },
@@ -176,7 +176,7 @@
       "ECS radiator"
     ],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This black and white photo shows the Apollo Command and Service Module (CSM) undergoing ground tests with the bay 4 panel removed, revealing internal components such as fuel cells, tanks, and electrical equipment. Various components are labeled with text pointers. At the bottom left, three people are visible looking up at the spacecraft.",
     "check": "Added how the parts are arranged. Checked every label."
   },
@@ -209,7 +209,7 @@
       "RCS quad B"
     ],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This inflight photograph shows the service module with damage to bay 4. Labels point to various components and locations including the CM/SM umbilical, RCS quad C, fuel cells 1 and 3, oxygen tank 2 location, oxygen panel location, hydrogen tank location, damaged reflector and feeder horn of high gain antenna, bay 4, access panel, ECS radiator, scan antenna, and RCS quad B.",
     "check": "Gemini only listed the labels. Now it says what the photo shows."
   },
@@ -244,7 +244,7 @@
       "Insulation"
     ],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This diagram shows the internal components of oxygen tank no. 2, including the supply line, relief valve, pressure transducer and switch, and internal components like the capacitance gage, heater, thermostat, fan motors, and temperature sensor.",
     "check": "Added how the parts are arranged."
   },
@@ -277,7 +277,7 @@
       "To fan 2"
     ],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This diagram illustrates the internal components, wiring, and fluid lines of an oxygen tank. The upper section features internal tubing including a fill tube, supply tube, wire conduit, and oxygen vent tube. The lower section displays internal probes and electrical elements, such as a temperature sensor, quantity probe, filter, thermostat, and heater connected to fans.",
     "check": "Gemini called the parts \"connected to fans\". Now it says how the wiring runs."
   },
@@ -308,7 +308,7 @@
       "e: worst long 18°, nominal 21°, worst short 24°"
     ],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This diagram displays three technical drawings illustrating nominal and adverse tolerance cases for a mechanical assembly. The left drawing is labeled Worst case long, the middle one Nominal dimensions, and the right one Worst case short. A data table and notes provide dimensional values for parts labeled a through e.",
     "check": "Gemini didn't say what the assembly is. The names \"fill tube\" and \"probe\" come from the other version of this figure, on page 115."
   },
@@ -340,7 +340,7 @@
       "e: max column 18°, nominal 21°, min column 24°"
     ],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This diagram compares nominal and adverse tolerance cases for a fill tube and probe assembly. It features two technical drawings side by side, labeled 'Adverse tolerance case' and 'Nominal tolerance case', illustrating the alignment and dimensions under different conditions. A tolerance data table on the lower left lists minimum, nominal, and maximum dimensions for parts a through e.",
     "check": "Shortened. Checked the table."
   },
@@ -373,7 +373,7 @@
       "Hydrogen tank 2"
     ],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This diagram shows the arrangement of fuel cells and cryogenic systems in bay 4, with labeled cutaway sections revealing internal tanks, shelves, and valves.",
     "check": "Gemini didn't say where anything is. Now it does."
   },
@@ -393,7 +393,7 @@
     "description": "This color photo shows the fuel cell shelf inside the open bay of the service module. Two large metal cylinders, the fuel cells, stand side by side with wiring and piping around them. The rounded top of a metal tank shows below the shelf, at the lower left. The report's text on page 124 says fuel cell 1 is on the right, fuel cell 3 on the left, fuel cell 2 behind them, and the tank is oxygen tank no. 2.",
     "labels": [],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This photo shows the fuel cells shelf. Two cylindrical fuel cell assemblies with wiring and piping are installed within a compartment. Below them, a large spherical tank and reflective foil insulation are visible.",
     "check": "Added which part is which, from the report's text on page 124."
   },
@@ -413,7 +413,7 @@
     "description": "This color photo shows the oxygen tank shelf inside the open bay of the service module. A large bare metal sphere sits through the shelf at left center, and the bay around it is lined with crumpled silver foil. A dark, shiny metal dome shows at the bottom, and the lower ends of the fuel cells show at the top. The report's text on page 124 says the sphere is oxygen tank no. 2.",
     "labels": [],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This photograph shows an oxygen tank shelf with spherical tanks wrapped in reflective foil insulation. Components and wiring are mounted inside a compartment.",
     "check": "**Corrected:** Gemini said the tanks are wrapped in foil. The tank is bare metal; the bay is lined with foil."
   },
@@ -433,7 +433,7 @@
     "description": "This color photo shows the hydrogen tank shelf inside the open bay of the service module. Two hydrogen tanks are stacked one above the other through the shelf. Together they look like one tall shape, with ribbed silver bands and dark domed ends. The bottom of an oxygen tank shows above them, and the bay is lined with crumpled foil. The report's text on page 124 says hydrogen tank no. 1 is on top and no. 2 below.",
     "labels": [],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This photo shows a hydrogen tank shelf within the interior structure of a spacecraft or rocket component, surrounded by foil insulation and wiring. The cylindrical and spherical tanks are mounted inside a vertical framework.",
     "check": "**Corrected:** Gemini said \"a spacecraft or rocket component\" and didn't say there are two tanks."
   },
@@ -453,7 +453,7 @@
     "description": "This color photo shows the inside face of the panel that covers bay 4 of the service module. The tall, slightly curved panel stands upright in a workshop, next to a metal ladder. Most of it is covered in crumpled silver foil with a few openings, and the top part is bare metal. The report's text on page 124 says this panel was missing from the service module after the accident.",
     "labels": [],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This photograph provides an inside view of the panel covering bay 4. A metallic panel covered in reflective foil is positioned vertically in a room, with a metal ladder on the left and various equipment in the background.",
     "check": "**Corrected:** removed labels Gemini misread from lettering that's cut off in the photo."
   },
@@ -485,7 +485,7 @@
       "E"
     ],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This diagram shows a hoist and sling arrangement for an oxygen shelf. It illustrates a support structure attached to a service module containing spherical tanks, with a sling mechanism and adjustable balance weight chains.",
     "check": "Now says what the equipment is for. The report's text on page 126 says the shelf was removed in this way."
   },
@@ -519,7 +519,7 @@
       "Ground elapsed time, hr:min:sec"
     ],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This is a telemetry record graph showing multiple time-series measurements plotted against ground elapsed time on the horizontal axis. The vertical axes measure volts dc, flow rate in lb/hr, and current in amperes for various parameters, including pitch and yaw TVC auto commands, and data for fuel cell numbers 3, 2, and 1. The lines fluctuate over a time period spanning from 55:53:15 to 55:55:15.",
     "check": "Added what the lines do after the gap. Please check this one closely, because it's read from the graph."
   },
@@ -563,7 +563,7 @@
       "Temperature tank 2 (off scale high)"
     ],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This is a telemetry record graph spanning from ground elapsed time 55:53:15 to 55:55:15. The vertical axes measure oxygen tank 1 and 2 quantity, temperature, and pressure; helium tank temperature and bay 3 oxidizer tank surface temperature; and AC and DC bus voltages. The lines on the graph plot various tank parameters, temperatures, and electrical voltages over the course of the time interval.",
     "check": "Added what the lines do. Please check this one closely, because it's read from the graph."
   },
@@ -583,7 +583,7 @@
     "description": "This color close-up shows the oxygen tank shelf in the service module. Part of a round metal tank is on the left, and a metal panel with fittings stands in the middle, with small pipes and a metal canister to its right. The space around them is lined with crumpled silver and gold insulation.",
     "labels": [],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This is a closeup photograph of an oxygen tank shelf wrapped in insulation foil and secured with cables. The metallic spherical tanks, associated plumbing, and a control module are visible inside the compartment.",
     "check": "**Corrected:** Gemini said the shelf is \"secured with cables\" and gave two misread labels."
   },
@@ -617,7 +617,7 @@
       "SCS telemetry channels"
     ],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This diagram shows the electrical configuration at 55:54:53 g.e.t. It is divided into two main paths. The top path connects Fuel cell 1 and Fuel cell 2 through DC main A and Inverter 1 to AC bus 1. The bottom path connects Fuel cell 3 through DC main B and Inverter 2 to AC bus 2, with connections to Cryo O2 tank 2 pressure gage, Cryo O2 tank 2 fan, Cryo O2 tank 2 quantity, temperature gages, and SCS telemetry channels.",
     "check": "Now says which items are on which bus. Gemini ran them together."
   },
@@ -638,7 +638,7 @@
     "description": "This black and white photo shows the left half of the main display panel in the command module. The panel is covered with rows of switches, dials and gauges, including two large round instruments and a keypad.",
     "labels": [],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This black and white photograph shows a complex main display panel of a spacecraft or aircraft, filled with numerous switches, dials, gauges, indicator screens, and a keypad. The instrument panels are densely populated with controls arranged in functional groups across angled and vertical surfaces. A lower opening reveals internal wiring and ductwork.",
     "check": "**Corrected:** Gemini said \"spacecraft or aircraft\". The report's text on page 152 says it's the command module."
   },
@@ -659,7 +659,7 @@
     "description": "This black and white photo shows the right half of the main display panel in the command module. The panel is covered with rows of switches, dials and vertical gauges, and a second panel is angled along the right side.",
     "labels": [],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This black and white photograph shows a main display panel inside a spacecraft or aircraft cockpit, featuring numerous switches, dials, buttons, and indicator displays arranged across multiple angled panels. The various control sections are densely populated with instrumentation, text labels, and switches.",
     "check": "**Corrected:** Gemini said \"spacecraft or aircraft\". The report's text on page 152 says it's the command module."
   },
@@ -685,7 +685,7 @@
       "PC + 2 hr for Pacific landing (79:28)"
     ],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This diagram shows the translunar trajectory phase with labeled orbital maneuvers and events. The path begins near the Moon at 'Start of problem (55:55)', followed by 'MCC to free-return (61:30)', 'PC + 2 hr for Pacific landing (79:28)', 'MCC-5 for entry corridor (105:18)', and ends near the Earth at 'MCC-7 for entry corridor (137:40)'.",
     "check": "**Corrected:** Gemini said the path begins near the Moon and left out the dashed line."
   },
@@ -714,7 +714,7 @@
       "E"
     ],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This diagram illustrates the final trajectory phase of a spacecraft returning to Earth, showing a sequence of mission events along the flight path. The sequence begins on the right with LM power up at G.E.T. 133:35, followed by MCC-7 at G.E.T. 137:40, SM jettison at G.E.T. 138:01, CM power up at G.E.T. 140:10, and LM jettison at G.E.T. 141:30. Near Earth, labeled E, the trajectory reaches entry altitude at G.E.T. 142:30, ending with landing at G.E.T. 142:54.",
     "check": "Added what the small drawings show. Checked every time."
   },
@@ -734,7 +734,7 @@
     "description": "This black and white photo shows the modified lithium hydroxide canister the crew used to remove carbon dioxide. It is a tall box with rounded corners. Clear plastic is taped over the top half with strips of tape, and a curved piece of stiff material arches over the top, under the plastic.",
     "labels": [],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This black-and-white photograph shows a modified lithium hydroxide canister sitting on a dark surface. The rectangular container is wrapped in tape and features a plastic-covered top section secured with structural elements.",
     "check": "**Corrected:** Gemini mentioned \"structural elements\", which aren't there. What the canister was for is in the report's text on page 155."
   },
@@ -762,7 +762,7 @@
       "28.2 lbs remaining"
     ],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This graph shows usable remaining water over time in hours on the x-axis, with values ranging from 50 to 150. The y-axis measures water in pounds, with values ranging from 0 to 300. The plotted line shows decreasing water amounts marked by data points from a high of around 312 lbs down to 28.2 lbs remaining at 141:30. Dashed vertical reference lines and text note specific events: Anomaly 55:54, Crew enters LM (57:43), Behind moon (77:09), and LM jettison (141:30).",
     "check": "Replaced \"around 312 lbs\", which isn't printed on the graph, with \"a little over 300\"."
   },
@@ -790,7 +790,7 @@
       "LM jettison (141:30)"
     ],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "This line graph displays electrical power system consumables status with Amp hours of usable remaining on the vertical axis and time in hours on the horizontal axis. A plotted line with marked data points starts near 2000 Amp hours at approximately 50 hours and decreases irregularly until it reaches 300 Amp hours at LM jettison (141:30). Important events marked on the timeline include Anomaly 55:54, Crew enters LM (57:43), and Behind moon (77:09).",
     "check": "**Corrected:** Gemini said it ends at 300 amp hours. The label says 189.0."
   },
@@ -818,7 +818,7 @@
       "Time, hours"
     ],
     "described_by": "gemini-3.5-flash-lite",
-    "reviewed": false,
+    "reviewed": true,
     "gemini_description": "A line graph showing usable remaining oxygen over time from 50 to 150 hours. The vertical axis measures oxygen in pounds from 0 to 70, and the horizontal axis measures time in hours. The plotted curve decreases from about 50 lbs to 28.53 lbs. Vertical dashed lines mark specific events including Anomaly 55:54, Crew enters LM (57:43), Behind moon (77:09), and LM jettison (141:30).",
     "check": "Reworded to match the other two graphs."
   }

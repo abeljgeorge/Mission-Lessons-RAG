@@ -2,6 +2,7 @@
 
 Usage (from the project root):
     venv/Scripts/python.exe eval/run_eval.py [--sleep 5] [--fresh] [--only t10,t13] [--test-model]
+    venv/Scripts/python.exe eval/run_eval.py --questions eval/figure_questions.json --out eval/results_figures.json
 
 It reuses the real answer_query() from rag_system.py, so it tests exactly what
 users get. --test-model tries config.TEST_MODEL instead, and saves to its own file (D-048). Results are written after every question, and a rerun skips
@@ -105,6 +106,9 @@ def summarize(results):
         print(f"{cat:<10} {s['n']:>9}  {frac(s['retrieval_ok'], s['with_evidence']):>14}  "
               f"{frac(s['page_ok'], s['with_pages']):>16}  {frac(s['cited_ok'], s['answered_with_pages']):>16}  "
               f"{frac(s['decline_ok'], s['should_decline']):>11}  {s['wrong_decline']:>16}  {s['errors']:>6}")
+    figures = [r["figure_cited"] for r in results.values() if r.get("figure_cited") is not None]
+    if figures:
+        print(f"Figure cited: {sum(figures)}/{len(figures)}")
     print("Answers are graded by reading results.json against expected_answer (D-028).")
 
 
@@ -160,7 +164,9 @@ def main():
                 model=model,
                 route=search.get("route"),
                 closest_distance=search.get("closest_distance"),
-                citations=[{k: c[k] for k in ("n", "report", "page", "section")} for c in result["citations"]],
+                citations=[{k: c[k] for k in ("n", "report", "page", "section", "figure")} for c in result["citations"]],
+                # Figure questions: is one of the figures that answer it cited, and so shown under the answer?
+                figure_cited=any(c["figure"] in q["figures"] for c in result["citations"]) if q.get("figures") else None,
                 retrieved_chunks=chunks,
                 retrieved_pages=pages,
                 distances=[h["distance"] for h in search["hits"]],
