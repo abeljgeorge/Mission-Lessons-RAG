@@ -4,6 +4,9 @@ import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(ROOT, "data")
+# The list of figures with their descriptions, and the cropped images (tools/figures.py, D-052).
+FIGURES_PATH = os.path.join(DATA_DIR, "figures.json")
+FIGURES_DIR = os.path.join(DATA_DIR, "figures")
 
 APP_NAME = "Mission Lessons Assistant"
 
@@ -23,6 +26,7 @@ EMBED_TEXTS_PER_MINUTE = 90
 
 # Search and chunking
 TOP_K = 8  # was 5; raised with the keyword weight below (D-037)
+FIGURE_MARGIN = 0.03  # a figure this much further than the closest passage is still added (D-054)
 # Weight of the keyword ranking against the meaning ranking (1.0) in fusion (D-037).
 KEYWORD_WEIGHT = 0.5
 # Each excerpt is sent with this many chunks before and after it, from the same page and section,

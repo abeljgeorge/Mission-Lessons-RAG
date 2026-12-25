@@ -1,0 +1,183 @@
+[
+ {
+  "id": "f01",
+  "question": "Can you show me the planned stages of the Mars Climate Orbiter mission?",
+  "figures": [
+   "mco-fig1"
+  ]
+ },
+ {
+  "id": "f02",
+  "question": "Is there a diagram of the Mars Polar Lander mission?",
+  "figures": [
+   "mco-fig2"
+  ]
+ },
+ {
+  "id": "f03",
+  "question": "What steps was Mars Polar Lander supposed to go through to land?",
+  "figures": [
+   "mco-fig3",
+   "mco-fig2"
+  ]
+ },
+ {
+  "id": "f04",
+  "question": "Is there a diagram of the orbiter's estimated and actual paths at Mars?",
+  "figures": [
+   "mco-fig4"
+  ]
+ },
+ {
+  "id": "f05",
+  "question": "What did the Apollo 13 service module look like with the bay 4 panel removed?",
+  "figures": [
+   "apollo13-p007"
+  ]
+ },
+ {
+  "id": "f06",
+  "question": "Is there a photo of the damage to the Apollo 13 service module?",
+  "figures": [
+   "apollo13-p008"
+  ]
+ },
+ {
+  "id": "f07",
+  "question": "What was inside Apollo 13's oxygen tank no. 2?",
+  "figures": [
+   "apollo13-fig4-1"
+  ]
+ },
+ {
+  "id": "f08",
+  "question": "How did the wires get into the Apollo 13 oxygen tank?",
+  "figures": [
+   "apollo13-fig4-2"
+  ]
+ },
+ {
+  "id": "f09",
+  "question": "Is there a drawing of the loose fill tube connection in the Apollo 13 oxygen tank?",
+  "figures": [
+   "apollo13-fig4-3a",
+   "apollo13-fig4-3b"
+  ]
+ },
+ {
+  "id": "f10",
+  "question": "Where were the oxygen tanks inside the Apollo 13 service module?",
+  "figures": [
+   "apollo13-fig4-4"
+  ]
+ },
+ {
+  "id": "f11",
+  "question": "What did the Apollo 13 fuel cells look like?",
+  "figures": [
+   "apollo13-fig4-5"
+  ]
+ },
+ {
+  "id": "f12",
+  "question": "Is there a photo of the Apollo 13 oxygen tank?",
+  "figures": [
+   "apollo13-fig4-6",
+   "apollo13-fig4-11"
+  ]
+ },
+ {
+  "id": "f13",
+  "question": "What did the Apollo 13 hydrogen tanks look like?",
+  "figures": [
+   "apollo13-fig4-7"
+  ]
+ },
+ {
+  "id": "f14",
+  "question": "What did the panel that came off Apollo 13 look like?",
+  "figures": [
+   "apollo13-fig4-8"
+  ]
+ },
+ {
+  "id": "f15",
+  "question": "How was the oxygen shelf lifted out of the Apollo 13 service module?",
+  "figures": [
+   "apollo13-fig4-9"
+  ]
+ },
+ {
+  "id": "f16",
+  "question": "Is there a graph of the Apollo 13 telemetry around the accident?",
+  "figures": [
+   "apollo13-fig4-10a",
+   "apollo13-fig4-10b"
+  ]
+ },
+ {
+  "id": "f17",
+  "question": "What does the space around the Apollo 13 oxygen tank look like up close?",
+  "figures": [
+   "apollo13-fig4-11",
+   "apollo13-fig4-6"
+  ]
+ },
+ {
+  "id": "f18",
+  "question": "Which fuel cell powered which bus on Apollo 13?",
+  "figures": [
+   "apollo13-fig4-12"
+  ]
+ },
+ {
+  "id": "f19",
+  "question": "What did the Apollo 13 control panel look like?",
+  "figures": [
+   "apollo13-fig4-13a",
+   "apollo13-fig4-13b"
+  ]
+ },
+ {
+  "id": "f20",
+  "question": "What route did Apollo 13 take around the Moon and back?",
+  "figures": [
+   "apollo13-fig4-14"
+  ]
+ },
+ {
+  "id": "f21",
+  "question": "When were the service module and lunar module jettisoned on Apollo 13?",
+  "figures": [
+   "apollo13-fig4-15"
+  ]
+ },
+ {
+  "id": "f22",
+  "question": "What did the crew's homemade carbon dioxide filter look like on Apollo 13?",
+  "figures": [
+   "apollo13-fig4-16"
+  ]
+ },
+ {
+  "id": "f23",
+  "question": "How much water did Apollo 13 have left at the end?",
+  "figures": [
+   "apollo13-fig4-17"
+  ]
+ },
+ {
+  "id": "f24",
+  "question": "How much electrical power did Apollo 13 have left at the end?",
+  "figures": [
+   "apollo13-fig4-18"
+  ]
+ },
+ {
+  "id": "f25",
+  "question": "How much oxygen did Apollo 13 have left at the end?",
+  "figures": [
+   "apollo13-fig4-19"
+  ]
+ }
+]

@@ -1,11 +1,12 @@
-"""Pictures of report pages, and links that open the report at a page (stage 4, D-046)."""
+"""Pictures of report pages and figures, and links that open the report at a page (D-046, D-053)."""
 
+import os
 import threading
 
 import pypdfium2
 import streamlit as st
 
-from config import REPORTS
+from config import FIGURES_DIR, REPORTS
 
 REPORT = {r["id"]: r for r in REPORTS}
 PAGE_WIDTH = 1100  # pixels: sharp enough to read at the width of the answer panel
@@ -22,6 +23,11 @@ def page_image(report_id, page):
             return sheet.render(scale=PAGE_WIDTH / sheet.get_width()).to_pil().convert("RGB")
         finally:
             pdf.close()
+
+
+def figure_image(figure_id):
+    """The cropped picture of a figure, as a file path (made by tools/figures.py)."""
+    return os.path.join(FIGURES_DIR, f"{figure_id}.webp")
 
 
 def page_link(report_id, page):

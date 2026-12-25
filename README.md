@@ -50,13 +50,14 @@ On Streamlit Community Cloud, put the same two settings in the app's Secrets.
 ```powershell
 python ingest.py        # build or update the index from data/ (resumes after a quota stop)
 streamlit run app.py    # the web app
+streamlit run tools/review_figures.py   # check and approve figure descriptions, then run ingest.py
 python rag_system.py    # questions in the terminal
 python eval/run_eval.py # run the test set
 ```
 
 ## How it works
 
-Report text is split into chunks that each stay on one page and keep their report, page and section. Chunks are embedded with Gemini and stored in ChromaDB. A question is ranked against every chunk two ways, by meaning (embeddings) and by shared keywords (BM25), and the two rankings are combined, with meaning counting double. Questions about both missions get passages from each report. If even the closest chunk is a weak match, the app declines without asking Gemini. Otherwise Gemini writes an answer from the top 8 chunks only, each read with the text just around it on the same page. It cites report and page, and each citation is checked against those passages. Photos of figures are described by Gemini first, so they use the same search.
+Report text is split into chunks that each stay on one page and keep their report, page and section. Chunks are embedded with Gemini and stored in ChromaDB. A question is ranked against every chunk two ways, by meaning (embeddings) and by shared keywords (BM25), and the two rankings are combined, with meaning counting double. Questions about both missions get passages from each report. If even the closest chunk is a weak match, the app declines without asking Gemini. Otherwise Gemini writes an answer from the top 8 chunks only, each read with the text just around it on the same page. It cites report and page, and each citation is checked against those passages. Each figure has a description written by Gemini and checked by a person, in the same index. A figure that an answer cites is shown under it.
 
 ## Documentation
 
