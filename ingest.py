@@ -21,7 +21,9 @@ import time
 import pypdfium2
 
 from chunking import chunk_text
-from config import CHUNK_OVERLAP, CHUNK_SIZE, DATA_DIR, EMBED_BATCH_SIZE, EMBED_TEXTS_PER_MINUTE, REPORTS
+from config import (
+    CHUNK_OVERLAP, CHUNK_SIZE, DATA_DIR, EMBED_BATCH_SIZE, EMBED_TEXTS_PER_MINUTE, FIGURES_PATH, REPORTS,
+)
 
 PROCESSED_DIR = os.path.join(DATA_DIR, "processed")
 
@@ -321,6 +323,32 @@ def chunks_from_text_report(report):
     return pages, chunks
 
 
+def figure_chunks(report):
+    """One chunk per figure whose description has been reviewed by hand (D-013, D-053)."""
+    with open(FIGURES_PATH, encoding="utf-8") as f:
+        figures = [x for x in json.load(f) if x["report"] == report["id"]]
+    chunks, per_page = [], {}
+    for figure in figures:
+        page = figure["page"]
+        n = per_page.get(page, 0)
+        per_page[page] = n + 1
+        if not figure.get("reviewed"):
+            continue
+        name = f"Figure {figure['number']}" if figure["number"] else "Photo"
+        section = f"{name}: {figure['caption'].rstrip('.')}"
+        body = f"{section}. {figure['description']}"
+        if figure["labels"]:
+            body += f" Labels: {'; '.join(figure['labels'])}."
+        chunks.append({
+            "id": f"{report['id']}-p{page:03d}-f{n:02d}",
+            "text": f"{report['label']}, page {page}. {section}\n{body}",
+            "metadata": {"source": report["label"], "report": report["id"], "mission": report["mission"],
+                         "pdf_page": page, "section": section, "kind": "figure", "figure": figure["id"]},
+        })
+    print(f"  {len(chunks)} of {len(figures)} figure images are reviewed and go in the index.")
+    return chunks
+
+
 def save_processed(report, pages, chunks):
     """Keep what was indexed, so it can be read and checked without the database."""
     os.makedirs(PROCESSED_DIR, exist_ok=True)
@@ -387,6 +415,7 @@ def main():
             continue
         print(f"{report['label']}:")
         pages, chunks = chunks_for_report(report)
+        chunks += figure_chunks(report)
         save_processed(report, pages, chunks)
         print(f"  {len(pages)} pages, {len(chunks)} chunks.")
         if collection is not None:

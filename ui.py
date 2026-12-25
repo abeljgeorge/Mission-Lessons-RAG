@@ -1,12 +1,13 @@
 """How the app looks: background, styles, the start screen and the answer view (stage 4, D-044 to D-046)."""
 
 import html
+import logging
 import re
 
 import streamlit as st
 
 from config import REPORTS
-from pages import page_image, page_link
+from pages import figure_image, page_image, page_link
 from questions import CARDS, COMMON, HEADING, INTRO, surprise
 
 FOOTER = (
@@ -71,6 +72,8 @@ CSS = """
 .answer sup { color: #FFD58F; font-weight: 700; font-size: .78em; line-height: 0; margin-left: .12em; white-space: nowrap; }
 .quote { border-left: 3px solid #FFD58F; margin: .2rem 0 .4rem; padding: .1rem 0 .1rem .9rem; color: #D5DBEE; line-height: 1.6; white-space: pre-line; }
 .st-key-panel [data-testid="stExpander"] summary { min-height: 44px; }
+/* A tall figure would push the sources off the screen. Its button opens it full size. */
+[class*="st-key-figure-"] img { width: auto !important; max-width: 100%; max-height: 26rem; }
 .st-key-explore { gap: 0; margin-top: .6rem; }
 .st-key-explore .stMarkdown p { color: #B4BCD6; padding-bottom: .5rem; text-shadow: 0 0 6px #04060F; }
 
@@ -183,6 +186,8 @@ def answer_view(question, answer, asked):
     picked = None
     with answer_panel(question):
         st.html(answer_html(answer["content"]))
+        for c in [c for c in answer["citations"] if c.get("figure")][:MAX_FIGURES]:
+            show_figure(c)
         for c in answer["citations"]:
             show_source(c)
         show_workflow(answer["trace"])
@@ -199,6 +204,19 @@ def answer_view(question, answer, asked):
     return picked
 
 
+MAX_FIGURES = 2  # shown under an answer; the rest are still listed as sources
+
+
+def show_figure(c):
+    """A figure the answer cites, with its caption. `section` reads "Figure 4-16: Lithium hydroxide ..."."""
+    try:
+        with st.container(key=f"figure-{c['n']}"):
+            st.image(figure_image(c["figure"]), width="stretch", alt=c["text"])
+            st.caption(f"{c['section']}. {c['label']}, page {c['page']}")
+    except Exception:
+        logging.exception("Couldn't show figure %s", c["figure"])
+
+
 def show_source(c):
     """One cited source: the passage, a picture of its page, and a link to the report at that page."""
     # The page picture is drawn only once the reader opens the source.
@@ -209,6 +227,9 @@ def show_source(c):
         if c.get("section"):
             # Escaped, or "2. MCO mishap" turns into a numbered list.
             st.caption(re.sub(r"^(\d+)\.", r"\1\\.", c["section"]))
+        if c.get("figure"):
+            st.caption("What the figure shows. This description was written by AI and checked by a person; it isn't "
+                       "text from the report.")
         st.html(quote_html(c["text"]))
         st.link_button(f"Open the full report at page {c['page']}", page_link(c["report"], c["page"]))
         try:

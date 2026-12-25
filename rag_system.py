@@ -17,6 +17,7 @@ from config import (
     CHUNK_OVERLAP,
     COLLECTION_NAME,
     EMBEDDING_MODEL,
+    FIGURE_MARGIN,
     GENERATION_MODEL,
     KEYWORD_WEIGHT,
     MAX_DISTANCE,
@@ -312,7 +313,8 @@ def renumber_citations(text, hits):
     for new_n, old_n in enumerate(order, 1):
         h = hits[old_n - 1]
         citations.append({"n": new_n, "id": h["id"], "report": h["report"], "label": h["source"],
-                          "page": h["page"], "section": h["section"], "text": chunk_body(h["text"])})
+                          "page": h["page"], "section": h["section"], "figure": h.get("figure"),
+                          "text": chunk_body(h["text"])})
     return text, citations, dropped
 
 
@@ -365,6 +367,12 @@ def retrieve(collection, query, query_embedding, mission=None):
         top_ids = best(scope, TOP_K)
     in_scope = in_report(dense_ranking, scope)
     closest = by_id[in_scope[0]][2] if in_scope else None
+    # Pages of text about the same part can crowd out its one figure, so a figure that is nearly as
+    # close as the closest passage is added when none was found (D-054).
+    if route != "both" and not any(by_id[i][1].get("figure") for i in top_ids):
+        nearest = next((i for i in in_scope if by_id[i][1].get("figure")), None)
+        if nearest and by_id[nearest][2] - closest <= FIGURE_MARGIN:
+            top_ids = top_ids + [nearest]
 
     hits = [
         {
@@ -373,6 +381,7 @@ def retrieve(collection, query, query_embedding, mission=None):
             "report": by_id[id_][1].get("report"),
             "page": by_id[id_][1].get("pdf_page"),
             "section": by_id[id_][1].get("section", ""),
+            "figure": by_id[id_][1].get("figure"),  # the figure's id, or None for report text
             "distance": round(by_id[id_][2], 3),
             "meaning_rank": dense_rank.get(id_),
             "keyword_rank": keyword_rank.get(id_),

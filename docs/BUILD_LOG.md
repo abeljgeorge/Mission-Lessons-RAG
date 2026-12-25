@@ -15,6 +15,57 @@ Template:
 
 ---
 
+## 2026-12-25 · Stage 5: figures described, waiting for the owner's review
+
+- **Done:** 25 figures cropped (28 images) and described once by Gemini; every description compared with its picture and corrected; a review page; figures in search and under answers (D-052 to D-054). No figure is in the real index yet, because none has been approved.
+- **Found and fixed:**
+  - Two figure questions missed their figure (D-054).
+  - A tall figure pushed the sources off the screen, so its height is now limited.
+  - The "Figure 1" to "Figure 4" lines under the Mars Climate Orbiter figures are cut off in the PDF itself. They're now cropped out, and the app prints the number.
+- **Tests**, on a temporary copy of the index with all 28 figures treated as approved:
+  - Figure search: 25 of 25 questions find their figure (`eval/check_figures.py`).
+  - Search check: evidence 24 of 24, answerable at most 0.338, off-topic from 0.388, as before.
+  - Answers to the 30 tests: 28 of 30. t27 declines, as before. t07 again says "during" the countdown test, when the report puts it after. Both are planned for stage 7. This was a trial, so `eval/results.json` is unchanged.
+  - Answers to figure questions: 13 of 25 were run. 12 cite their figure; f08 answers from the text instead. The other 12 wait for the quota.
+  - Figures show under answers at desktop and phone width.
+- **Tests on the real index:** offline and follow-up checks pass. Screen checks report 20 of 20, but the Surprise me question hit the quota and showed an error, which that check didn't notice. The check is stricter now and has to be run again.
+- **Quota:** the free limit of 1,000 embedding requests a day ran out at about 16:00 IST, mostly from testing. The app can't answer questions until it resets at about 13:30 IST on 2026-12-26. Every question needs one embedding.
+- **Decisions:** D-052, D-053, D-054.
+- **Next:** the owner reviews the 28 descriptions. Then rebuild the index (only the figures are new, 28 requests), and rerun the 30 tests, the 25 figure questions and the screen checks.
+
+Figures and what was changed in each description:
+
+| Figure | PDF page | Caption | Change |
+| --- | --- | --- | --- |
+| MCO 1 | 11 | Mars Climate Orbiter | Added what the orbits show. The first version said only that the stages were there. |
+| MCO 2 | 12 | Mars Polar Lander | Added what the four pictures show. |
+| MCO 3 | 12 | Entry/Descent/Landing Phase | Named the lander: figure 2, on the same page, is Mars Polar Lander, and the steps match. Gemini said "a spacecraft". |
+| MCO 4 | 14 | Schematic MCO Encounter Diagram. Not to scale | Added the point of the diagram: the arrows are larger on the actual path. |
+| Apollo 13 photo | 7 | CSM in ground test with bay 4 panel removed | Added how the parts are arranged. Checked every label. |
+| Apollo 13 photo | 8 | Inflight photograph of service module showing damage to bay 4 | Gemini only listed the labels. Now it says what the photo shows. |
+| Apollo 13 4-1 | 112 | Oxygen tank no. 2 internal components | Added how the parts are arranged. |
+| Apollo 13 4-2 | 113 | Oxygen tank wiring and lines | Gemini called the parts "connected to fans". Now it says how the wiring runs. |
+| Apollo 13 4-3 | 114 | Nominal and adverse tolerance cases | Gemini didn't say what the assembly is. The names "fill tube" and "probe" come from the other version of this figure, on page 115. |
+| Apollo 13 4-3 | 115 | Nominal and adverse tolerance cases | Shortened. Checked the table. |
+| Apollo 13 4-4 | 117 | Arrangement of fuel cells and cryogenic systems in bay 4 | Gemini didn't say where anything is. Now it does. |
+| Apollo 13 4-5 | 119 | Fuel cells shelf | Added which part is which, from the report's text on page 124. |
+| Apollo 13 4-6 | 120 | Oxygen tank shelf | **Corrected:** Gemini said the tanks are wrapped in foil. The tank is bare metal; the bay is lined with foil. |
+| Apollo 13 4-7 | 121 | Hydrogen tank shelf | **Corrected:** Gemini said "a spacecraft or rocket component" and didn't say there are two tanks. |
+| Apollo 13 4-8 | 122 | Inside view of panel covering bay 4 | **Corrected:** removed labels Gemini misread from lettering that's cut off in the photo. |
+| Apollo 13 4-9 | 127 | Hoist and sling arrangement - oxygen shelf | Now says what the equipment is for. The report's text on page 126 says the shelf was removed in this way. |
+| Apollo 13 4-10 | 136 | Telemetry record | Added what the lines do after the gap. Please check this one closely, because it's read from the graph. |
+| Apollo 13 4-10 | 137 | Telemetry record. Concluded | Added what the lines do. Please check this one closely, because it's read from the graph. |
+| Apollo 13 4-11 | 148 | Closeup view of oxygen tank shelf | **Corrected:** Gemini said the shelf is "secured with cables" and gave two misread labels. |
+| Apollo 13 4-12 | 151 | Electrical configuration at 55:54:53 g.e.t | Now says which items are on which bus. Gemini ran them together. |
+| Apollo 13 4-13 | 153 | Main display panel | **Corrected:** Gemini said "spacecraft or aircraft". The report's text on page 152 says it's the command module. |
+| Apollo 13 4-13 | 154 | Main display panel | **Corrected:** Gemini said "spacecraft or aircraft". The report's text on page 152 says it's the command module. |
+| Apollo 13 4-14 | 157 | Translunar trajectory phase | **Corrected:** Gemini said the path begins near the Moon and left out the dashed line. |
+| Apollo 13 4-15 | 158 | Final trajectory phase | Added what the small drawings show. Checked every time. |
+| Apollo 13 4-16 | 159 | Lithium hydroxide canister modification | **Corrected:** Gemini mentioned "structural elements", which aren't there. What the canister was for is in the report's text on page 155. |
+| Apollo 13 4-17 | 160 | Usable remaining water | Replaced "around 312 lbs", which isn't printed on the graph, with "a little over 300". |
+| Apollo 13 4-18 | 161 | Electrical power system consumables status | **Corrected:** Gemini said it ends at 300 amp hours. The label says 189.0. |
+| Apollo 13 4-19 | 162 | Usable remaining oxygen | Reworded to match the other two graphs. |
+
 ## 2026-12-25 · Stage 4: exit walkthrough (stage 4 done)
 
 - **Done:** one continuous session in Edge at 1280 × 860, compared side by side with the two mockups: start screen, a card question, an opened source, a follow-up, Surprise me three times, a declined question, Start over.

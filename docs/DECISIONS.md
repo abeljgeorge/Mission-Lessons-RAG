@@ -409,3 +409,28 @@ Template:
 - Decision: follow-ups about the same mission, or about both, come first, closest in meaning first. The other mission's questions fill in only when those have all been asked. An offered question is matched on its own words, not its search wording (D-047).
 - Why: many offered questions don't name their mission. "Could it have been caught before launch?" under a Mars Climate Orbiter answer reads as being about the orbiter, but is answered from the Apollo 13 report. In the walkthrough, all three follow-ups to "How close to Mars did it get?" were about Apollo 13, because its search wording was being compared. The mockup's follow-ups are about the same mission or both.
 - Not chosen: adding the mission's name to each question (the start screen's cards already say it, and the wording comes from the mockup).
+
+## D-052. Which figures are included, and how they were described
+- Date: 2026-12-25 · Stage: 5 · Status: Decided. Carries out D-013.
+- Decision:
+  - 25 figures, saved as 28 images because three of them take two pages: the four Mars Climate Orbiter figures, Apollo 13 figures 4-1 to 4-19, and the two unnumbered Apollo 13 photos on PDF pages 7 and 8.
+  - Pages 7 and 8 are outside chapters 4 and 5, but the product plan names these photos (the damaged service module, and the bay with its panel removed). Only the photos are included, not other text from those pages.
+  - `tools/figures.py` crops each figure from the PDF page and asks Gemini to describe it once. `data/figures.json` keeps Gemini's original text, the corrected text, and a note on what was changed.
+  - `tools/review_figures.py` is a page for checking each description next to its picture. Only the owner's approval sets `reviewed: true`.
+- Why corrections came before the owner's review: Gemini made mistakes that are easy to miss, such as giving 300 amp hours where figure 4-18 says 189.0.
+- Not chosen: the tables in chapters 4 and 5 (their text is already in the index); figures in the appendices (out of scope).
+
+## D-053. Figures share the text index and are shown under the answer
+- Date: 2026-12-25 · Stage: 5 · Status: Decided.
+- Decision:
+  - Each approved figure is one chunk with `kind=figure`: its caption, description and labels. `ingest.py` leaves out figures that aren't approved.
+  - A figure appears under the answer only if the answer cites it, at most two, with its caption and page. Its height is limited so the sources stay in view.
+  - When a figure's source is opened, the app says the description was written by AI and checked by a person, and isn't text from the report.
+- Not chosen: showing the nearest figure under every answer (it would often be unrelated).
+
+## D-054. A figure nearly as close as the best passage is always included
+- Date: 2026-12-25 · Stage: 5 · Status: Decided. Adds to D-024 and D-037.
+- Decision: if the top 8 passages include no figure, the closest figure is added as a ninth when its distance is within 0.03 of the closest passage (`FIGURE_MARGIN`). Not used for questions about both missions.
+- Why: two of the 25 figure questions missed their figure (4-1, the inside of the oxygen tank, and 4-12, the power connections). Each was the closest figure to its question, but many text passages about the same part ranked above it. With the rule, 25 of 25 are found.
+- The limit was set from these questions, so it's a fitted number. The two misses were 0.029 and 0.015 away. Of the 30 normal tests, it adds a figure to one: Mars Climate Orbiter figure 4, for "Did anyone notice it was off course?".
+- Not chosen: rewording the two test questions (it would hide the problem); a figure with every question (more unrelated text for the answer model).
