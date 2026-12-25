@@ -15,6 +15,20 @@ Template:
 
 ---
 
+## 2026-12-25 · Stage 4: galaxy theme and start screen
+
+- **Done:**
+  - Background drawn by `tools/make_galaxy.py`, theme in `.streamlit/config.toml`, styles and start screen in `ui.py`, questions in `questions.py` (D-044, D-045).
+  - Start screen as in the mockup: heading, two mission cards with four questions each, Surprise me, the question about both failures, footer, question box.
+  - A basic Start over button, so readers can get back to the start screen. Answers still show as a chat, on a dark panel; the mockup's answer view comes next.
+- **Found:** Streamlit's bottom bar opened the page scrolled to the end on a phone (D-045). Answer text was unreadable over the bright part of the galaxy, hence the panel.
+- **Tests:** clicked through in Edge at 1280 × 860 and 390 × 844, on the fallback model only: 11 of 11 checks pass.
+  - Card question, Surprise me, the question about both (cites both reports), a typed off-topic question (declined) and Start over all work.
+  - Cards are the same height, buttons are at least 44 px tall, and on the phone the page opens at the top, doesn't scroll sideways, and keeps the question box at the bottom.
+  - Screenshots: [desktop](screenshots/start-desktop.png), [phone](screenshots/start-phone.png).
+- **Decisions:** D-044, D-045.
+- **Next:** answer view, then search wording for t19 and t20.
+
 ## 2026-12-25 · Stage 3: t10, t11 and t13 fixed; exit test passes on the fallback model
 
 - **Done:**

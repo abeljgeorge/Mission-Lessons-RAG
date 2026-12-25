@@ -49,4 +49,4 @@ Report text is split into chunks that each stay on one page and keep their repor
 
 ## Licence
 
-Code: MIT, see [LICENSE](LICENSE). The reports and figures are NASA material.
+Code: MIT, see [LICENSE](LICENSE). The reports and figures are NASA material. The galaxy background is drawn by [tools/make_galaxy.py](tools/make_galaxy.py). The font, Schibsted Grotesk, is under the [SIL Open Font License](static/fonts/OFL.txt).

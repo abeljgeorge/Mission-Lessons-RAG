@@ -320,3 +320,18 @@ Template:
 - Decision: the exit test is judged on gemini-3.5-flash-lite. The main-model rerun stays as a check: the app still tries the main model first, so its answers need grading before launch.
 - Why: the main model gave no answers in any rerun attempt on 23, 24 and 25 December, so the fallback is what readers would mostly get. The app has to be right on it.
 - Not chosen: a different main model (all 30 tests again, and it may have the same daily limit); waiting for the main model.
+
+## D-044. The galaxy is drawn by a script, and the font is bundled
+- Date: 2026-12-25 · Stage: 4 · Status: Decided (owner chose a background drawn in code)
+- Decision: `tools/make_galaxy.py` computes the background (spiral arms, dust, stars, from a fixed seed) and saves `static/galaxy.webp`, 116 KB. No photo or outside image is used. The font is Schibsted Grotesk, the closest match found to the mockup, kept in `static/fonts` with its licence (SIL Open Font License 1.1). Streamlit serves both from `static/`.
+- Why: a drawn background has no image licence to track and can't be mistaken for a NASA image (D-004). Bundling the font means readers' browsers don't contact a font service.
+- Not chosen: plain CSS gradients and dots, as first suggested to the owner (they can't show spiral arms or dust); a galaxy photo (licence and credit to track); loading the font from Google Fonts.
+
+## D-045. Start screen: questions carry their mission, and the question box is part of the page
+- Date: 2026-12-25 · Stage: 4 · Status: Decided
+- Decision:
+  - `questions.py` holds every question the app offers, each with its mission, which is passed to search (D-032). Surprise me picks from the 9 start-screen questions plus 8 more that pass in the test set, leaving out any already picked this session (D-010).
+  - The question box sits in the page and is pinned to the bottom with CSS, not in Streamlit's own bottom bar.
+  - The footer adds "Answers are written by AI and can be wrong, so check the page each one cites."
+- Why: "Could it have been caught before launch?" names no mission, so search needs the card's. Streamlit's bottom bar scrolls the page to its end on load, which hid the heading on a phone.
+- Known gap: two start-screen questions, "How close to Mars did it get?" (t19) and "How did the unit mix-up go unnoticed?" (t20), don't pass yet. They need search wording in the report's terms before stage 4 is done.
