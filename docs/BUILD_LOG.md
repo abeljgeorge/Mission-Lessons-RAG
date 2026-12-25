@@ -15,6 +15,15 @@ Template:
 
 ---
 
+## 2026-12-25 · Main-model rerun, third try of the day (no answers)
+
+- **Done:** ran `--main-only` again at 13:16 IST (owner), before the unused requests expired at the 13:30 reset.
+- **Found:** t01 got no reply within 60 s, then 503 "high demand". The run stopped after 2 requests. `eval/results.json` is unchanged.
+  - **This affects readers too:** the app tries the main model first, and `REQUEST_TIMEOUT_SECONDS` is 60, so when the model hangs a reader waits up to a minute before the fallback starts. The UI tests didn't show this because they ran on the fallback only.
+- **Tests:** none graded.
+- **Decisions:** none yet. Open for the owner: make the fallback the app's main model, or give the main model a much shorter time limit in the app.
+- **Next:** the scheduled run at about 13:34 IST, on a fresh quota.
+
 ## 2026-12-25 · Stage 4: answer view
 
 - **Done:** the mockup's answer view (D-046): question as heading, raised gold citation numbers, one section per source with the quote, page picture and report link, "How this answer was found" in plainer words, three follow-ups, Surprise me, Start over. Declined questions offer three the reports can answer. Page pictures and links are in `pages.py`.
