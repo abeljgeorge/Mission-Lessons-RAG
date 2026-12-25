@@ -15,6 +15,40 @@ Template:
 
 ---
 
+## 2026-12-25 · Main model still overloaded; the app now uses gemini-3.5-flash-lite only
+
+- **Done:**
+  - Ran `--main-only` at 14:17 IST on a fresh quota (18 questions planned). t01 got 503 "high demand" twice, 60 s apart, and the run stopped after 2 requests. No answers to grade, and `eval/results.json` was unchanged.
+  - Switched the app to gemini-3.5-flash-lite only, as the owner had agreed (D-048). The fallback code is gone from `rag_system.py` and `ui.py`. gemini-3.8-flash can be tested with `run_eval.py --test-model`.
+- **Tests:** full run at 14:19 IST with the app's own settings, graded by reading, with newly worded claims checked against the cited page text. All answers are from gemini-3.5-flash-lite, and they're in `eval/results.json` (replacing the run of 2026-12-22).
+  - **All 30: 29 of 30. Starter tests 1–14: 14 of 14. Wrong details: 0.** Evidence found 23 of 23, right page cited 22 of 22, no errors. Two requests had to be retried.
+  - t27 fails: declined; expected nine.
+  - t07 is right this time, but the "during the countdown test" mistake from the 13:45 run can come back: nothing was changed for it.
+  - Loose passes: t20 (as in the 13:45 run), t29 (adds the landing plan), t30 (gives the right outcome without saying outright that no surface crash is reported).
+  - Screen checks: 20 of 20. Search check: evidence found for 24 of 24. Offline checks pass, including that the app never calls gemini-3.8-flash.
+- **Decisions:** D-048. D-025, D-040, D-041 and D-043 marked.
+- **Next:** the log of unanswered questions (D-011), which needs a Google Sheet from the owner for the online version, then the stage 4 exit walkthrough. t07 and t27 before launch.
+
+## 2026-12-25 · Stage 4: search wording for the start-screen questions
+
+- **Done** (on the fallback model only, as the owner asked): search wording for t16, t19, t20 and t26, typed questions matched to offered ones, four prompt rules and a note for questions about both missions (D-047). The test runs now ask offered questions as the app does.
+- **Found:**
+  - The first wording for t20 made it decline 4 of 4. Wordings were then compared by the passages they find before asking the model.
+  - A full run showed two faults: t11 gave one board's phrase to the other mission, and t26 named "the Commander" where the report says "Crew". Both fixed.
+  - The last full run (13:45 IST) showed two more:
+    - t16 added a warning during the flight to a question about before launch. 4 of 6 repeats did the same, and one of those left out that nothing could have prevented the failure by then. Fixed with search wording.
+    - t07 says the special emptying was "during" the countdown demonstration test. The report puts it after (pp. 171, 176). The 8 hours asked for is right. 1 of 6 repeats made the same mistake. **Not fixed.**
+- **Tests:** full run at 13:45 IST on gemini-3.5-flash-lite, graded by reading. t16 was asked again after its wording changed, and `eval/results_fallback.json` holds that answer.
+  - **All 30: 29 of 30** (was 27). **Starter tests 1–14: 14 of 14.** Evidence found 23 of 23, right page cited 22 of 22, no errors.
+  - **Wrong details: 1,** t07's timing. The launch bar is 0.
+  - t27 fails: declined; expected nine.
+  - Loose passes: t18 leaves out what happened to the spacecraft; t20 gives the file format errors and the missed software checks but not the navigators' limits; t29 says the report predates the landing but adds the landing plan; t30 gives the right outcome without saying outright that no surface crash is reported.
+  - Repeats: t11 8 of 8, t16 6 of 6, t19 57 km every time, t20 several cited reasons in 7 of 8 (the other was thin but accurate), t26 6 of 6.
+  - Search check: evidence found for 24 of 24 (was 22). Answerable at most 0.338, off-topic from 0.388 (unchanged).
+  - Screen checks: 20 of 20 pass on the final code. Offline checks pass.
+- **Decisions:** D-047.
+- **Next:** the main-model run at 14:17 IST. If it gives no answers, gemini-3.5-flash-lite becomes the app's main model (owner agreed). Then the log of unanswered questions (D-011), which needs a Google Sheet from the owner for the online version.
+
 ## 2026-12-25 · Main-model rerun, third try of the day (no answers)
 
 - **Done:** ran `--main-only` again at 13:16 IST (owner), before the unused requests expired at the 13:30 reset.

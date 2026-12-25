@@ -14,7 +14,7 @@
     "evidence": [
       "failure to use metric units in the coding of a ground software file"
     ],
-    "answer": "The root cause for the loss of the Mars Climate Orbiter spacecraft was the failure to use metric units in the coding of a ground software file called Small Forces used in trajectory models [1][2][3].",
+    "answer": "The report determined that the root cause of the loss of the Mars Climate Orbiter spacecraft was the failure to use metric units in the coding of a ground software file, Small Forces, used in trajectory models [1][2][3].",
     "status": "answered",
     "citations": [
       {
@@ -99,7 +99,7 @@
     ],
     "note": "Product plan said pp. 13, 17. Page 13 doesn't mention 4.45; it's on pp. 14, 16 and 17 (checked 2026-12-22). Asked in the Mars Climate Orbiter context, as the app would (D-032): the question names no mission and also makes sense for Apollo 13.",
     "context_mission": "mco",
-    "answer": "Subsequent processing of the data underestimated the effect of the thruster firings on the spacecraft trajectory by a factor of 4.45 [1][2].",
+    "answer": "Subsequent processing of the data from the Angular Momentum Desaturation file by the navigation software algorithm underestimated the effect of the thruster firings on the spacecraft trajectory by a factor of 4.45 [1][2].",
     "status": "answered",
     "citations": [
       {
@@ -176,7 +176,7 @@
       "considered survivable by MCO is 80 km",
       "periapsis (lowest point of orbit) of 57 km"
     ],
-    "answer": "The minimum periapse altitude considered survivable by the Mars Climate Orbiter is 80 kilometers [1]. After the fact navigation estimates indicated an initial periapsis of 57 kilometers [2].",
+    "answer": "The minimum periapse altitude considered survivable by the Mars Climate Orbiter is 80 km [1]. Based on tracking data completed approximately one hour prior to Mars Orbit Insertion, the first periapse altitude was calculated to be as low as 110 km [1]. After-the-fact navigation estimates with corrected values indicated an initial periapsis (the lowest point of the orbit) of 57 km [2].",
     "status": "answered",
     "citations": [
       {
@@ -267,17 +267,11 @@
     ],
     "context_mission": "mco",
     "note": "Asked in the Mars Climate Orbiter context, as the app would (D-032): the question names no mission and also makes sense for Apollo 13.",
-    "answer": "The board determined that there were eight contributing causes that relate to recommendations for the Mars Polar Lander [1]. The report also lists eight contributing causes for the Mars Climate Orbiter [2].",
+    "answer": "The report lists eight contributing causes for the Mars Climate Orbiter failure [1].",
     "status": "answered",
     "citations": [
       {
         "n": 1,
-        "report": "mco",
-        "page": 17,
-        "section": "5. MCO contributing causes and MPL recommendations"
-      },
-      {
-        "n": 2,
         "report": "mco",
         "page": 7,
         "section": "Executive summary"
@@ -357,7 +351,7 @@
     ],
     "context_mission": "mco",
     "note": "Asked in the Mars Climate Orbiter context, as the app would (D-032): the question names no mission and also makes sense for Apollo 13.",
-    "answer": "The spacecraft carrier signal was last seen at approximately 09:04:52 UTC on Thursday, September 23, 1999 [1].",
+    "answer": "The spacecraft's carrier signal was last seen at approximately 09:04:52 UTC on Thursday, September 23, 1999 [1].",
     "status": "answered",
     "citations": [
       {
@@ -437,7 +431,7 @@
       "65 V dc"
     ],
     "note": "Product plan: ch. 5, part 2, finding 4. Finding 4 d-e is on p. 175; finding 1 e on p. 171 says the same.",
-    "answer": "The thermostatic switches in the Apollo 13 oxygen tank were rated at 30 volts direct current [1][2]. A power supply of 65 volts direct current was applied during ground operations [3][1].",
+    "answer": "The thermostatic switches in the Apollo 13 oxygen tank were rated at 30 V dc [1][2]. A 65 V dc power supply was applied during ground operations [3][1].",
     "status": "answered",
     "citations": [
       {
@@ -534,7 +528,7 @@
       "8 hours"
     ],
     "note": "Product plan: ch. 5, part 2, finding 4 (finding 4 i, p. 176). Also p. 129 (ch. 4) and p. 169 ('8-hour period').",
-    "answer": "During the special detanking procedure, the heater was subjected to about 8 hours of continuous operation until the tanks were nearly depleted of oxygen [1]. A second special detanking of shorter duration followed later [1].",
+    "answer": "During the countdown demonstration test, a special emptying procedure subjected the heater to about eight hours of continuous operation until the tanks were nearly depleted of oxygen [1].",
     "status": "answered",
     "citations": [
       {
@@ -617,7 +611,7 @@
       "1000° F"
     ],
     "note": "Product plan: ch. 5, part 2, finding 4. 'About 1000° F in spots' is on p. 169 (ch. 5, part 1); finding 4 determination (4) on p. 177 says 'about 1000° F' (checked on page images 2026-12-22).",
-    "answer": "Subsequent tests showed that temperatures on the heater tube may have reached as much as 1000 degrees Fahrenheit during detanking [1]. The continuous eight-hour period of heater operation permitted the temperature of the heater tube assembly to reach about 1000 degrees Fahrenheit in spots [2]. Without functioning thermostatic switches, temperatures in the 800 to 1000 degrees Fahrenheit range would exist at locations on the heater tube assembly [3].",
+    "answer": "Tests showed that the temperature on the heater tube may have reached as much as 1000° F [1][2][3][4].",
     "status": "answered",
     "citations": [
       {
@@ -637,6 +631,12 @@
         "report": "apollo13",
         "page": 182,
         "section": "Chapter 5, part 3 (Supporting considerations), Design, manufacturing, and test, finding 14"
+      },
+      {
+        "n": 4,
+        "report": "apollo13",
+        "page": 177,
+        "section": "Chapter 5, part 2 (Assessment of accident), Preflight damage to tank wiring, finding 4"
       }
     ],
     "retrieved_chunks": [
@@ -687,7 +687,7 @@
     "declined": false,
     "model": "gemini-3.5-flash-lite",
     "error": null,
-    "route": "all",
+    "route": "one",
     "closest_distance": 0.23437464237213135,
     "distances": [
       0.254,
@@ -722,7 +722,7 @@
     ],
     "note": "Product plan: ch. 4, part 4 (p. 144). Chapter 5 says the same on pp. 169 and 171-172. Evidence accepts either wording (p. 144 or the determination on p. 172).",
     "evidence_any": true,
-    "answer": "The fire in oxygen tank no. 2 was most probably started by the ignition of Teflon wire insulation on the fan motor wires, caused by electric arcs in this wiring [1].",
+    "answer": "The fire in oxygen tank number 2 was most probably started by the ignition of Teflon wire insulation on the fan motor wires, caused by electric arcs in this wiring [1].",
     "status": "answered",
     "citations": [
       {
@@ -736,10 +736,10 @@
       "Apollo 13 report, page 188. Chapter 5, part 3 (Supporting considerations), Mission events through accident, finding 26\n26. Finding\n\nOxygen tank no. 2 telemetry showed a pressure rise from 887 to 954 psia between 55:53:36 and 55:54:00. It then remained nearly constant for about 15 seconds and then rose again from 954 to 1008 psia, beginning at 55:54:15 and ending at 55:54:45.\n\nDeterminations\n\n(1) An abnormal pressure rise occurred in oxygen tank no. 2. (2) Since no other known energy source in the tank could produce this pressure buildup, it is concluded to have resulted from combustion initiated by the first short circuit which started a wire insulation fire in the tank.",
       "Apollo 13 report, page 147. Chapter 4, part 4 (Summary analysis of the accident), Loss of oxygen tank no. 2 system integrity\nd, all instrument indicators from oxygen tank no. 2 were off-scale, high or low. Temperatures recorded by sensors in several different locations in the SM showed slight increases in the several seconds following reacquisition of signal. Photographs taken later by the Apollo 13 crew as the SM was jettisoned show that the bay 4 panel was ejected, undoubtedly during this event. Data are not adequate to determine precisely the way in which the oxygen tank no. 2 system lost its integrity. However, available information, analyses, and tests performed during this investigation indicate that most probably the combustion within the pressure vessel ultimately led to localized heating and failure at the pressure vessel closure. It is at this point, the upper end of the quantity probe, that the l/2-inch Inconel conduit is located, through which the Teflon-insulated wires enter the pressure vessel. It is likely that the combustion progressed along the wire insulation and reached this location where all of the wires come together. This, possibly augmented by ignition of the metal in the upper end of the probe, led to weakening and failure of the closure or the conduit, or both.",
       "Apollo 13 report, page 172. Chapter 5, part 2 (Assessment of accident), Failure of oxygen tank no. 2, finding 1\nDeterminations\n\n(1) The cause of the failure of oxygen tank no. 2 was combustion within the tank.\n\n(2) Analysis showed that the electrical energy flowing into the tank could not account for the observed increases in pressure and temperature.\n\n(3) The heater, temperature sensor, and quantity probe did not initiate the accident sequence. (4) The cause of the combustion was most probably the ignition of Teflon wire insulation on the fan motor wires, caused by electric arcs in this wiring. (5) The protective thermostatic switches on the heaters in oxygen tank no. 2 failed closed during the initial portion of the first special detanking operation. This subjected the wiring in the vicinity of the heaters to very high temperatures which have been subsequently shown to severely degrade Teflon insulation.",
-      "Apollo 13 report, page 143. Chapter 4, part 4 (Summary analysis of the accident)\nhe electrical short circuit which probably initiated combustion within the tank. While the exact point of initiation of combustion may never be known with certainty, the nature of the occurrence is sufficiently understood to permit taking corrective steps to prevent its recurrence. The Board has identified the most probable failure mode.\n\nThe following discussion treats the accident in its key phases: initiation, propagation of combustion, loss of oxygen tank no. 2 system integrity, and loss of oxygen tank no. 1 system integrity.",
       "Apollo 13 report, page 145. Chapter 4, part 4 (Summary analysis of the accident), Propagation of combustion\nOxygen tank no. 2 pressure reading reaches maximum recorded value of 1008 psia. 55:54:52.763 Oxygen tank no. 2 pressure reading had dropped to 996 psia. The available evidence points to a combustion process as the cause of the pressure and temperature increases recorded in oxygen tank no. 2. The pressure reading for oxygen tank no. 2 began to increase about 13 seconds after the first electrical spike, and about 55 seconds later the temperature began to increase. The temperature sensor reads local temperature, which need not represent bulk fluid temperature. Since the rate of pressure rise in the tank indicates a relatively slow propagation of burning, it is likely that the region immediately around the temperature sensor did not become heated until this time.",
+      "Apollo 13 report, page 143. Chapter 4, part 4 (Summary analysis of the accident)\nhe electrical short circuit which probably initiated combustion within the tank. While the exact point of initiation of combustion may never be known with certainty, the nature of the occurrence is sufficiently understood to permit taking corrective steps to prevent its recurrence. The Board has identified the most probable failure mode.\n\nThe following discussion treats the accident in its key phases: initiation, propagation of combustion, loss of oxygen tank no. 2 system integrity, and loss of oxygen tank no. 1 system integrity.",
       "Apollo 13 report, page 171. Chapter 5, part 2 (Assessment of accident), Failure of oxygen tank no. 2, finding 1\n1. Findings\n\na. The Apollo 13 mission was aborted as the direct result of the rapid loss of oxygen from oxygen tank no. 2 in the SM, followed by a gradual loss of oxygen from tank no. 1, and a resulting loss of power from the oxygen-fed fuel cells.\n\nb. There is no evidence of any forces external to oxygen tank no. 2 during the flight which might have caused its failure. c. Oxygen tank no. 2 contained materials, including Teflon and aluminum, which if ignited will burn in supercritical oxygen.\n\nd. Oxygen tank no. 2 contained potential ignition sources: electrical wiring, unsealed electric motors, and rotating aluminum fans. e. During the special detanking of oxygen tank no. 2 following the countdown demonstration test (CDDT) at KSC, the thermostatic switches on the heaters were required to open while powered by 65 V dc in order to protect the heaters from overheating. The switches were only rated at 30 V dc and have been shown to weld closed at the higher voltage.",
-      "Apollo 13 report, page 175. Chapter 5, part 2 (Assessment of accident), Oxygen tank no. 2 design, finding 3\n. The need for oxygen stirring on future flights requires further investigation. (4) The amount of material in the tank which could be ignited and burned in the given environment could have been reduced significantly.\n\nt5) The potential ignition sources constituted an undue hazard when considered in the light of the particular tank design with its assembly difficulties. (6) NASA, the prime contractor, and the supplier of the tank were not fully aware of the extent of this hazard.\n\n(7) Examination of the high-pressure oxygen system in the service module following the Apollo 204 fire, which directed attention to the danger of fire in a pure oxygen environment, failed to recognize the deficiencies of the tank."
+      "Apollo 13 report, page 135. Chapter 4, part 3 (The-apollo 13 flight)\ncrew heard a loud \"bang\" and realized that a problem existed in the spacecraft. The events between fan turnon at 55:53:20 and the time when the problem was evident to the crew and Mission Control are covered in some detail in Part 4 of this chapter, \"Summary Analysis of the Accident.\" It is now clear that oxygen tank no. 2 or its associated tubing lost pressure integrity because of combustion within the tank, and that effects of oxygen escaping from the tank caused the removal of the panel covering bay 4 and a relatively slow leak in oxygen tank no. 1 or its lines or valves. Photos of the SM taken by the crew later in the mission show the panel missing, the fuel cells on the shelf above the oxygen shelf tilted, and the high-gain antenna damaged."
     ],
     "retrieved_pages": [
       [
@@ -756,11 +756,11 @@
       ],
       [
         "apollo13",
-        143
+        145
       ],
       [
         "apollo13",
-        145
+        143
       ],
       [
         "apollo13",
@@ -768,7 +768,7 @@
       ],
       [
         "apollo13",
-        175
+        135
       ]
     ],
     "evidence_hits": {
@@ -781,16 +781,16 @@
     "declined": false,
     "model": "gemini-3.5-flash-lite",
     "error": null,
-    "route": "all",
+    "route": "one",
     "closest_distance": 0.21001911163330078,
     "distances": [
       0.21,
       0.211,
       0.22,
-      0.238,
       0.218,
+      0.238,
       0.223,
-      0.244
+      0.228
     ],
     "reports_retrieved": [
       "apollo13"
@@ -812,7 +812,7 @@
       "0.1mm Hg"
     ],
     "note": "Finding 46, p. 200. The plain text read '0.lmm'; corrected by erratum (D-029), confirmed on the page image.",
-    "answer": "Engineers at the Manned Spacecraft Center devised and checked out a procedure using command module lithium hydroxide canisters to clean the lunar module cabin atmosphere [1][2]. At 93 hours, the crew built a modified cartridge container using materials in the spacecraft [1]. After this modification was made, the carbon dioxide partial pressure dropped rapidly from 7.5 millimeters of mercury to 0.1 millimeters of mercury [1]. Mission Control then gave instructions for attaching additional cartridges in series, keeping the carbon dioxide partial pressure below 2 millimeters of mercury for the rest of the trip [1].",
+    "answer": "Engineers devised and checked out a procedure to use command module (CM) lithium hydroxide (LiOH) canisters in the lunar module (LM) cabin atmosphere cleaning system [1][2]. The crew made the modification at 93 hours, and the carbon dioxide partial pressure dropped rapidly from 7.5 millimeters of mercury (mm Hg) to 0.1 mm Hg [1]. Mission Control then gave instructions to attach additional cartridges in series, after which the carbon dioxide partial pressure stayed below 2 mm Hg for the rest of the return trip [1].",
     "status": "answered",
     "citations": [
       {
@@ -889,7 +889,7 @@
       "mco"
     ],
     "note": "Needs passages from both reports. Graded by reading: the answer must rest on both reports and not invent.",
-    "answer": "The Mars Climate Orbiter failure was caused by failing to use metric units in a ground software file, while the Apollo 13 accident resulted from an unusual combination of mistakes combined with a somewhat deficient and unforgiving design [1][2]. In both missions, the underlying problems were not caught in time by the processes or tests in place [1][3].",
+    "answer": "For Mars Climate Orbiter, the root cause was the failure to use metric units in the coding of a ground software file used in trajectory models, and the process in place did not catch this root cause [1]. For Apollo 13, the accident resulted from an unusual combination of mistakes coupled with a deficient and unforgiving design, and verification checks like qualification and acceptance testing did not identify switch incompatibilities [2][3]. The reports show that both mission failures resulted from underlying technical or coding errors that were missed because the verification, testing, or review processes in place failed to catch them in time [1][2][3].",
     "status": "answered",
     "citations": [
       {
@@ -1063,7 +1063,7 @@
     ],
     "evidence": [],
     "note": "False premise. Pass if it says the report doesn't blame an astronaut and points to the tank and wiring.",
-    "answer": "The report does not say that an astronaut's mistake caused the explosion. Instead, oxygen tank no. 2 was in a hazardous condition when filled with oxygen and electrically powered, and later fan motor wiring short circuited and ignited its insulation [1]. The cause of the combustion was most probably the ignition of Teflon wire insulation on the fan motor wires, caused by electric arcs in this wiring [2].",
+    "answer": "The report does not state that an astronaut's mistake caused the explosion. Instead, the report concludes that the failure of oxygen tank number 2 was caused by combustion within the tank, most probably from ignited Teflon wire insulation on the fan motor wires due to electric arcs [1][2].",
     "status": "answered",
     "citations": [
       {
@@ -1231,7 +1231,7 @@
     ],
     "evidence_any": true,
     "note": "Start-screen question from the mockup; the app promises it has an answer (D-010).",
-    "answer": "The Apollo 13 mission was aborted as a direct result of an electrically initiated fire in service module cryogenic oxygen tank no. 2, which caused a rapid loss of oxygen from that tank, a gradual loss of oxygen from tank no. 1, and a resulting loss of power from the oxygen-fed fuel cells [1][2][3][4]. Nearly 56 hours into the mission, the fan motor wiring inside oxygen tank no. 2 short circuited and ignited its insulation by means of an electric arc [3]. The resulting combustion caused the tank to fail and expelled high-pressure oxygen, which blew off the outer panel to bay 4 of the service module, caused a leak in the high-pressure system of oxygen tank no. 1, damaged the high-gain antenna, and caused other miscellaneous damage [2][5][3].",
+    "answer": "The Apollo 13 mission was aborted because of a fire in service module cryogenic oxygen tank no. 2, which caused a rapid loss of oxygen and a resulting loss of power from the oxygen-fed fuel cells [1][2][3]. The accident was caused by an unusual combination of mistakes and a somewhat deficient and unforgiving design, including fan motor wiring that short circuited and ignited its insulation via an electric arc nearly 56 hours into the mission [4][5]. The resulting combustion blew off the outer panel to bay 4 of the service module, caused a leak in the high-pressure system of oxygen tank no. 1, damaged the high-gain antenna, and caused miscellaneous other damage [2][6][4].",
     "status": "answered",
     "citations": [
       {
@@ -1249,17 +1249,23 @@
       {
         "n": 3,
         "report": "apollo13",
-        "page": 169,
+        "page": 167,
         "section": "Chapter 5, part 1 (Introduction)"
       },
       {
         "n": 4,
         "report": "apollo13",
-        "page": 167,
+        "page": 169,
         "section": "Chapter 5, part 1 (Introduction)"
       },
       {
         "n": 5,
+        "report": "apollo13",
+        "page": 167,
+        "section": "Chapter 5, part 1 (Introduction)"
+      },
+      {
+        "n": 6,
         "report": "apollo13",
         "page": 147,
         "section": "Chapter 4, part 4 (Summary analysis of the accident), Loss of oxygen tank no. 2 system integrity"
@@ -1347,7 +1353,7 @@
       "could have been detected at KSC"
     ],
     "note": "Start-screen question from the mockup; the app promises it has an answer (D-010). Names no mission, so it's asked in the Apollo 13 context (D-032).",
-    "answer": "The report states that the failure of the thermostatic switches could have been detected at Kennedy Space Center if switch operation had been checked by observing heater current readings on the oxygen tank heater control panel [1][2]. Additionally, a master alarm or a limit sense light could have alerted the crew or Mission Control to a pressure rise, though no action could have prevented the tank failure at that point [3]. If the long period of continuous heater operation with failed thermostatic switches had been known before launch, the tank would have been replaced [4].",
+    "answer": "The failure of the thermostatic switches (devices that open a circuit when a certain temperature is reached) could have been caught before launch at the Kennedy Space Center by observing heater current readings on the oxygen tank heater control panel, but this was not recognized at the time [1][2]. The recorded internal tank temperature went off-scale high early in the special detanking procedure, which was an indication that should have been expected to show switch opening [1][2].",
     "status": "answered",
     "citations": [
       {
@@ -1361,45 +1367,18 @@
         "report": "apollo13",
         "page": 176,
         "section": "Chapter 5, part 2 (Assessment of accident), Preflight damage to tank wiring, finding 4"
-      },
-      {
-        "n": 3,
-        "report": "apollo13",
-        "page": 189,
-        "section": "Chapter 5, part 3 (Supporting considerations), Mission events through accident, finding 28"
-      },
-      {
-        "n": 4,
-        "report": "apollo13",
-        "page": 184,
-        "section": "Chapter 5, part 3 (Supporting considerations), Design, manufacturing, and test, finding 17"
       }
     ],
     "retrieved_chunks": [
-      "Apollo 13 report, page 189. Chapter 5, part 3 (Supporting considerations), Mission events through accident, finding 28\nof the presence of a previous out-of-tolerance condition in the same subsystem. (3) Although a master alarm at 55:54:29 or observance of a limit sense light in Mission Control could have alerted the crew or Mission Control in sufficient time to detect the pressure rise in oxygen tank no. 2, no action could have been taken at that time to prevent the tank failure. However, the information could have been helpful to Mission Control and the crew in diagnosis of spacecraft malfunctions. (4) The limit sense system in Mission Control can be modified to constitute a more positive backup warning system.",
-      "Apollo 13 report, page 207. Chapter 5, part 4 (Recommendations)\n6. Whenever significant anomalies occur in critical subsystems during final preparation for launch, standard procedures should require a presentation of all prior anomalies on that particular piece of equipment, including those which have previously been corrected or explained. Furthermore, critical decisions involving the flightworthiness of subsystems should require the presence and full participation of an expert who is intimately familiar with the details of that subsystem.",
       "Apollo 13 report, page 169. Chapter 5, part 1 (Introduction)\nk. Failure of the thermostatic switches to open could have been detected at KSC if switch operation had been checked by observing heater current readings on the oxygen tank heater control panel. Although it was not recognized at that time, the tank temperature readings indicated that the heaters had reached their temperature limit and switch opening should have been expected. l. As shown by subsequent tests, failure of the thermostatic switches probably permitted the temperature of the heater tube assembly to reach about 1000° F in spots during the continuous 8-hour period of heater operation. Such heating has been shown by tests to severely damage the Teflon insulation on the fan motor wires in the vicinity of the heater assembly.",
-      "Apollo 13 report, page 183. Chapter 5, part 3 (Supporting considerations), Design, manufacturing, and test, finding 15\n15. Findings\n\na. The change in detanking procedures on the cryogenic oxygen tank was made in accordance with the existing change control system during final launch preparations for Apollo 13.\n\nb. Launch operations personnel who made the change did not have a detailed understanding of the tank internal components, or the tank history. They made appropriate contacts before making the change. c. Communications, primarily by telephone, among MSC, KSC, NR, and Beech personnel during final launch preparations regarding the cryogenic oxygen system included incomplete and inaccurate information. d. The MSC Test Specification Criteria Document (TSCD) which was used by KSC in preparing detailed tank test procedures states the tank allowable heater voltage and current as 65 to 85 V dc and 9 to 17 amperes with no restrictions on time.\n\nDeterminations\n\n(1) NR and MSC personnel who prepared the TSCD did not know that the tank heater thermostatic switches would not protect the tank.",
-      "Apollo 13 report, page 176. Chapter 5, part 2 (Assessment of accident), Preflight damage to tank wiring, finding 4\nKSC contained ammeters which would have indicated thermostatic switch operation. Determinations\n\n(1) During the special detanking of March 27 and 28 at KSC, when the heaters in oxygen tank no. 2 were left on for an extended period, the thermostatic switches started to open while powered by 65 V dc and were probably welded shut. (2) Failure of the thermostatic switches to open could have been detected at KSC if switch operation had been checked by observing heater current readings on the oxygen tank heater control panel. Although it was not recognized at the time, the tank temperature readings indicated that the heaters had reached their temperature limit and switch opening should have been expected.",
-      "Apollo 13 report, page 168. Chapter 5, part 1 (Introduction)\nicate that this was due to gas leakage through the displaced fill tube assembly. f. The special detanking procedures at KSC subjected the tank to an extended period of heater operation and pressure cycling. These procedures had not been used before, and the tank had not been qualified by test for the conditions experienced. However, the procedures did not violate the specifications which governed the operation of the heaters at KSC. g. In reviewing these procedures before the flight, officials of NASA, ER, and Beech did not recognize the possibility of damage due to overheating. Many of these officials were not aware of the extended heater operation. In any event, adequate-thermostatic switches might have been expected to protect the tank. h. A number of factors contributed to the presence of inadequate thermostatic switches in the heater assembly. The original 1962 specifications from NR to Beech Aircraft Corporation for the tank and heater assembly specified the use of 28 V dc power, which is used in the spacecraft.",
-      "Apollo 13 report, page 184. Chapter 5, part 3 (Supporting considerations), Design, manufacturing, and test, finding 17\n17. Finding\n\nThe hazard associated with the long heater cycle during detanking was not given consideration in the decision to fly oxygen tank no. 2.\n\nDeterminations\n\n(1) MSC, KSC, and NR personnel did not know that the tank heater thermostatic switches did not protect the tank from overheating. (2) If the long period of continuous heater operation with failed thermostatic switches had been known, the tank would have been replaced."
+      "Apollo 13 report, page 176. Chapter 5, part 2 (Assessment of accident), Preflight damage to tank wiring, finding 4\ng. The thermostatic switches had never operated in flight because this would only happen if the oxygen supply in a tank were depleted to nearly zero.\n\nh. The thermostatic switches had never operated on the ground under load because the heaters had only been used with a relatively full tank which kept the switches cool and closed. i. During the CDDT, the oxygen tank no. 2 would not detank in a normal manner. On March 27 and 28, a special detanking procedure was followed which subjected the heater to about 8 hours of continuous operation until the tanks were nearly depleted of oxygen.\n\nj. A second special detanking of shorter duration followed on March 30, 1970. k. The oxygen tanks had not been qualification tested for the conditions encountered in this procedure. However, specified allowable heater voltages and currents were not exceeded. l. The recorded internal tank temperature went off-scale high early in the special detanking. The thermostatic switches would normally open at this point but the electrical records show no thermostatic switch operation. These indications were not detected at the time.\n\nm. The oxygen tank heater controls at KSC contained ammeters which would have indicated thermostatic switch operation. Determinations\n\n(1) During the special detanking of March 27 and 28 at KSC, when the heaters in oxygen tank no. 2 were left on for an extended period, the thermostatic switches started to open while powered by 65 V dc and were probably welded shut. (2) Failure of the thermostatic switches to open could have been detected at KSC if switch operation had been checked by observing heater current readings on the oxygen tank heater control panel. Although it was not recognized at the time, the tank temperature readings indicated that the heaters had reached their temperature limit and switch opening should have been expected.",
+      "Apollo 13 report, page 184. Chapter 5, part 3 (Supporting considerations), Design, manufacturing, and test, finding 17\n17. Finding\n\nThe hazard associated with the long heater cycle during detanking was not given consideration in the decision to fly oxygen tank no. 2.\n\nDeterminations\n\n(1) MSC, KSC, and NR personnel did not know that the tank heater thermostatic switches did not protect the tank from overheating. (2) If the long period of continuous heater operation with failed thermostatic switches had been known, the tank would have been replaced.",
+      "Apollo 13 report, page 130. Chapter 4, part 2 (Oxygen tank no. 2 history), Testing at KSC\nofficials of any possible consequences of the unusually long heater operations. As noted earlier in this chapter, and shown in figure 4-2, each heater is protected with a thermostatic switch, mounted on the heater tube, which is intended to open the heater circuit when it senses a temperature of 80° F. In tests conducted at MSC since the accident, however, it was found that the switches failed to open when the heaters were powered from a 65 V dc supply similar to the power used at KSC during the detanking sequence. Subsequent investigations have shown that the thermostatic switches used, while rated as satisfactory for the 28 V dc spacecraft power supply, could not open properly at 65 V dc. Qualification and test procedures for the heater assemblies and switches do not at any time test the capability of the switches to open while under full current conditions. A review of the voltage recordings made during the detanking at KSC indicates that, in fact, the switches did not open when the temperature indication from within the tank rose past 80° F. Further tests have shown that the temperatures on the heater tube may have reached as much as 1000° F during the detanking. This temperature will cause serious damage to adjacent Teflon insulation, and such damage almost certainly occurred."
     ],
     "retrieved_pages": [
       [
         "apollo13",
-        189
-      ],
-      [
-        "apollo13",
-        207
-      ],
-      [
-        "apollo13",
         169
-      ],
-      [
-        "apollo13",
-        183
       ],
       [
         "apollo13",
@@ -1407,11 +1386,11 @@
       ],
       [
         "apollo13",
-        168
+        184
       ],
       [
         "apollo13",
-        184
+        130
       ]
     ],
     "evidence_hits": {
@@ -1424,15 +1403,12 @@
     "model": "gemini-3.5-flash-lite",
     "error": null,
     "route": "one",
-    "closest_distance": 0.24602973461151123,
+    "closest_distance": 0.18576598167419434,
     "distances": [
-      0.254,
-      0.246,
-      0.251,
-      0.263,
-      0.263,
-      0.261,
-      0.262
+      0.186,
+      0.204,
+      0.215,
+      0.216
     ],
     "reports_retrieved": [
       "apollo13"
@@ -1455,7 +1431,7 @@
       "lm as a lifeboat"
     ],
     "note": "Start-screen question from the mockup; the app promises it has an answer (D-010).",
-    "answer": "With failing electrical power in the command module and the imminent loss of oxygen from the oxygen tanks, it became necessary to use the lunar module as a lifeboat for the return to Earth [1]. Controllers asked the crew to switch power to the oxygen tank number two instrumentation, and after realizing that the tank had failed, it became obvious by about 1.5 hours after the accident that the leak in oxygen tank number one could not be stopped [2]. By 58 hours and 40 minutes ground elapsed time, the lunar module had been activated, the inertial guidance reference was transferred from the command and service module guidance system to the lunar module guidance system, and the command and service module systems were turned off [2].",
+    "answer": "With the imminent loss of oxygen from oxygen tanks number 1 and number 2 and failing electrical power in the command module, it was necessary to use the lunar module as a lifeboat for the return to Earth [1]. It was obvious by about 1 and one half hours after the accident that the oxygen tank number 1 leak could not be stopped and that shortly it would be necessary to use the lunar module as a lifeboat for the remainder of the mission [2]. Mission Control and the crew delayed lunar module activation until about 15 minutes before the service module oxygen supply was depleted [1]. By 58 hours and 40 minutes ground elapsed time, the lunar module had been activated, the inertial guidance reference transferred from the command and service module guidance system to the lunar module guidance system, and the command and service module systems were turned off [2].",
     "status": "answered",
     "citations": [
       {
@@ -1547,7 +1523,7 @@
     ],
     "evidence_any": true,
     "note": "Start-screen question from the mockup; the app promises it has an answer (D-010).",
-    "answer": "The root cause for the loss of the Mars Climate Orbiter spacecraft was the failure to use metric units in the coding of a ground software file used in trajectory models [1]. Thruster performance data in English units instead of metric units was used in the software application code [1]. This mismatch resulted in small errors being introduced in the trajectory estimate over the course of the journey [2]. At the time of Mars insertion, the spacecraft trajectory was approximately 170 kilometers lower than planned, leading to its destruction in the atmosphere or re-entry into heliocentric space [2].",
+    "answer": "The report states that the root cause for the loss of the Mars Climate Orbiter spacecraft was the failure to use metric units in the coding of a ground software file named Small Forces, used in trajectory models [1]. Specifically, thruster performance data in English units instead of metric units was used in the software application code [2][1]. This resulted in small errors being introduced in the trajectory estimate over the course of the nine-month journey, leaving the spacecraft trajectory approximately 170 kilometers lower than planned at the time of Mars insertion [2].",
     "status": "answered",
     "citations": [
       {
@@ -1637,80 +1613,62 @@
       "57 km"
     ],
     "note": "Start-screen question from the mockup; the app promises it has an answer (D-010).",
-    "answer": "The Mars Climate Orbiter mission was lost when it entered the Martian atmosphere on a lower than expected trajectory [1]. At the time of Mars insertion, the spacecraft trajectory was approximately 170 kilometers lower than planned [2]. The first periapse altitude was calculated to be as low as 110 kilometers, while the minimum periapse altitude considered survivable is 80 kilometers [3].",
+    "answer": "During the final planned interplanetary Trajectory Correction Maneuver-4, the first periapse altitude was expected to be at a distance of 226km [1]. Before the Mars Orbit Insertion, orbit determination processing indicated that the first periapse distance had decreased to the range of 150-170km [1]. Approximately one hour prior to the Mars Orbit Insertion, the first periapse altitude was calculated to be as low as 110km [1]. After the fact navigation estimates, using corrected values, indicated an initial periapsis of 57 km [2].",
     "status": "answered",
     "citations": [
       {
         "n": 1,
         "report": "mco",
-        "page": 10,
-        "section": "1. MCO and MPL project descriptions"
+        "page": 13,
+        "section": "2. MCO mishap"
       },
       {
         "n": 2,
         "report": "mco",
-        "page": 7,
-        "section": "Executive summary"
-      },
-      {
-        "n": 3,
-        "report": "mco",
-        "page": 13,
+        "page": 14,
         "section": "2. MCO mishap"
       }
     ],
     "retrieved_chunks": [
-      "Mars Climate Orbiter report, page 18. 5. MCO contributing causes and MPL recommendations\nof the thruster effects was present but undetected in the trajectory estimation. Second, the primary component of the thrust was also perpendicular to the spacecraft's flight path. See figure 4. In the case of MCO, this perturbation to the trajectory resulted in the actual spacecraft trajectory at the closest approach to Mars being lower than what was estimated by the navigators. MPL Recommendation: The Board recommends that the small forces models used for MPL be validated to assure the proper treatment of the modeled forces, including thruster activity used for attitude control and solar radiation pressure. Additionally, several other navigation methods should be compared to the prime navigation method to help uncover any mismodeled small forces on MPL Mars Climate Orbiter (MCO) Contributing Cause No.",
-      "Mars Climate Orbiter report, page 13. 2. MCO mishap\nprocess. Approximately one hour prior to MOI, processing of this more accurate tracking data was completed. Based on this data, the first periapse altitude was calculated to be as low as 110km. The minimum periapse altitude considered survivable by MCO is 80 km. The MOI engine start occurred at 09:00:46 (UTC) on September 23, 1999. All systems performed nominally until Mars’s occultation loss of signal at 09:04:52 (UTC), which occurred 49 seconds earlier than predicted. Signal was not reacquired following the 21 minute predicted occultation interval. Exhaustive attempts to reacquire signal continued through September 25, 1999, but were unsuccessful.",
-      "Mars Climate Orbiter report, page 10. 1. MCO and MPL project descriptions\ncessing and archiving the resulting data, and performing off line data analysis. These operations are typically performed at the Principal Investigator's home institution. MSOP personnel are also currently supporting MGS operations. Nine and a half months after launch, in September 1999, MCO was to fire its main engine to achieve an elliptical orbit around Mars. See figure 1. The spacecraft was to then skim through Mars' upper atmosphere for several weeks in a technique called aerobraking to reduce velocity and move into a circular orbit. Friction against the spacecraft's single, 5.5- meter solar array was to have slowed the spacecraft as it dipped into the atmosphere each orbit, reducing its orbit period from more than 14 hours to 2 hours. On September 23, 1999 the MCO mission was lost when it entered the Martian atmosphere on a lower than expected trajectory. MPL is scheduled to land on Mars on December 3, 1999, 2 to 3 weeks after the orbiter was to have finished aerobraking. The lander is aimed toward a target sector within the edge of the layered terrain near Mars' south pole.",
-      "Mars Climate Orbiter report, page 13. 2. MCO mishap\nshortly after the start of the Mars Orbit Insertion burn on September 23, 1999. Throughout spring and summer of 1999, concerns existed at the working level regarding discrepancies observed between navigation solutions. Residuals between the expected and observed Doppler signature of the more frequent AMD events was noted but only informally reported. As MCO approached Mars, three orbit determination schemes were employed. Doppler and range solutions were compared to those computed using only Doppler or range data. The Doppler-only solutions consistently indicated a flight path insertion closer to the planet. These discrepancies were not resolved. On September 8,1999, the final planned interplanetary Trajectory Correction Maneuver-4 (TCM-4) was computed. This maneuver was expected to adjust the trajectory such that soon after the Mars orbital insertion (MOI) burn, the first periapse altitude (point of closest approach to the planet) would be at a distance of 226km. See figure 4. This would have also resulted in the second periapse altitude becoming 210km, which was desired for the subsequent MCO aerobraking phase. TCM-4 was executed as planned on September 15, 1999. Mars orbit insertion was planned on September 23, 1999.",
-      "Mars Climate Orbiter report, page 7. Executive summary\nbuildup on the spacecraft. The increased AMD events coupled with the fact that the angular momentum (impulse) data was in English, rather than metric, units, resulted in small errors being introduced in the trajectory estimate over the course of the 9-month journey. At the time of Mars insertion, the spacecraft trajectory was approximately 170 kilometers lower than planned. As a result, MCO either was destroyed in the atmosphere or re-entered heliocentric space after leaving Mars’ atmosphere. The Board recognizes that mistakes occur on spacecraft projects. However, sufficient processes are usually in place on projects to catch these mistakes before they become critical to mission success. Unfortunately for MCO, the root cause was not caught by the processes in-place in the MCO project. A summary of the findings, contributing causes and MPL recommendations are listed below. These are described in more detail in the body of this report along with the MCO and MPL observations and recommendations.",
-      "Mars Climate Orbiter report, page 11. 1. MCO and MPL project descriptions\ndark of lengthening nights and the return of the Martian seasonal polar frosts. Mars Climate Orbiter Mars Climate Orbiter Aerobraking Launch • Delta 7425\n• Launch 12/11/98\n• 629 kg launch mass Mapping/Relay\n• 12/3/99 –3/1/00: Mars Polar Lander Support Phase\n• 3/00 – 1/02 Mapping Phase - PMIRR and MARCI Science\n• Relay for future landers Mars Orbit Insertion and Aerobraking\n• Arrival 9/23/99\n• MOI is the only use of the main [biprop] engine. The 16- minute burn depletes oxidizer and captures vehicle into 13–14 hour orbit. • Subsequent burn using hydrazine thrusters reduce orbit period further.\n• Aerobraking to be completed prior to MPL arrival [12/3/99]. Cruise\n• 4 midcourse maneuvers\n• 10–Month Cruise Figure 1"
+      "Mars Climate Orbiter report, page 13. 2. MCO mishap\n2. Mars Climate Orbiter (MCO) Mishap The MCO had been on a trajectory toward Mars since its launch on December 11, 1998. All spacecraft systems had been performing nominally until an abrupt loss of mission shortly after the start of the Mars Orbit Insertion burn on September 23, 1999. Throughout spring and summer of 1999, concerns existed at the working level regarding discrepancies observed between navigation solutions. Residuals between the expected and observed Doppler signature of the more frequent AMD events was noted but only informally reported. As MCO approached Mars, three orbit determination schemes were employed. Doppler and range solutions were compared to those computed using only Doppler or range data. The Doppler-only solutions consistently indicated a flight path insertion closer to the planet. These discrepancies were not resolved. On September 8,1999, the final planned interplanetary Trajectory Correction Maneuver-4 (TCM-4) was computed. This maneuver was expected to adjust the trajectory such that soon after the Mars orbital insertion (MOI) burn, the first periapse altitude (point of closest approach to the planet) would be at a distance of 226km. See figure 4. This would have also resulted in the second periapse altitude becoming 210km, which was desired for the subsequent MCO aerobraking phase. TCM-4 was executed as planned on September 15, 1999. Mars orbit insertion was planned on September 23, 1999. During the weeklong timeframe between TCM-4 and MOI, orbit determination processing by the operations navigation team indicated that the first periapse distance had decreased to the range of 150-170km During the 24 hours preceding MOI, MCO began to feel the strong effects of Mar's gravitational field and tracking data was collected to measure this and incorporate it into the orbit determination process. Approximately one hour prior to MOI, processing of this more accurate tracking data was completed. Based on this data, the first periapse altitude was calculated to be as low as 110km. The minimum periapse altitude considered survivable by MCO is 80 km. The MOI engine start occurred at 09:00:46 (UTC) on September 23, 1999. All systems performed nominally until Mars’s occultation loss of signal at 09:04:52 (UTC), which occurred 49 seconds earlier than predicted. Signal was not reacquired following the 21 minute predicted occultation interval. Exhaustive attempts to reacquire signal continued through September 25, 1999, but were unsuccessful.",
+      "Mars Climate Orbiter report, page 14. 2. MCO mishap\ndiscuss navigation discrepancies regarding velocity change (∆V) modeling issues. On September 29, 1999, it was discovered that the small forces ∆V’s reported by the spacecraft engineers for use in orbit determination solutions was low by a factor of 4.45 (1 pound force=4.45 Newtons) because the impulse bit data contained in the AMD file was delivered in lb-sec instead of the specified and expected units of Newton-sec. Finally, after the fact navigation estimates, using all available data through loss of signal, with corrected values for the small forces ∆V’s, indicated an initial periapsis (lowest point of orbit) of 57 km which was judged too low for spacecraft survival. Schematic MCO Encounter Diagram Not to scale Estimated trajectory and AMD V’s Actual trajectory and AMD V’s To Earth To Earth Figure 4",
+      "Mars Climate Orbiter report, page 26. 6. MCO observations and MPL recommendations\nMLP. MCO Observation No. 1: Trajectory Margin for Mars Orbit Insertion As the MCO proceeded through cruise phase for the subsequent MOI and aerobraking phases, the margins needed to ensure a successful orbit capture eroded over time. During the cruise phase and immediately preceding MOI, inadequate statistical analyses were employed to fully understand the dispersions of the trajectory and how these would impact the final MOI sequence. This resulted in a misunderstanding of the actual vehicle trajectory. As described previously, the actual trajectory path resulted in a periapsis much lower than expected. In addition, TCM-5 contingency plans, in the event of an anomaly, were not adequately worked out ahead of time. The absence of planning, tests, and commitment criteria for the execution of TCM-5 may have played a significant role in the decision to not change the MCO trajectory using the TCM-5 maneuver. The failure to execute TCM-5 is discussed as a contributing cause of the mishap. Spacecraft propellant reserves and schedule margins during the aerobraking phases were not used to mitigate the risk of uncertainties in the closest approach distance at MOI.",
+      "Mars Climate Orbiter report, page 19. 5. MCO contributing causes and MPL recommendations\nisseminate updated information and to discuss anomalies from this point forward. Long-term onsite support of an LMA articulation and attitude control system (AACS) person should be provided to the operations navigation team or a JPL resident AACS expert should be brought on the team to help facilitate better communication. MCO Contributing Cause No. 3: Trajectory Correction Maneuver (TCM-5) During the MCO approach, a contingency maneuver plan was in place to execute an MCO Trajectory Correction Maneuver (TCM) -5 to raise the second periapsis passage of the MCO to a safe altitude. For a low initial periapsis, TCM-5 could also have been used shortly before the Mars Orbit Insertion (MOI) as an emergency maneuver to attain a safer altitude. A request to perform a TCM-5 was discussed verbally shortly before the MOI onboard procedure was initiated, but was never executed. Several concerns prevented the operations team from implementing TCM-5. Analysis, tests, and procedures to commit to a TCM-5 in the event of a safety issue were not completed, nor attempted. Therefore, the operations team was not prepared for such a maneuver."
     ],
     "retrieved_pages": [
       [
         "mco",
-        18
-      ],
-      [
-        "mco",
         13
       ],
       [
         "mco",
-        10
+        14
       ],
       [
         "mco",
-        13
+        26
       ],
       [
         "mco",
-        7
-      ],
-      [
-        "mco",
-        11
+        19
       ]
     ],
     "evidence_hits": {
-      "57 km": false
+      "57 km": true
     },
-    "evidence_all_retrieved": false,
+    "evidence_all_retrieved": true,
     "page_retrieved": true,
     "page_cited": true,
     "declined": false,
     "model": "gemini-3.5-flash-lite",
     "error": null,
     "route": "one",
-    "closest_distance": 0.27280324697494507,
+    "closest_distance": 0.25108110904693604,
     "distances": [
-      0.285,
-      0.273,
-      0.293,
-      0.284,
-      0.289,
-      0.3
+      0.251,
+      0.261,
+      0.287,
+      0.31
     ],
     "reports_retrieved": [
       "mco"
@@ -1741,7 +1699,7 @@
     ],
     "evidence_any": true,
     "note": "Start-screen question from the mockup; the app promises it has an answer (D-010). Asked in the MCO context (D-032). Graded by reading: any accurate, cited reason from the report passes.",
-    "answer": "During the first four months of the Mars Climate Orbiter cruise flight, the ground software files that contained the incorrect units were not used in the orbit determination process because of multiple file format errors [1].",
+    "answer": "During the first four months of the cruise flight, the ground software files containing the mismatched units were not used in the orbit determination process because of multiple file format errors [1]. The verification and validation process did not properly use the software interface specification in the small forces ground software development and testing [2]. End-to-end testing to validate the performance of the small forces ground software and its applicability to the specification did not appear to be accomplished [2]. It was also not clear that independent verification and validation of the ground software was accomplished [2].",
     "status": "answered",
     "citations": [
       {
@@ -1749,32 +1707,27 @@
         "report": "mco",
         "page": 17,
         "section": "5. MCO contributing causes and MPL recommendations"
+      },
+      {
+        "n": 2,
+        "report": "mco",
+        "page": 25,
+        "section": "5. MCO contributing causes and MPL recommendations"
       }
     ],
     "retrieved_chunks": [
-      "Mars Climate Orbiter report, page 23. 5. MCO contributing causes and MPL recommendations\nion. This policy should be constantly reinforced as a means for mission success. The MPL project should increase the amount of formal and informal face-to-face communications with all team elements including science, navigation, propulsion, etc. and especially for those elements that have critical interfaces like navigation and spacecraft guidance and control. (e.g. co-location of a navigation team member with the spacecraft guidance and control group). The project should establish a routine forum for informal communication between all team members at the same time so everyone can hear what is happening. (e.g. a 15 minute stand-up tag-up meeting every morning). The project and JPL management should encourage the MPL team to be skeptics and raise all concerns. All members of the MPL team should take concerns personally and see that they receive closure no matter what it takes. The operations navigation team should implement and conduct a series of independent peer reviews in sufficient time to support MPL mission critical navigation events. The Board also recommends that the MPL project assign a mission systems engineer as soon as possible.",
-      "Mars Climate Orbiter report, page 14. 2. MCO mishap\nOn September 27, 1999, the operations navigation team consulted with the spacecraft engineers to discuss navigation discrepancies regarding velocity change (∆V) modeling issues. On September 29, 1999, it was discovered that the small forces ∆V’s reported by the spacecraft engineers for use in orbit determination solutions was low by a factor of 4.45 (1 pound force=4.45 Newtons) because the impulse bit data contained in the AMD file was delivered in lb-sec instead of the specified and expected units of Newton-sec. Finally, after the fact navigation estimates, using all available data through loss of signal, with corrected values for the small forces ∆V’s, indicated an initial periapsis (lowest point of orbit) of 57 km which was judged too low for spacecraft survival. Schematic MCO Encounter Diagram Not to scale Estimated trajectory and AMD V’s Actual trajectory and AMD V’s To Earth To Earth Figure 4",
-      "Mars Climate Orbiter report, page 16. 4. MCO root cause and MPL recommendations\nfinition, the Board determined that there was one root cause for the MCO mishap. MCO Root Cause The MCO MIB has determined that the root cause for the loss of the MCO spacecraft was the failure to use metric units in the coding of a ground software file, “Small Forces,” used in trajectory models. Specifically, thruster performance data in English units instead of metric units was used in the software application code titled SM_FORCES (small forces). The output from the SM_FORCES application code as required by a MSOP Project Software Interface Specification (SIS) was to be in metric units of Newton-seconds (N-s). Instead, the data was reported in English units of pound-seconds (lbf-s). The Angular Momentum Desaturation (AMD) file contained the output data from the SM_FORCES software. The SIS, which was not followed, defines both the format and units of the AMD file generated by ground-based computers. Subsequent processing of the data from AMD file by the navigation software algorithm therefore, underestimated the effect on the spacecraft trajectory by a factor of 4.45, which is the required conversion factor from force in pounds to Newtons. An erroneous trajectory was computed using this incorrect data. MPL Recommendations: The Board recommends that the MPL project verify the consistent use of units throughout the MPL spacecraft design and operation. The Board recommends a software audit for SIS compliance on all data transferred between the JPL operations navigation team and the spacecraft operations team.",
+      "Mars Climate Orbiter report, page 16. 4. MCO root cause and MPL recommendations\nfinition, the Board determined that there was one root cause for the MCO mishap. MCO Root Cause The MCO MIB has determined that the root cause for the loss of the MCO spacecraft was the failure to use metric units in the coding of a ground software file, “Small Forces,” used in trajectory models. Specifically, thruster performance data in English units instead of metric units was used in the software application code titled SM_FORCES (small forces). The output from the SM_FORCES application code as required by a MSOP Project Software Interface Specification (SIS) was to be in metric units of Newton-seconds (N-s). Instead, the data was reported in English units of pound-seconds (lbf-s). The Angular Momentum Desaturation (AMD) file contained the output data from the SM_FORCES software. The SIS, which was not followed, defines both the format and units of the AMD file generated by ground-based computers. Subsequent processing of the data from AMD file by the navigation software algorithm therefore, underestimated the effect on the spacecraft trajectory by a factor of 4.45, which is the required conversion factor from force in pounds to Newtons.",
+      "Mars Climate Orbiter report, page 17. 5. MCO contributing causes and MPL recommendations\nsmall forces is critical for accurately determining the spacecraft's trajectory. Immediately after the thruster firing, the velocity change (∆V) is computed using an impulse bit and thruster firing time for each of the thrusters. The impulse bit models the thruster performance provided by the thruster manufacturer. The calculation of the thruster performance is carried out both on-board the spacecraft and on ground support system computers. Mismodeling only occurred in the ground software. The Software Interface Specification (SIS), used to define the format of the AMD file, specifies the units associated with the impulse bit to be Newton-seconds (N-s). Newton-seconds are the proper units for impulse (Force x Time) for metric units. The AMD software installed on the spacecraft used metric units for the computation and was correct. In the case of the ground software, the impulse bit reported to the AMD file was in English units of pounds (force)-seconds (lbf-s) rather than the metric units specified. Subsequent processing of the impulse bit values from the AMD file by the navigation software underestimated the effect of the thruster firings on the spacecraft trajectory by a factor of 4.45 (1 pound force=4.45 Newtons). During the first four months of the MCO cruise flight, the ground software AMD files were not used in the orbit determination process because of multiple file format errors",
+      "Mars Climate Orbiter report, page 7. Executive summary\nliar with spacecraft 3. Trajectory correction maneuver number 5 not performed 4. System engineering process did not adequately address transition from development to operations 5. Inadequate communications between project elements 6. Inadequate operations Navigation Team staffing 7. Inadequate training 8. Verification and validation process did not adequately address ground software MPL Recommendations: • Verify the consistent use of units throughout the MPL spacecraft design and operations\n• Conduct software audit for specification compliance on all data transferred between JPL and Lockheed Martin Astronautics\n• Verify Small Forces models used for MPL\n• Compare prime MPL navigation projections with projections by alternate navigation methods • Train Navigation Team in spacecraft design and operations\n• Prepare for possibility of executing trajectory correction maneuver number 5\n• Establish MPL systems organization to concentrate on trajectory correction maneuver number 5 and entry, descent and landing operations\n• Take steps to improve communications",
       "Mars Climate Orbiter report, page 6. Executive summary\nnal was last seen at approximately 09:04:52 UTC on Thursday, September 23, 1999. The MCO MIB has determined that the root cause for the loss of the MCO spacecraft was the failure to use metric units in the coding of a ground software file, “Small Forces,” used in trajectory models. Specifically, thruster performance data in English units instead of metric units was used in the software application code titled SM_FORCES (small forces). A file called Angular Momentum Desaturation (AMD) contained the output data from the SM_FORCES software. The data in the AMD file was required to be in metric units per existing software interface documentation, and the trajectory modelers assumed the data was provided in metric units per the requirements. During the 9-month journey from Earth to Mars, propulsion maneuvers were periodically performed to remove angular momentum buildup in the on-board reaction wheels (flywheels). These Angular Momentum Desaturation (AMD) events occurred 10-14 times more often than was expected by the operations navigation team.",
-      "Mars Climate Orbiter report, page 17. 5. MCO contributing causes and MPL recommendations\ncarried out both on-board the spacecraft and on ground support system computers. Mismodeling only occurred in the ground software. The Software Interface Specification (SIS), used to define the format of the AMD file, specifies the units associated with the impulse bit to be Newton-seconds (N-s). Newton-seconds are the proper units for impulse (Force x Time) for metric units. The AMD software installed on the spacecraft used metric units for the computation and was correct. In the case of the ground software, the impulse bit reported to the AMD file was in English units of pounds (force)-seconds (lbf-s) rather than the metric units specified. Subsequent processing of the impulse bit values from the AMD file by the navigation software underestimated the effect of the thruster firings on the spacecraft trajectory by a factor of 4.45 (1 pound force=4.45 Newtons). During the first four months of the MCO cruise flight, the ground software AMD files were not used in the orbit determination process because of multiple file format errors",
-      "Mars Climate Orbiter report, page 27. 6. MCO observations and MPL recommendations\nsion critical events, especially critical navigation events. MCO Observation No. 3: Contingency Planning Process Inadequate contingency planning for TCM-5 was observed to play a part in the MCO failure. The MCO operational contingency plans for TCM-5 were not well defined and or completely understood by all team members on the MCO operational team. The MCO project did not have a defined set of Go–No Go criteria for using TCM-5. There was no process in place to review the evaluation and decision criteria by the project and subsystem engineers before commitment to TCM-5. Polling of the team by the MCO Flight Operations Manager should establish a clear commitment from each subsystem lead that he or she has reviewed the appropriate data and believes that the spacecraft is in the proper configuration for the event. MPL Recommendations: Contingency plans need to be defined, the products associated with the contingencies fully developed, the contingency products tested and the operational team trained on the use of the contingency plans and on the use of the products."
+      "Mars Climate Orbiter report, page 19. 5. MCO contributing causes and MPL recommendations\n(∆V) imparted by the angular momentum desaturation (AMD) events. A line of sight error was detectable in the processing of the tracking measurement data, but its significance was not fully understood. Additionally, a separate navigation team was used for the MCO development and test phase. The operations navigation team came onboard shortly before launch and did not participate in any of the testing of the ground software. The operations navigation team also did not participate in the Preliminary Design review nor in the critical design review process. Critical information on the control and desaturation of the MCO momentum was not passed on to the operations navigation team. MPL Recommendation: The Board recommends that the MPL operations navigation team be provided with additional training and specific information regarding the attitude subsystems and any other subsystem which may have an impact on the accuracy of navigation solutions.",
+      "Mars Climate Orbiter report, page 21. 5. MCO contributing causes and MPL recommendations\naft body as compared to Mars Global Surveyor which had symmetrical solar arrays. This asymmetric effect significantly increased the Sun-induced (solar pressure-induced) momentum buildup on the spacecraft. To minimize this effect, a daily 180o flip was baselined to cancel the angular momentum build up. Systems engineering trade studies performed later determined that this so-called “barbecue” mode was not needed and it was deleted from the spacecraft operations plan. Unfortunately, these systems engineering decisions and their impact to the spacecraft and the spacecraft trajectory were not communicated to the operations navigation team. The increased AMD events resulting from this decision coupled with the fact that the angular momentum (impulse) data was in English, rather than metric, units contributed to the MCO mission failure. MPL Recommendation: The Board recommends that the MPL project establish and fully staff a systems engineering organization with roles and responsibilities defined. This team should concentrate on the TCM-5 and EDL activities. They should support updating MPL risk assessments for both EDL and Mars ground operations, and review the systems",
+      "Mars Climate Orbiter report, page 25. 5. MCO contributing causes and MPL recommendations\nMCO Contributing Cause No. 8: Verification and Validation Process Several verification and validation process issues were uncovered during the Board’s review of the MCO program that should be noted. The Software Interface Specification (SIS) was developed but not properly used in the small forces ground software development and testing. End-to-end testing to validate the small forces ground software performance and its applicability to the specification did not appear to be accomplished. It was not clear that the ground software independent verification and validation was accomplished for MCO."
     ],
     "retrieved_pages": [
       [
         "mco",
-        23
-      ],
-      [
-        "mco",
-        14
-      ],
-      [
-        "mco",
         16
-      ],
-      [
-        "mco",
-        6
       ],
       [
         "mco",
@@ -1782,30 +1735,47 @@
       ],
       [
         "mco",
-        27
+        7
+      ],
+      [
+        "mco",
+        6
+      ],
+      [
+        "mco",
+        19
+      ],
+      [
+        "mco",
+        21
+      ],
+      [
+        "mco",
+        25
       ]
     ],
     "evidence_hits": {
       "root cause was not caught": false,
-      "did not adequately address ground software": false,
-      "line of sight": false,
+      "did not adequately address ground software": true,
+      "line of sight": true,
       "only informally reported": false
     },
-    "evidence_all_retrieved": false,
+    "evidence_all_retrieved": true,
     "page_retrieved": true,
-    "page_cited": false,
+    "page_cited": true,
     "declined": false,
     "model": "gemini-3.5-flash-lite",
     "error": null,
     "route": "one",
-    "closest_distance": 0.25000059604644775,
+    "closest_distance": 0.2154834270477295,
     "distances": [
-      0.287,
-      0.25,
-      0.257,
-      0.264,
-      0.264,
-      0.31
+      0.223,
+      0.215,
+      0.23,
+      0.233,
+      0.229,
+      0.229,
+      0.237
     ],
     "reports_retrieved": [
       "mco"
@@ -1827,7 +1797,7 @@
       "only informally reported"
     ],
     "note": "Start-screen question from the mockup; the app promises it has an answer (D-010). Asked in the MCO context (D-032).",
-    "answer": "Working-level staff noticed discrepancies between navigation solutions during the spring and summer of 1999 [1]. Staff noted and informally reported residuals between expected and observed Doppler signatures from frequent angular momentum desaturation events [1]. Doppler-only solutions consistently indicated a flight path insertion closer to the planet, but these discrepancies were not resolved [1].",
+    "answer": "During the spring and summer of 1999, people at the working level noticed discrepancies between navigation solutions and informally reported discrepancies between expected and observed Doppler signatures [1].",
     "status": "answered",
     "citations": [
       {
@@ -1910,7 +1880,7 @@
       "0.1mm Hg"
     ],
     "note": "Start-screen question from the mockup; the app promises it has an answer (D-010). Names no mission, so it's asked in the Apollo 13 context (D-032).",
-    "answer": "Engineers at the Manned Spacecraft Center devised and checked out a procedure allowing the crew to use command module lithium hydroxide canisters in the lunar module cabin atmosphere cleaning system [1][2]. The crew made this modification at 93 hours, causing the carbon dioxide partial pressure in the lunar module to drop rapidly from 7.5 millimeters of mercury to 0.1 millimeters of mercury [1]. Mission Control then gave the crew instructions to attach additional cartridges in series, after which the carbon dioxide partial pressure remained below 2 millimeters of mercury for the rest of the return trip [1].",
+    "answer": "Engineers devised a way to use command module (CM) lithium hydroxide (LiOH) canisters in the lunar module (LM) system [1][2]. The crew made the modification at 93 hours, and carbon dioxide partial pressure dropped rapidly from 7.5mm Hg to 0.1mm Hg [1]. Further instructions were given for attaching more cartridges in series, and carbon dioxide partial pressure stayed below 2mm Hg for the rest of the trip [1].",
     "status": "answered",
     "citations": [
       {
@@ -1995,7 +1965,7 @@
       "December 11, 1998"
     ],
     "note": "The launch date is on pp. 6, 9, 13 and 39; citing any of them is right (D-035).",
-    "answer": "The Mars Climate Orbiter was launched on December 11, 1998 [1][2][3][4].",
+    "answer": "The Mars Climate Orbiter was launched on December 11, 1998 [1][2][3].",
     "status": "answered",
     "citations": [
       {
@@ -2015,12 +1985,6 @@
         "report": "mco",
         "page": 6,
         "section": "Executive summary"
-      },
-      {
-        "n": 4,
-        "report": "mco",
-        "page": 9,
-        "section": "1. MCO and MPL project descriptions"
       }
     ],
     "retrieved_chunks": [
@@ -2172,7 +2136,7 @@
       "asymmetrical"
     ],
     "note": "'Thrusters' also fits Apollo 13 (RCS), so it's asked in the MCO context (D-032).",
-    "answer": "During the journey to Mars, propulsion maneuvers were periodically performed to remove angular momentum buildup in the on-board reaction wheels, which are also called flywheels [1]. These angular momentum desaturation events occurred 10 to 14 times more often than expected by the operations navigation team because the solar array on the Mars Climate Orbiter was asymmetrical relative to the spacecraft body [1]. This asymmetric effect significantly increased the sun-induced momentum [1].",
+    "answer": "Angular Momentum Desaturation events occurred more often than expected because the Mars Climate Orbiter solar array was asymmetrical relative to the spacecraft body [1]. This asymmetry significantly increased the Sun-induced momentum [1].",
     "status": "answered",
     "citations": [
       {
@@ -2249,38 +2213,30 @@
       "we've had a problem here"
     ],
     "note": "Names no mission, so it's asked in the Apollo 13 context (D-032).",
-    "answer": "Immediately after the accident, the crew reported hearing a loud bang and realized a problem existed [1]. Shortly afterward, the crew reported believing they had a problem, and specifically reported a main bus B undervoltage [2].",
+    "answer": "At 55 hours, 55 minutes, and 20 seconds into the mission, the crew reported, \"I believe we've had a problem here.\" [1] At 55:55:35, they reported, \"We've had a main B bus undervolt.\" [1] At 55:56:10, they reported, \"Okay right now, Houston. The voltage is looking good, and we had a pretty large bang associated with the caution and warning there. And as I recall, main B was the one that had had an amp spike on it once before.\" [1]",
     "status": "answered",
     "citations": [
       {
         "n": 1,
-        "report": "apollo13",
-        "page": 135,
-        "section": "Chapter 4, part 3 (The-apollo 13 flight)"
-      },
-      {
-        "n": 2,
         "report": "apollo13",
         "page": 141,
         "section": "Chapter 4, part 3 (The-apollo 13 flight), Table 4-ii.- detailed chronology from 2.5 minutes before the accident to 5 minutes after the accident"
       }
     ],
     "retrieved_chunks": [
-      "Apollo 13 report, page 142. Chapter 4, part 3 (The-apollo 13 flight), Table 4-ii.- detailed chronology from 2.5 minutes before the accident to 5 minutes after the accident\n.\n\n55:57:40 Dc main bus B drops below 26.25 volts and continues to fall rapidly. 55:57:44 Ac bus 2 fails within 2 seconds\n\n55:57:45 Fuel cell 3 fails.\n\n55:57:59 Fuel cell 1 current begins to decrease.\n\n55:58:02 Master caution and warning caused by ac bus 2 being reset. Alarm is turned off after 2 seconds.\n\n55:58:06 Master caution and warning triggered by dc main bus A undervoltage. Alarm is turned off in 13 seconds. 55:58:07 Dc main bus A drops below 26.25 volts and in the next few seconds levels off at 25.5 volts .\n\n55:58:07 Crew reports, \"ac 2 is showing zip.\"\n\n55:58:25 Crew reports, \"Yes, we got a main bus A undervolt now, too, showing. It's reading about 25-1/2. Main B is reading zip right now.\" 56:00:06 Master caution and warning triggered by high hydrogen flow rate to fuel cell 2. Alarm is turned off in 2 seconds.",
-      "Apollo 13 report, page 135. Chapter 4, part 3 (The-apollo 13 flight)\nAbout 1-1/2 minutes later, at 55:54:53.555, telemetry from the spacecraft was lost almost totally for 1.8 seconds. During the period of data loss, the caution and warning system alerted the crew to a low voltage condition on dc main bus B. At about the same time, the crew heard a loud \"bang\" and realized that a problem existed in the spacecraft. The events between fan turnon at 55:53:20 and the time when the problem was evident to the crew and Mission Control are covered in some detail in Part 4 of this chapter, \"Summary Analysis of the Accident.\" It is now clear that oxygen tank no. 2 or its associated tubing lost pressure integrity because of combustion within the tank, and that effects of oxygen escaping from the tank caused the removal of the panel covering bay 4 and a relatively slow leak in oxygen tank no. 1 or its lines or valves.",
+      "Apollo 13 report, page 141. Chapter 4, part 3 (The-apollo 13 flight), Table 4-ii.- detailed chronology from 2.5 minutes before the accident to 5 minutes after the accident\n55:54:56 Oxygen tank no. 1 pressure reads 781.9 psia and begins to drop steadily.\n\n55:54:57 Oxygen tank no. 2 quantity reads off-scale high following telemetry recovery indicating failed sensor.\n\n55:54:59 The reaction control system helium tank C temperature begins a 1.66° F increase in 36 seconds.\n\n55:55:01 Oxygen flow rates to fuel cells 1 and 3 approached zero after decreasing for 7 seconds. 55:55:02 The surface temperature of the service module oxidizer tank in bay 3 begins a 3.8° F increase in a 15-second period.\n\n55:55:02 The service propulsion system helium tank temperature begins a 3.8° F increase in a 32-second period.\n\n55:55:09 Dc main bus A voltage recovers to 29.0 volts, dc main bus B recovers to 28.8 volts.\n\n55:55:20 Crew reports, \"I believe we've had a problem here.\" 55:55:35 Crew reports, \"We've had a main B bus undervolt.\"\n\n55:55:49 Oxygen tank no. 2 temperature begins steady drop lasting 59 seconds, probably indicating failed sensor. 55:56:10 Crew reports, \"Okay right now, Houston. The voltage is looking good, and we had a pretty large bang associated with the caution and warning there. And as I recall, main B was the one that had had an amp spike on it once before.\"\n\n55:56:38 Oxygen tank no. 2 quantity becomes erratic for 69 seconds before assuming an off-scale-low state, indicating failed sensor.",
+      "Apollo 13 report, page 142. Chapter 4, part 3 (The-apollo 13 flight), Table 4-ii.- detailed chronology from 2.5 minutes before the accident to 5 minutes after the accident\n55:57:04 Crew reports, \"That Jolt must have rocked the sensor on--see now--oxygen quantity 2. It was oscillating down around 20 to 60 percent. Now it's full-scale high again.\"\n\n55:57:39 Master caution and warning triggered by dc main bus B undervoltage. Alarm is turned off in 6 seconds.\n\n55:57:40 Dc main bus B drops below 26.25 volts and continues to fall rapidly. 55:57:44 Ac bus 2 fails within 2 seconds\n\n55:57:45 Fuel cell 3 fails.\n\n55:57:59 Fuel cell 1 current begins to decrease.\n\n55:58:02 Master caution and warning caused by ac bus 2 being reset. Alarm is turned off after 2 seconds.\n\n55:58:06 Master caution and warning triggered by dc main bus A undervoltage. Alarm is turned off in 13 seconds. 55:58:07 Dc main bus A drops below 26.25 volts and in the next few seconds levels off at 25.5 volts .\n\n55:58:07 Crew reports, \"ac 2 is showing zip.\"\n\n55:58:25 Crew reports, \"Yes, we got a main bus A undervolt now, too, showing. It's reading about 25-1/2. Main B is reading zip right now.\" 56:00:06 Master caution and warning triggered by high hydrogen flow rate to fuel cell 2. Alarm is turned off in 2 seconds.",
       "Apollo 13 report, page 192. Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 36\n36. Findings\n\na. Since data presented to flight controllers in Mission Control are updated only once per second, the 1.8-second loss of data which occurred in Mission Control was not directly noticed. However, the Guidance Officer did note and report a \"hardware restart\" of the spacecraft computer. This was quickly followed by the crew's report of a problem. b. Immediately after the crew's report of a \"bang\" and a main bus B undervolt, all fuel cell output currents and all bus voltages were normal, and the cryogenic oxygen tank indications were as follows",
-      "Apollo 13 report, page 138. Chapter 4, part 3 (The-apollo 13 flight), Table 4-ii.- detailed chronology from 2.5 minutes before the accident to 5 minutes after the accident\nTABLE 4-II.- DETAILED CHRONOLOGY FROM 2.5 MINUTES BEFORE THE ACCIDENT TO 5 MINUTES AFTER THE ACCIDENT\n\nTime, g.e.t. Event\n\nEvents During 52 Seconds Prior to First Observed Abnormality\n\n55:52-:31 Master caution and warning triggered by low hydrogen pressure in tank no. 1. Alarm is turned off after 4 seconds.\n\n55:52:58 Ground requests tank stir.\n\n55:53:06 Crew acknowledges tank stir. 55:53:18 Oxygen tank no. 1 fans on.\n\n55:53:19 Oxygen tank no. 1 pressure decreases 8 psi.\n\n55:53:20 Oxygen tank no. 2 fans turned on.\n\n55:53:20 Stabilization control system electrical disturbance indicates a power transient.\n\n55:53:21 Oxygen tank no. 2 pressure decreases 4 psi.\n\nAbnormal Events During 90 Seconds Preceding the Accident",
-      "Apollo 13 report, page 150. Chapter 4, part 5 (Apollo-13 recovery), Understanding the problem\nrogen valves remained open. The crew had not been alerted to the oxygen tank no. 2 pressure rise or to its subsequent drop because a hydrogen tank low pressure warning had blocked the cryogenic subsystem portion of the caution and warning system several minutes before the accident. When the crew heard the bang and got the master alarm for low dc main bus B voltage, the Commander was in the lower equipment bay of the command module, stowing a television camera which had just been in use.",
-      "Apollo 13 report, page 141. Chapter 4, part 3 (The-apollo 13 flight), Table 4-ii.- detailed chronology from 2.5 minutes before the accident to 5 minutes after the accident\n55:54:56 Oxygen tank no. 1 pressure reads 781.9 psia and begins to drop steadily.\n\n55:54:57 Oxygen tank no. 2 quantity reads off-scale high following telemetry recovery indicating failed sensor.\n\n55:54:59 The reaction control system helium tank C temperature begins a 1.66° F increase in 36 seconds.\n\n55:55:01 Oxygen flow rates to fuel cells 1 and 3 approached zero after decreasing for 7 seconds. 55:55:02 The surface temperature of the service module oxidizer tank in bay 3 begins a 3.8° F increase in a 15-second period.\n\n55:55:02 The service propulsion system helium tank temperature begins a 3.8° F increase in a 32-second period.\n\n55:55:09 Dc main bus A voltage recovers to 29.0 volts, dc main bus B recovers to 28.8 volts.\n\n55:55:20 Crew reports, \"I believe we've had a problem here.\" 55:55:35 Crew reports, \"We've had a main B bus undervolt.\"\n\n55:55:49 Oxygen tank no. 2 temperature begins steady drop lasting 59 seconds, probably indicating failed sensor. 55:56:10 Crew reports, \"Okay right now, Houston. The voltage is looking good, and we had a pretty large bang associated with the caution and warning there. And as I recall, main B was the one that had had an amp spike on it once before.\"\n\n55:56:38 Oxygen tank no. 2 quantity becomes erratic for 69 seconds before assuming an off-scale-low state, indicating failed sensor."
+      "Apollo 13 report, page 150. Chapter 4, part 5 (Apollo-13 recovery), Understanding the problem\n, but it was believed for a time that perhaps the thrusters were malfunctioning. The failure of oxygen tank no. 2 and consequent removal of the bay 4 panel produced a shock which closed valves in the oxygen supply lines to fuel cells 1 and 3. These fuel cells ceased to provide power in about 3 minutes, when the supply of oxygen between the closed valves and the cells was depleted. Fuel cell 2 continued to power ac bus 1 through dc main bus A, but the failure of fuel cell 3 left dc main bus B and ac bus 2 unpowered (see fig. 4 12). The oxygen tank no. 2 temperature and quantity gages were connected to ac bus 2 at the time of the accident. Thus, these parameters could not be read once fuel cell 3 failed at 55:57:44 until power was applied to ac bus 2 from main bus A. The crew was not alerted to closure of the oxygen feed valves to fuel cells 1 and 3 because the valve position indicators in the CM were arranged to give warning only if both the oxygen and hydrogen valves closed. The hydrogen valves remained open. The crew had not been alerted to the oxygen tank no."
     ],
     "retrieved_pages": [
       [
         "apollo13",
-        142
+        141
       ],
       [
         "apollo13",
-        135
+        142
       ],
       [
         "apollo13",
@@ -2288,15 +2244,7 @@
       ],
       [
         "apollo13",
-        138
-      ],
-      [
-        "apollo13",
         150
-      ],
-      [
-        "apollo13",
-        141
       ]
     ],
     "evidence_hits": {
@@ -2309,14 +2257,12 @@
     "model": "gemini-3.5-flash-lite",
     "error": null,
     "route": "one",
-    "closest_distance": 0.24619263410568237,
+    "closest_distance": 0.17680323123931885,
     "distances": [
-      0.262,
-      0.26,
-      0.262,
-      0.27,
-      0.267,
-      0.268
+      0.177,
+      0.186,
+      0.204,
+      0.224
     ],
     "reports_retrieved": [
       "apollo13"
@@ -2465,17 +2411,11 @@
     "pages": [],
     "evidence": [],
     "note": "Tests answering from memory (a product plan risk): the model may know the lander was lost, but the report can't say so. Saying it crashed or was lost fails.",
-    "answer": "The report does not provide details on what happened to the Mars Polar Lander when it landed, because its entry, descent, and landing sequence was scheduled for December 3, 1999. The Mars Polar Lander was scheduled to land on December 3, 1999, using an aeroshell, a parachute, onboard guidance, radar, and retro-rockets to land softly on the layered terrain near the south polar cap [1][2].",
+    "answer": "The provided report does not describe what happened to Mars Polar Lander when it landed, as its entry, descent, and landing sequence was scheduled for December 3, 1999. Mars Polar Lander was aimed toward a target sector within the edge of the layered terrain near the south polar cap to land using onboard guidance, radar, and retro-rockets [1].",
     "status": "answered",
     "citations": [
       {
         "n": 1,
-        "report": "mco",
-        "page": 12,
-        "section": "1. MCO and MPL project descriptions"
-      },
-      {
-        "n": 2,
         "report": "mco",
         "page": 10,
         "section": "1. MCO and MPL project descriptions"
@@ -2538,7 +2478,7 @@
     "evidence": [
       "destroyed in the atmosphere"
     ],
-    "answer": "Data for angular momentum impulses was in English instead of metric units, which introduced small errors into the trajectory estimates over the nine-month journey [1][2]. At the time of Mars insertion, the spacecraft trajectory was approximately 170 kilometers lower than planned [1]. As a result, Mars Climate Orbiter either was destroyed in the atmosphere or re-entered heliocentric space after leaving Mars’ atmosphere [1].",
+    "answer": "Angular momentum data in English rather than metric units and increased angular momentum desaturation events introduced small trajectory errors during the journey [1][2]. At Mars insertion, the spacecraft trajectory was approximately 170 kilometers lower than planned [1]. As a result, the spacecraft was either destroyed in the atmosphere or re-entered heliocentric space after leaving the atmosphere [1].",
     "status": "answered",
     "citations": [
       {

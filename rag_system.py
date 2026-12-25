@@ -17,15 +17,14 @@ from config import (
     CHUNK_OVERLAP,
     COLLECTION_NAME,
     EMBEDDING_MODEL,
-    FALLBACK_MODEL,
     GENERATION_MODEL,
     KEYWORD_WEIGHT,
     MAX_DISTANCE,
     NEIGHBOUR_CHUNKS,
     OVERVIEW_QUERY,
-    PRIMARY_COOLDOWN_SECONDS,
     REPORTS,
     SUMMARY_K_PER_REPORT,
+    TEST_MODEL,
     TOP_K,
     TOP_K_PER_REPORT,
 )
@@ -40,12 +39,14 @@ SYSTEM_PROMPT = """You answer questions about two space mission failures, Apollo
 How to answer
 - Use only what the excerpts say. Don't add facts from your own knowledge, even if you know the story.
 - Write the answer as a list of sentences. For each sentence that states a fact, list in "excerpts" the numbers of the excerpts that support it. Every fact needs at least one. Don't put excerpt numbers in the sentence text.
-- Give the specific numbers, dates and outcomes in the excerpts that answer the question. When the question is about how a problem was handled, say what was done, when, and what it achieved; if the excerpts give a measurement before and after, give both values.
-- Write 1 to 4 short sentences in plain words, for a curious reader who isn't an engineer. Spell out an abbreviation the first time you use it, for example "lunar module (LM)".
+- Give the specific numbers, dates and outcomes in the excerpts that answer the question. When the question is about how a problem was handled, say what was done, when, and what it achieved; if the excerpts give a measurement before and after, give both values. When the question asks why or how something happened and the excerpts give several reasons, cover the main ones, from different excerpts, rather than stopping at the first.
+- Write 1 to 4 short sentences in plain words, for a curious reader who isn't an engineer. Spell out an abbreviation the first time you use it, for example "lunar module (LM)". Say what a technical word means in a few words, for example "periapsis (the lowest point of the orbit)".
 - Don't name NASA as the source or write "according to NASA". The citations show which report each fact comes from.
 - Write about the reports, not the excerpts: say "the report", never "the excerpts" or "the provided text". An excerpt may start or stop mid-list; don't count the items of a list you can't see whole, and don't say that text is cut off.
 - For a question about both missions (what they share, how they differ), make the comparison yourself: say what each report says, with citations, then the similarity or difference it shows. Compare like with like: what caused each failure, and why it wasn't caught in time, such as a check, test or safeguard that didn't work. Name the specific thing in each mission, not just "mistakes", and call each mission by its name. Keep each report's findings and wording to that report: never describe one mission in words that only the other mission's report uses. Neither report mentions the other mission, so don't decline just because no excerpt makes the comparison. Decline only if the excerpts say nothing relevant about one of the missions.
 - Only say one thing caused another if an excerpt says so. Don't link separate events from different excerpts into a sequence or a cause that the excerpts don't state. If an excerpt gives the board's conclusion about a cause, use that conclusion.
+- When asked what someone said, quote the words exactly. Say who spoke or acted only as the excerpt does: if it says "the crew", don't name a person or a role.
+- Be exactly as sure as the report is. If it says "most probably", "could have" or "did not appear to", say so too; don't turn it into a plain fact.
 
 When a question can't be answered as asked
 - If the question assumes something the excerpts contradict or don't support (for example, that a person caused the failure when the report gives another cause), set status "answered": say briefly that the report doesn't say that, then give what it does say, with citations. The sentence saying what the report doesn't say needs no excerpt numbers.
@@ -85,7 +86,7 @@ REFUSAL_MESSAGE = "I can only answer questions about the Apollo 13 and Mars Clim
 ERROR_MESSAGE = "Sorry, something went wrong while writing the answer. Please try again."
 
 MAX_RETRIES = 5
-# A request that takes longer is abandoned and retried (or falls back to the second model).
+# A request that takes longer is abandoned and retried.
 REQUEST_TIMEOUT_SECONDS = 60
 RETRYABLE_CODES = {429, 500, 503, 504}
 
@@ -171,11 +172,13 @@ def embed_texts(texts, task_type):
     return [e.values for e in result.embeddings]
 
 
-def answer_query(collection, query, trace=None, mission=None):
+def answer_query(collection, query, trace=None, mission=None, search_text=None):
     """Answer a question from the reports.
 
     `mission` ("mco" or "apollo13") limits search to one report when the app knows the
-    context, such as a mission card or a follow-up. Returns a dict:
+    context, such as a mission card or a follow-up. `search_text` is searched for in place of the
+    question, for a question the app offers whose own words miss the evidence (D-047); the answer
+    model still gets the question itself. Returns a dict:
       answer     text shown to the reader, with citation markers [1], [2] ... in order
       status     answered | not_in_reports | refused | weak_evidence | uncited | error
       declined   True unless status is "answered"
@@ -186,11 +189,11 @@ def answer_query(collection, query, trace=None, mission=None):
     If `trace` is a list, one dict per step is appended to it, for "How this answer was found".
     """
     started = time.perf_counter()
-    query_embedding = embed_texts([query], task_type="RETRIEVAL_QUERY")[0]
+    query_embedding = embed_texts([search_text or query], task_type="RETRIEVAL_QUERY")[0]
     _trace(trace, "embed", started, model=EMBEDDING_MODEL, dimensions=len(query_embedding))
 
     started = time.perf_counter()
-    found = retrieve(collection, query, query_embedding, mission=mission)
+    found = retrieve(collection, search_text or query, query_embedding, mission=mission)
     hits = found["hits"]
     _trace(trace, "retrieve", started, index_size=collection.count(), top_k=len(hits), **found)
 
@@ -210,7 +213,7 @@ def answer_query(collection, query, trace=None, mission=None):
         + f":\n{chunk_body(h['text'])}"
         for n, h in enumerate(hits, 1)
     )
-    note = "\nThis question is about both missions; the excerpts come from both reports.\n" if found["route"] == "both" else ""
+    note = _both_missions_note(hits) if found["route"] == "both" else ""
     contents = f"{excerpts}\n{note}\nQuestion: {query}"
 
     started = time.perf_counter()
@@ -221,7 +224,7 @@ def answer_query(collection, query, trace=None, mission=None):
         status, text = reply["status"], join_sentences(reply.get("sentences") or [])
     except (ValueError, KeyError, TypeError, AttributeError):
         logging.warning("Answer model returned something that isn't the expected JSON: %r", raw[:300])
-        _trace(trace, "generate", started, model=model, fallback=model != GENERATION_MODEL, status="error")
+        _trace(trace, "generate", started, model=model, status="error")
         return {**result, "answer": ERROR_MESSAGE, "status": "error"}
 
     if status == "refused":
@@ -237,9 +240,25 @@ def answer_query(collection, query, trace=None, mission=None):
             result.update(answer=text, status="answered", declined=False, citations=citations)
         if dropped:
             logging.warning("Dropped citation markers that point to no excerpt: %s", dropped)
-    _trace(trace, "generate", started, model=model, fallback=model != GENERATION_MODEL, status=result["status"],
+    _trace(trace, "generate", started, model=model, status=result["status"],
            citations=len(result["citations"]))
     return result
+
+
+def _both_missions_note(hits):
+    """Instructions placed next to a question about both missions, naming each report's excerpts.
+
+    The general rule in SYSTEM_PROMPT wasn't always kept: the Apollo 13 board's "unusual combination
+    of mistakes" was given as the Mars Climate Orbiter report's finding (D-047).
+    """
+    lines = ["", "This question is about both missions."]
+    for r in REPORTS:
+        numbers = ", ".join(str(n) for n, h in enumerate(hits, 1) if h["report"] == r["id"])
+        lines.append(f"- {r['mission']}: excerpts {numbers}. Describe this mission from these excerpts only, in their terms.")
+    lines.append("For each mission, name what went wrong and the check, test or safeguard that didn't catch it. "
+                 "Then say what that shows they share or how they differ. Never use a phrase from one mission's excerpts "
+                 "to describe the other mission.")
+    return "\n".join(lines) + "\n"
 
 
 MARKER = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
@@ -445,15 +464,11 @@ def _trace(trace, step, started, **details):
         trace.append({"step": step, "seconds": round(time.perf_counter() - started, 2), **details})
 
 
-_primary_exhausted_at = None
-# The app always may fall back. The eval sets this to False (run_eval.py --main-only) so a test
-# run is graded on one model, and stops at the quota instead of mixing in fallback answers (D-040).
-ALLOW_FALLBACK = True
-# The eval's --fallback-only sets this to False: answer with FALLBACK_MODEL and spend no main-model quota (D-042).
-USE_PRIMARY = True
-PRIMARY_ATTEMPTS_WITH_FALLBACK = 1
-PRIMARY_ATTEMPTS_ALONE = 2
-PRIMARY_RETRY_WAIT_SECONDS = 60
+# The model that writes the answers. run_eval.py --test-model sets it to TEST_MODEL (D-048).
+answer_model = GENERATION_MODEL
+# The test model allows 20 requests a day and failed tries count, so it gets two, a minute apart (D-041).
+TEST_MODEL_ATTEMPTS = 2
+TEST_MODEL_RETRY_WAIT_SECONDS = 60
 
 
 def _is_overload(exc):
@@ -462,54 +477,21 @@ def _is_overload(exc):
 
 
 def _generate(contents):
-    """Answer with GENERATION_MODEL, falling back to FALLBACK_MODEL when its daily quota is
-    used up, or when it's overloaded (503, 504 or timeout) on its one try (D-041).
-
-    Returns (text, model_used). Raises the fallback's error if both fail.
-    """
-    global _primary_exhausted_at
+    """Write an answer with `answer_model`. Returns (text, model). There's no second model to fall
+    back on: readers only get answers from the model that was graded (D-048)."""
     config = types.GenerateContentConfig(
         system_instruction=SYSTEM_PROMPT,
         temperature=0.2,
         response_mime_type="application/json",
         response_schema=ANSWER_SCHEMA,
     )
-    primary_cooling = (
-        _primary_exhausted_at is not None
-        and time.time() - _primary_exhausted_at < PRIMARY_COOLDOWN_SECONDS
+    retries = {}
+    if answer_model == TEST_MODEL:
+        retries = {"attempts": TEST_MODEL_ATTEMPTS, "first_delay": TEST_MODEL_RETRY_WAIT_SECONDS}
+    response = _call_with_retry(
+        get_client().models.generate_content, model=answer_model, contents=contents, config=config, **retries,
     )
-    if not ALLOW_FALLBACK:
-        models = [GENERATION_MODEL]
-    else:
-        models = [FALLBACK_MODEL] if primary_cooling or not USE_PRIMARY else [GENERATION_MODEL, FALLBACK_MODEL]
-    for model in models:
-        can_fall_back = model != models[-1]
-        # The main model's free tier is 20 requests a day and failed attempts count, so it gets
-        # one try when the fallback can take over, and two, a minute apart, when it can't (D-041).
-        if model != GENERATION_MODEL:
-            attempts, first_delay = MAX_RETRIES, 2
-        elif can_fall_back:
-            attempts, first_delay = PRIMARY_ATTEMPTS_WITH_FALLBACK, 2
-        else:
-            attempts, first_delay = PRIMARY_ATTEMPTS_ALONE, PRIMARY_RETRY_WAIT_SECONDS
-        try:
-            response = _call_with_retry(
-                get_client().models.generate_content, model=model, contents=contents, config=config,
-                attempts=attempts, first_delay=first_delay,
-            )
-            return response.text, model
-        except (errors.APIError, httpx.TimeoutException) as e:
-            if model == GENERATION_MODEL and is_daily_quota_error(e):
-                _primary_exhausted_at = time.time()
-                if not can_fall_back:
-                    raise
-                print(f"{GENERATION_MODEL} daily quota used up; falling back to {FALLBACK_MODEL}.")
-                continue
-            if model == GENERATION_MODEL and _is_overload(e) and can_fall_back:
-                # Overload is usually short, so no cooldown: the next question tries the primary again.
-                print(f"{GENERATION_MODEL} overloaded; falling back to {FALLBACK_MODEL} for this answer.")
-                continue
-            raise
+    return response.text, answer_model
 
 
 def main():

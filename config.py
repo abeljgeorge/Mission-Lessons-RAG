@@ -7,12 +7,11 @@ DATA_DIR = os.path.join(ROOT, "data")
 
 APP_NAME = "Mission Lessons Assistant"
 
-# Gemini models. Quotas are per model, so the fallback has its own.
+# Gemini models. The app answers with GENERATION_MODEL only. TEST_MODEL is for test runs
+# (run_eval.py --test-model): it was overloaded in every try from 23 to 25 December 2026 (D-048).
 EMBEDDING_MODEL = "gemini-embedding-001"
-GENERATION_MODEL = "gemini-3.8-flash"
-FALLBACK_MODEL = "gemini-3.5-flash-lite"
-# After the primary hits its daily quota, skip it for this long before trying it again.
-PRIMARY_COOLDOWN_SECONDS = 3600
+GENERATION_MODEL = "gemini-3.5-flash-lite"
+TEST_MODEL = "gemini-3.8-flash"
 
 # Index
 CHROMA_PATH = os.path.join(ROOT, "chroma_db")

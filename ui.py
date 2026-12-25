@@ -241,7 +241,6 @@ def show_workflow(trace):
             st.markdown(f"**3. Check the evidence**: closest distance {distance} (limit {c['max_distance']}), {verdict}")
         if "generate" in steps:
             g = steps["generate"]
-            note = " (the backup model: the main one is busy or out of quota)" if g["fallback"] else ""
-            st.markdown(f"**4. Write the answer from those passages only**: `{g['model']}`{note}, {g['seconds']}s, "
+            st.markdown(f"**4. Write the answer from those passages only**: `{g['model']}`, {g['seconds']}s, "
                         f"{g.get('citations', 0)} source(s) cited")
         st.caption(f"Total: {total:.1f}s")

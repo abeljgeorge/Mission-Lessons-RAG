@@ -76,11 +76,11 @@ def offered_vectors():
     return embed_texts([q.text for q in questions.ALL], task_type="RETRIEVAL_QUERY")
 
 
-def answer(text, mission=None):
+def answer(text, mission=None, search_text=None):
     """Run one question. Returns what the answer view shows."""
     trace, result = [], {}
     try:
-        result = answer_query(collection, text, trace=trace, mission=mission)
+        result = answer_query(collection, text, trace=trace, mission=mission, search_text=search_text)
         content = result["answer"]
     except Exception as e:
         logging.exception("answer_query failed")
@@ -99,9 +99,16 @@ def answer(text, mission=None):
 
 
 def ask(text, mission=None):
-    """Show a question's page and redraw; the answer is written there."""
+    """Show a question's page and redraw; the answer is written there.
+
+    A typed question that matches one the app offers is treated as that one.
+    """
+    offered = questions.find(text)
+    if offered:
+        text, mission = offered.text, offered.mission
     st.session_state.asked.add(text)
-    st.session_state.current = {"question": text, "mission": mission, "answer": None}
+    st.session_state.current = {"question": text, "mission": mission, "answer": None,
+                                "search": offered.search if offered else None}
     st.rerun()
 
 
@@ -123,7 +130,7 @@ if current is None:
     picked = ui.start_screen(st.session_state.asked)
 elif current["answer"] is None:
     ui.waiting_view(current["question"])
-    current["answer"] = answer(current["question"], current["mission"])
+    current["answer"] = answer(current["question"], current["mission"], current["search"])
     st.rerun()
 else:
     picked = ui.answer_view(current["question"], current["answer"], st.session_state.asked)
