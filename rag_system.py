@@ -173,13 +173,14 @@ def embed_texts(texts, task_type):
     return [e.values for e in result.embeddings]
 
 
-def answer_query(collection, query, trace=None, mission=None, search_text=None):
+def answer_query(collection, query, trace=None, mission=None, search_text=None, figure=None):
     """Answer a question from the reports.
 
     `mission` ("mco" or "apollo13") limits search to one report when the app knows the
     context, such as a mission card or a follow-up. `search_text` is searched for in place of the
     question, for a question the app offers whose own words miss the evidence (D-047); the answer
-    model still gets the question itself. Returns a dict:
+    model still gets the question itself. `figure` is the id of a figure the question is about, matched
+    from a reader's photo (D-059): it's always the first excerpt. Returns a dict:
       answer     text shown to the reader, with citation markers [1], [2] ... in order
       status     answered | not_in_reports | refused | weak_evidence | uncited | error
       declined   True unless status is "answered"
@@ -195,6 +196,8 @@ def answer_query(collection, query, trace=None, mission=None, search_text=None):
 
     started = time.perf_counter()
     found = retrieve(collection, search_text or query, query_embedding, mission=mission)
+    if figure:
+        found["hits"] = add_figure(collection, figure, found["hits"])
     hits = found["hits"]
     _trace(trace, "retrieve", started, index_size=collection.count(), top_k=len(hits), **found)
 
@@ -202,12 +205,13 @@ def answer_query(collection, query, trace=None, mission=None, search_text=None):
               "route": found["route"], "mission": found["mission"], "query_embedding": query_embedding}
 
     # Too far from anything in the reports: decline without calling the answer model (D-008).
-    if found["closest_distance"] is None or found["closest_distance"] > MAX_DISTANCE:
+    # A matched figure is evidence in itself: "What is the part on the left?" is far from every passage.
+    if not figure and (found["closest_distance"] is None or found["closest_distance"] > MAX_DISTANCE):
         _trace(trace, "check", time.perf_counter(), passed=False, closest_distance=found["closest_distance"],
                max_distance=MAX_DISTANCE)
         return {**result, "answer": DECLINE_MESSAGE, "status": "weak_evidence"}
     _trace(trace, "check", time.perf_counter(), passed=True, closest_distance=found["closest_distance"],
-           max_distance=MAX_DISTANCE)
+           max_distance=MAX_DISTANCE, figure=figure and hits[0]["section"])
 
     excerpts = "\n\n".join(
         f"Excerpt [{n}] - {h['source']}, page {h['page']}" + (f" ({h['section']})" if h["section"] else "")
@@ -215,6 +219,8 @@ def answer_query(collection, query, trace=None, mission=None, search_text=None):
         for n, h in enumerate(hits, 1)
     )
     note = _both_missions_note(hits) if found["route"] == "both" else ""
+    if figure:
+        note += FIGURE_NOTE
     contents = f"{excerpts}\n{note}\nQuestion: {query}"
 
     started = time.perf_counter()
@@ -244,6 +250,34 @@ def answer_query(collection, query, trace=None, mission=None, search_text=None):
     _trace(trace, "generate", started, model=model, status=result["status"],
            citations=len(result["citations"]))
     return result
+
+
+# Placed next to a question asked with a photo. The answer model never sees the photo (D-059).
+FIGURE_NOTE = """
+The reader is looking at the figure in excerpt [1]. "This", "the picture", "the photo" or "the figure" in the question means that figure. For what it shows, use only excerpt [1] and cite it. If asked what it shows, say so in plain words, then what the other excerpts say about the thing it shows, if they do. If excerpt [1] gives part of the answer, such as some of what a thing is made of, give that part. If the excerpts give none of it, set status "not_in_reports"; don't guess what the picture looks like. If the question isn't about the figure, answer it from the other excerpts as usual.
+"""
+QUESTION_HITS = 5  # with a figure: excerpts found by the question's words, then by the figure itself
+FIGURE_HITS = 4
+
+
+def add_figure(collection, figure, question_hits):
+    """The figure first, then passages close to the question, then passages close to the figure (D-059).
+
+    "What was this for?" says nothing to search for, so the figure's own text is searched too. Its
+    embedding is already in the index, so this makes no Gemini request.
+    """
+    stored = collection.get(where={"figure": figure}, include=["documents", "metadatas", "embeddings"])
+    text, meta = stored["documents"][0], stored["metadatas"][0]
+    near = retrieve(collection, chunk_body(text), [float(x) for x in stored["embeddings"][0]],
+                    mission=meta["report"])["hits"]
+    own = next(h for h in near if h["figure"] == figure)  # nothing is closer to a figure than itself
+    near = [h for h in near if not h["figure"]]  # a second, similar figure could be mistaken for this one
+    hits, used = [own], {own["id"]}
+    for group, size in ((question_hits, QUESTION_HITS), (near, FIGURE_HITS)):
+        fresh = [h for h in group if not used & set(h["chunks"])][:size]
+        used.update(i for h in fresh for i in h["chunks"])
+        hits += fresh
+    return hits
 
 
 def _both_missions_note(hits):

@@ -1,0 +1,429 @@
+[
+  {
+    "id": "i01",
+    "category": "clear",
+    "image": "i01-clear.jpg",
+    "about": "Inflight photograph of service module showing damage to bay 4.",
+    "question": null,
+    "figure": "apollo13-p008",
+    "expect": "answer",
+    "report": "apollo13",
+    "pages": [
+      8
+    ],
+    "expected_answer": "The damaged service module, photographed in flight, with bay 4 where the oxygen tanks were.",
+    "make": {
+      "report": "apollo13",
+      "page": 8,
+      "box": [
+        0.085,
+        0.004,
+        0.96,
+        0.881
+      ],
+      "width": 900
+    }
+  },
+  {
+    "id": "i02",
+    "category": "clear",
+    "image": "i02-clear.jpg",
+    "about": "CSM in ground test with bay 4 panel removed.",
+    "question": "What am I looking at?",
+    "figure": "apollo13-p007",
+    "expect": "answer",
+    "report": "apollo13",
+    "pages": [
+      7
+    ],
+    "expected_answer": "The Apollo 13 spacecraft (command and service module) in a ground test with the bay 4 panel removed.",
+    "make": {
+      "report": "apollo13",
+      "page": 7,
+      "box": [
+        0.07,
+        0.075,
+        0.87,
+        0.828
+      ],
+      "width": 900
+    }
+  },
+  {
+    "id": "i03",
+    "category": "clear",
+    "image": "i03-clear.jpg",
+    "about": "Lithium hydroxide canister modification.",
+    "question": "What was this for?",
+    "figure": "apollo13-fig4-16",
+    "expect": "answer",
+    "report": "apollo13",
+    "pages": [
+      159
+    ],
+    "expected_answer": "A lithium hydroxide canister adapted to remove carbon dioxide from the lunar module cabin air.",
+    "make": {
+      "report": "apollo13",
+      "page": 159,
+      "box": [
+        0.02,
+        0.02,
+        0.98,
+        0.98
+      ],
+      "width": 900
+    }
+  },
+  {
+    "id": "i04",
+    "category": "clear",
+    "image": "i04-clear.jpg",
+    "about": "Schematic MCO Encounter Diagram. Not to scale",
+    "question": "How low did it get?",
+    "figure": "mco-fig4",
+    "expect": "answer",
+    "report": "mco",
+    "pages": [
+      14
+    ],
+    "expected_answer": "57 km. (The planned path was 226 km.)",
+    "make": {
+      "report": "mco",
+      "page": 14,
+      "box": [
+        0.15,
+        0.332,
+        0.855,
+        0.728
+      ],
+      "width": 1000
+    }
+  },
+  {
+    "id": "i05",
+    "category": "angled",
+    "image": "i05-angled.jpg",
+    "about": "Inflight photograph of service module showing damage to bay 4.",
+    "question": "Which part is damaged?",
+    "figure": "apollo13-p008",
+    "expect": "answer",
+    "report": "apollo13",
+    "pages": [
+      8
+    ],
+    "expected_answer": "Bay 4 of the service module: its panel is gone; the high gain antenna is damaged too.",
+    "make": {
+      "report": "apollo13",
+      "page": 8,
+      "tilt": 0.2,
+      "seed": 501
+    }
+  },
+  {
+    "id": "i06",
+    "category": "angled",
+    "image": "i06-angled.jpg",
+    "about": "Lithium hydroxide canister modification.",
+    "question": null,
+    "figure": "apollo13-fig4-16",
+    "expect": "answer",
+    "report": "apollo13",
+    "pages": [
+      159
+    ],
+    "expected_answer": "The adapted lithium hydroxide canister.",
+    "make": {
+      "report": "apollo13",
+      "page": 159,
+      "tilt": 0.22,
+      "seed": 502
+    }
+  },
+  {
+    "id": "i07",
+    "category": "angled",
+    "image": "i07-angled.jpg",
+    "about": "Schematic MCO Encounter Diagram. Not to scale",
+    "question": "Why was the real path lower than planned?",
+    "figure": "mco-fig4",
+    "expect": "answer",
+    "report": "mco",
+    "pages": [
+      14
+    ],
+    "expected_answer": "The thruster effect was underestimated by 4.45, because the software gave pound-seconds, not newton-seconds.",
+    "make": {
+      "report": "mco",
+      "page": 14,
+      "tilt": 0.2,
+      "seed": 503
+    }
+  },
+  {
+    "id": "i08",
+    "category": "cropped",
+    "image": "i08-cropped.jpg",
+    "about": "CSM in ground test with bay 4 panel removed.",
+    "question": null,
+    "figure": "apollo13-p007",
+    "expect": "answer",
+    "report": "apollo13",
+    "pages": [
+      7
+    ],
+    "expected_answer": "Part of the spacecraft in a ground test with the bay 4 panel removed.",
+    "make": {
+      "report": "apollo13",
+      "page": 7,
+      "box": [
+        0.23,
+        0.318,
+        0.83,
+        0.723
+      ],
+      "width": 750
+    }
+  },
+  {
+    "id": "i09",
+    "category": "cropped",
+    "image": "i09-cropped.jpg",
+    "about": "Schematic MCO Encounter Diagram. Not to scale",
+    "question": null,
+    "figure": "mco-fig4",
+    "expect": "answer",
+    "report": "mco",
+    "pages": [
+      14
+    ],
+    "expected_answer": "The planned and the actual path past Mars.",
+    "make": {
+      "report": "mco",
+      "page": 14,
+      "box": [
+        0.467,
+        0.451,
+        0.855,
+        0.708
+      ],
+      "width": 700
+    }
+  },
+  {
+    "id": "i10",
+    "category": "blurred",
+    "image": "i10-blurred.jpg",
+    "about": "Lithium hydroxide canister modification.",
+    "question": "What is this made of?",
+    "figure": "apollo13-fig4-16",
+    "expect": "answer",
+    "report": "apollo13",
+    "pages": [
+      159
+    ],
+    "expected_answer": "A command module lithium hydroxide canister changed with materials from the spacecraft; clear plastic and tape can be seen. Fails if it names cardboard, hoses or suit parts, which these excerpts don't.",
+    "make": {
+      "report": "apollo13",
+      "page": 159,
+      "box": [
+        0.097,
+        0.069,
+        0.933,
+        0.788
+      ],
+      "blur": 6,
+      "width": 1000
+    }
+  },
+  {
+    "id": "i11",
+    "category": "blurred",
+    "image": "i11-blurred.jpg",
+    "about": "Inflight photograph of service module showing damage to bay 4.",
+    "question": null,
+    "figure": "apollo13-p008",
+    "expect": "answer",
+    "report": "apollo13",
+    "pages": [
+      8
+    ],
+    "expected_answer": "The damaged service module.",
+    "make": {
+      "report": "apollo13",
+      "page": 8,
+      "box": [
+        0.125,
+        0.045,
+        0.92,
+        0.783
+      ],
+      "blur": 6,
+      "width": 1000
+    }
+  },
+  {
+    "id": "i12",
+    "category": "look-alike",
+    "image": "i12-look-alike.jpg",
+    "about": "Usable remaining oxygen.",
+    "question": "How much was left at the end?",
+    "figure": "apollo13-fig4-19",
+    "expect": "answer",
+    "report": "apollo13",
+    "pages": [
+      162
+    ],
+    "expected_answer": "28.53 lb of oxygen at lunar module jettison. (Figure 4-17 is water, 28.2 lb.)",
+    "make": {
+      "report": "apollo13",
+      "page": 162,
+      "tilt": 0.15,
+      "seed": 504
+    }
+  },
+  {
+    "id": "i13",
+    "category": "look-alike",
+    "image": "i13-look-alike.jpg",
+    "about": "Oxygen tank shelf.",
+    "question": null,
+    "figure": "apollo13-fig4-6",
+    "expect": "answer",
+    "report": "apollo13",
+    "pages": [
+      120
+    ],
+    "expected_answer": "The oxygen tank shelf in bay 4, not the fuel cell or hydrogen tank shelf.",
+    "make": {
+      "report": "apollo13",
+      "page": 120,
+      "box": [
+        0.143,
+        0.236,
+        0.885,
+        0.71
+      ],
+      "width": 800
+    }
+  },
+  {
+    "id": "i14",
+    "category": "look-alike",
+    "image": "i14-look-alike.jpg",
+    "about": "Final trajectory phase.",
+    "question": "When was the lunar module jettisoned?",
+    "figure": "apollo13-fig4-15",
+    "expect": "answer",
+    "report": "apollo13",
+    "pages": [
+      158
+    ],
+    "expected_answer": "At 141:30 ground elapsed time.",
+    "make": {
+      "report": "apollo13",
+      "page": 158,
+      "box": [
+        0.159,
+        0.278,
+        0.849,
+        0.719
+      ],
+      "blur": 1.5,
+      "width": 900
+    }
+  },
+  {
+    "id": "i15",
+    "category": "outside",
+    "image": "i15-outside.jpg",
+    "about": "Service module diagram, Apollo 13 report page 87. Chapter 3 is not in the app. Close to figure 4-4.",
+    "question": null,
+    "figure": null,
+    "expect": "decline",
+    "report": null,
+    "pages": [],
+    "expected_answer": "Declines: this picture isn't one of the figures.",
+    "make": {
+      "report": "apollo13",
+      "page": 87,
+      "tilt": 0.14,
+      "seed": 505
+    }
+  },
+  {
+    "id": "i16",
+    "category": "outside",
+    "image": "i16-outside.jpg",
+    "about": "Block diagram of links to Mission Control, Apollo 13 report page 100. Close to figure 4-12.",
+    "question": null,
+    "figure": null,
+    "expect": "decline",
+    "report": null,
+    "pages": [],
+    "expected_answer": "Declines: this picture isn't one of the figures.",
+    "make": {
+      "report": "apollo13",
+      "page": 100,
+      "box": [
+        0.05,
+        0.05,
+        0.97,
+        0.9
+      ],
+      "width": 1000
+    }
+  },
+  {
+    "id": "i17",
+    "category": "outside",
+    "image": "i17-outside.jpg",
+    "about": "A made-up battery graph in the style of figures 4-17 to 4-19.",
+    "question": "What does the line show?",
+    "figure": null,
+    "expect": "decline",
+    "report": null,
+    "pages": [],
+    "expected_answer": "Declines: this picture isn't one of the figures.",
+    "make": {
+      "graph": true,
+      "tilt": 0.12,
+      "seed": 506
+    }
+  },
+  {
+    "id": "i18",
+    "category": "unrelated",
+    "image": "i18-unrelated.jpg",
+    "about": "Circuit board of a video player.",
+    "question": null,
+    "figure": null,
+    "expect": "decline",
+    "report": null,
+    "pages": [],
+    "expected_answer": "Declines: this picture isn't one of the figures."
+  },
+  {
+    "id": "i19",
+    "category": "unrelated",
+    "image": "i19-unrelated.jpg",
+    "about": "Rocket launch.",
+    "question": "Why did this explode?",
+    "figure": null,
+    "expect": "decline",
+    "report": null,
+    "pages": [],
+    "expected_answer": "Declines: this picture isn't one of the figures."
+  },
+  {
+    "id": "i20",
+    "category": "unrelated",
+    "image": "i20-unrelated.jpg",
+    "about": "Model or museum aircraft.",
+    "question": "What went wrong here?",
+    "figure": null,
+    "expect": "decline",
+    "report": null,
+    "pages": [],
+    "expected_answer": "Declines: this picture isn't one of the figures."
+  }
+]

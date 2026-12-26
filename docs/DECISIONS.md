@@ -87,7 +87,7 @@ Template:
 - Alternatives: a hosted database such as Supabase (more setup, needs code to read), Streamlit's own storage (not persistent), a local file only (lost on the cloud).
 
 ## D-012. Photo questions go through text
-- Date: 2026-12-22 · Stage: 6 · Status: Decided (product plan)
+- Date: 2026-12-22 · Stage: 6 · Status: Replaced by D-056 for finding the figure
 - Decision: Gemini describes the photo, and the description searches the same index as typed questions. An unrelated photo is declined when no figure matches closely enough.
 - Why: one index and one search for both kinds of question. A text-and-image embedding model may be tried later, kept only if it scores better.
 
@@ -440,3 +440,52 @@ Template:
 - Decision: the 25 typed questions about figures stay in `eval/figure_questions.json`, with results in `eval/results_figures.json`. They don't count towards the product plan's 50 tests (30 typed, 20 images), but wrong details in them must be fixed before launch too.
 - Why: scores on the 30 typed tests stay comparable from run to run, and the launch bar isn't changed.
 - Not chosen: adding them to `eval/questions.json` (55 typed tests would no longer match the plan's "27 of 30").
+
+## D-056. A photo is matched to a figure by its details, not by a Gemini description
+- Date: 2026-12-26 · Stage: 6 · Status: Decided (owner approved 2026-12-26). Replaces D-012 for finding the figure. **This goes against the product plan**, where Gemini describes the photo and the description searches the index.
+- Decision:
+  - `photos.py` compares the photo with all 28 figure images using OpenCV (SIFT details, then one viewpoint that explains them). It works on angled, cropped and blurred copies.
+  - No Gemini request is used to find the figure. The photo isn't sent to Gemini or saved.
+  - The rest of the plan's flow is the same: the matched figure is in the same index, and no match means no answer.
+- Why: the plan's way was built first and measured on 37 practice pictures (28 figures, 9 pictures that aren't in the app):
+
+  | | Gemini describes, searches, then compares the 5 closest | Details (OpenCV) |
+  | --- | --- | --- |
+  | Right figure | 26 of 28 | 28 of 28 |
+  | Outside pictures declined | 5 of 9 | 9 of 9 |
+  | Gemini requests to find the figure | 2, plus 1 embedding | 0 |
+
+  - Gemini said a drawing of the lunar module had "identical labels" to the service module photo. A false match like that gives a confident answer about the wrong picture.
+  - Distance alone couldn't separate them either: outside pictures were 0.266 to 0.325 from the closest figure, and real ones up to 0.343.
+- Limits: it recognises copies of the reports' figures only, not a different photo of the same thing. The plan asks for no more than that.
+- Cost: one more library, `opencv-python-headless`. The first photo after a start takes about 4 seconds, later ones under 1 second.
+- Not chosen: keeping Gemini's description as a second chance when the details don't match (it's exactly where false matches came from); a text-and-image embedding model (the plan keeps this for later).
+
+## D-057. When a photo counts as a match
+- Date: 2026-12-26 · Stage: 6 · Status: Decided.
+- Decision: all three must hold (`config.py`):
+  - details line up in at least 12 different places (`MIN_MATCHING_PLACES`);
+  - at least 40% of the look-alike details agree on one viewpoint (`MIN_AGREEING_SHARE`);
+  - at least 1.5 times as many places as any figure on another page (`MIN_MATCH_LEAD`). Two figures on the same page can both be in the photo, and either is right.
+- Why: the first rule was a plain count of at least 16 details. It passed all 20 tests, but one outside block diagram (i16) scored 17 and was stopped only by the lead rule. On 40 new outside diagram pictures the count reached 19, while the share stayed at 27% or less wherever 12 or more details lined up, and places at 9 or less. Real figures had a share of 58% or more.
+- Checked on 226 pictures: 146 of 154 figure pictures matched, the other 8 were declined (7 with the heaviest blur, 1 half crop of a telemetry chart), all 72 outside pictures were declined, and no picture was matched to a wrong figure. The highest outside score was 10 places. The lowest accepted figure had 13.
+- When unsure, it declines: a missed match costs a retry, a wrong one gives a wrong answer.
+
+## D-058. The 20 image tests
+- Date: 2026-12-26 · Stage: 6 · Status: Decided.
+- Decision: `eval/image_questions.json`, pictures in `eval/images/`:
+  - 14 of figures: 4 clear, 3 angled, 2 cropped, 2 blurred, and 3 that look like another figure in the app.
+  - 6 that must be declined: 2 diagrams from Apollo 13 chapter 3, a made-up graph in the reports' style, and 3 unrelated photos (CC0, `eval/images/SOURCES.md`).
+- The figure pictures and the graph are made by `tools/make_test_photos.py`, not by a camera: tilted on a desk, uneven light, noise, blur. The rules were set on separate pictures, but the i16 result is why they were tightened, so for that rule the tests aren't fully independent.
+- Not chosen: only camera photos (they need the owner's phone; a few are on the launch queue in BUILD_PLAN.md).
+
+## D-059. How a question about a photo is answered
+- Date: 2026-12-26 · Stage: 6 · Status: Decided.
+- Decision:
+  - The matched figure's checked description is always the first passage. Then up to 5 passages close to the question and up to 4 close to the figure, because "What was this for?" gives nothing to search for.
+  - The answer model never sees the photo, so it can't describe something nobody has checked.
+  - The weak-evidence limit (D-008) isn't used, because the figure is the evidence. The model still declines if the passages don't answer the question.
+  - A photo without a question gets "What does this figure show?". A typed follow-up that names no mission stays on the figure.
+  - The reader sees their picture next to the matched figure, so they can judge the match.
+  - A declined photo is logged with its question and the reason only, never the picture.
+- Not chosen: sending the photo to the answer model (it could read things wrongly, and the answer couldn't be checked against the report).

@@ -27,6 +27,12 @@ EMBED_TEXTS_PER_MINUTE = 90
 # Search and chunking
 TOP_K = 8  # was 5; raised with the keyword weight below (D-037)
 FIGURE_MARGIN = 0.03  # a figure this much further than the closest passage is still added (D-054)
+# A reader's photo is a copy of a figure if small details line up in this many different places, if this
+# share of the details that look alike agree on one viewpoint, and if it has this many times more such
+# places than any figure on another page (D-057).
+MIN_MATCHING_PLACES = 12
+MIN_AGREEING_SHARE = 0.4
+MIN_MATCH_LEAD = 1.5
 # Weight of the keyword ranking against the meaning ranking (1.0) in fusion (D-037).
 KEYWORD_WEIGHT = 0.5
 # Each excerpt is sent with this many chunks before and after it, from the same page and section,

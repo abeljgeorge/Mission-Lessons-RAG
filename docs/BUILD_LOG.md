@@ -15,6 +15,31 @@ Template:
 
 ---
 
+## 2026-12-26 · Stage 6: photo questions (stage 6 done)
+
+- **Done:**
+  - Stage 5 committed and pushed (`820bf7f`).
+  - A photo can be added in the question box, with or without a question. `photos.py` finds the figure, `rag_system.answer_query(figure=...)` answers from its checked description and the report. The page shows both pictures side by side.
+  - A typed follow-up stays on the figure. A picture that isn't one of the figures is declined and logged without the picture. A file that isn't a picture gets a message.
+  - Photos are turned upright and saved again in memory without their metadata, such as the place they were taken.
+  - 20 image tests, `tools/make_test_photos.py`, and image scoring in `run_eval.py`.
+  - A launch queue in BUILD_PLAN.md, stage 7, at the owner's request.
+- **Found:**
+  - The plan's way (Gemini describes the photo, the description searches, Gemini compares the 5 closest) matched 26 of 28 practice figures but gave 4 of 9 outside pictures a false match, with made-up reasons. Replaced by comparing details with OpenCV (D-056).
+  - The first cut-off passed all 20 tests, but with a thin margin on i16. Two stricter rules replaced it (D-057).
+  - A page with two figures (Mars Climate Orbiter report, page 12) matched both and was declined. Figures on the same page no longer compete.
+  - i10 ("What is this made of?") was declined at first, though the description says clear plastic and tape. The instructions now say to give the part that is known.
+  - On a phone, the stacked pictures pushed the answer off the screen, and the box's hint was cut off. Both fixed.
+- **Tests:**
+  - **The 20 image tests: 20 of 20.** 14 of 14 matched to the right figure, 6 of 6 others declined. Right page cited in 14 of 14 answers. Read against the reports: all 14 answers are correct, no wrong details. Loose pass: i12 (asked about the oxygen graph, it adds the water and power left).
+  - Matching alone, on 226 pictures: no wrong match (D-057).
+  - Screen checks: 15 of 15 new ones for photos, 20 of 20 earlier ones.
+  - The 30 typed tests and the 25 figure questions were not rerun: without a photo, the search, the passages and the instructions are unchanged.
+  - The figure pictures are made by code, not taken with a camera. Real phone photos are on the launch queue.
+- **Decisions:** D-056 (goes against the product plan; owner approved), D-057, D-058, D-059. D-012 replaced in part.
+- **Next:** stage 7, starting with the launch queue.
+- Screenshots: `photo-desktop.png`, `photo-phone.png`, `photo-declined.png`.
+
 ## 2026-12-26 · Stage 5: figures in the index, tests rerun (stage 5 done)
 
 - **Done:** after the quota reset, added the 28 approved figure images to the index: 774 chunks, 746 text and 28 figures.
