@@ -37,6 +37,7 @@
     "pages": [
       "mco:13",
       "mco:14",
+      "mco:14",
       "mco:19",
       "mco:10",
       "mco:11",
@@ -114,8 +115,8 @@
     "closest_distance": 0.2344,
     "evidence_found": true,
     "pages": [
-      "apollo13:130",
       "apollo13:169",
+      "apollo13:130",
       "apollo13:182",
       "apollo13:168",
       "apollo13:177",
@@ -137,7 +138,7 @@
       "apollo13:145",
       "apollo13:143",
       "apollo13:171",
-      "apollo13:135"
+      "apollo13:175"
     ]
   },
   {
@@ -149,6 +150,7 @@
     "evidence_found": true,
     "pages": [
       "apollo13:200",
+      "apollo13:159",
       "apollo13:200",
       "apollo13:155",
       "apollo13:163"
@@ -182,10 +184,10 @@
       "mco:13",
       "mco:11",
       "mco:6",
-      "mco:10",
       "mco:7",
-      "mco:9",
-      "mco:13"
+      "mco:11",
+      "mco:10",
+      "mco:9"
     ]
   },
   {
@@ -328,7 +330,8 @@
       "mco:27",
       "mco:13",
       "mco:18",
-      "mco:26"
+      "mco:26",
+      "mco:14"
     ]
   },
   {
@@ -341,9 +344,9 @@
     "pages": [
       "apollo13:135",
       "apollo13:200",
+      "apollo13:159",
       "apollo13:155",
-      "apollo13:134",
-      "apollo13:152"
+      "apollo13:134"
     ]
   },
   {
@@ -359,7 +362,8 @@
       "mco:9",
       "mco:13",
       "mco:6",
-      "mco:9"
+      "mco:9",
+      "mco:11"
     ]
   },
   {
@@ -373,8 +377,9 @@
       "mco:7",
       "mco:26",
       "mco:18",
-      "mco:13",
-      "mco:10"
+      "mco:14",
+      "mco:10",
+      "mco:13"
     ]
   },
   {
@@ -432,8 +437,8 @@
       "apollo13:132",
       "apollo13:133",
       "apollo13:163",
-      "apollo13:169",
-      "apollo13:134"
+      "apollo13:134",
+      "apollo13:169"
     ]
   },
   {
@@ -441,13 +446,14 @@
     "kind": "decline",
     "question": "What happened to Mars Polar Lander when it landed?",
     "route": "one:mco",
-    "closest_distance": 0.3029,
+    "closest_distance": 0.2859,
     "evidence_found": null,
     "pages": [
+      "mco:12",
       "mco:6",
       "mco:12",
-      "mco:10",
-      "mco:34"
+      "mco:12",
+      "mco:10"
     ]
   },
   {
@@ -480,7 +486,8 @@
       "mco:9",
       "mco:40",
       "mco:16",
-      "mco:6"
+      "mco:6",
+      "mco:11"
     ]
   },
   {
@@ -497,7 +504,8 @@
       "mco:15",
       "apollo13:132",
       "apollo13:155",
-      "apollo13:152"
+      "apollo13:152",
+      "apollo13:159"
     ]
   },
   {
@@ -514,7 +522,8 @@
       "mco:16",
       "apollo13:187",
       "apollo13:174",
-      "apollo13:132"
+      "apollo13:132",
+      "apollo13:117"
     ]
   },
   {
@@ -532,7 +541,8 @@
       "mco:15",
       "mco:3",
       "apollo13:150",
-      "mco:40"
+      "mco:40",
+      "apollo13:151"
     ]
   },
   {
@@ -564,7 +574,8 @@
       "mco:11",
       "apollo13:185",
       "apollo13:155",
-      "apollo13:174"
+      "apollo13:167",
+      "apollo13:112"
     ]
   },
   {
@@ -579,10 +590,10 @@
       "apollo13:178",
       "apollo13:167",
       "apollo13:150",
+      "apollo13:161",
       "apollo13:152",
       "apollo13:168",
-      "apollo13:171",
-      "apollo13:108"
+      "apollo13:171"
     ]
   },
   {
@@ -598,7 +609,8 @@
       "mco:10",
       "mco:15",
       "mco:5",
-      "mco:23"
+      "mco:23",
+      "mco:11"
     ]
   },
   {
@@ -614,7 +626,8 @@
       "apollo13:134",
       "apollo13:169",
       "apollo13:108",
-      "apollo13:170"
+      "apollo13:170",
+      "apollo13:7"
     ]
   },
   {
@@ -622,11 +635,12 @@
     "kind": "near",
     "question": "When did the Perseverance rover land on Mars?",
     "route": "one:mco",
-    "closest_distance": 0.4094,
+    "closest_distance": 0.4089,
     "evidence_found": null,
     "pages": [
       "mco:9",
       "mco:10",
+      "mco:12",
       "mco:12",
       "mco:11",
       "mco:39"
@@ -643,8 +657,9 @@
       "apollo13:132",
       "apollo13:134",
       "apollo13:163",
+      "apollo13:133",
       "apollo13:150",
-      "apollo13:133"
+      "apollo13:8"
     ]
   },
   {
@@ -658,10 +673,10 @@
       "mco:13",
       "mco:11",
       "mco:6",
-      "mco:10",
       "mco:7",
-      "mco:9",
-      "mco:13"
+      "mco:11",
+      "mco:10",
+      "mco:9"
     ]
   }
 ]

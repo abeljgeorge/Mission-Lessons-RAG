@@ -434,3 +434,9 @@ Template:
 - Why: two of the 25 figure questions missed their figure (4-1, the inside of the oxygen tank, and 4-12, the power connections). Each was the closest figure to its question, but many text passages about the same part ranked above it. With the rule, 25 of 25 are found.
 - The limit was set from these questions, so it's a fitted number. The two misses were 0.029 and 0.015 away. Of the 30 normal tests, it adds a figure to one: Mars Climate Orbiter figure 4, for "Did anyone notice it was off course?".
 - Not chosen: rewording the two test questions (it would hide the problem); a figure with every question (more unrelated text for the answer model).
+
+## D-055. The figure questions are a separate test set
+- Date: 2026-12-26 · Stage: 5 · Status: Decided.
+- Decision: the 25 typed questions about figures stay in `eval/figure_questions.json`, with results in `eval/results_figures.json`. They don't count towards the product plan's 50 tests (30 typed, 20 images), but wrong details in them must be fixed before launch too.
+- Why: scores on the 30 typed tests stay comparable from run to run, and the launch bar isn't changed.
+- Not chosen: adding them to `eval/questions.json` (55 typed tests would no longer match the plan's "27 of 30").

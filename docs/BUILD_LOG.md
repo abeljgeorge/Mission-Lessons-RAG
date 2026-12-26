@@ -15,6 +15,23 @@ Template:
 
 ---
 
+## 2026-12-26 · Stage 5: figures in the index, tests rerun (stage 5 done)
+
+- **Done:** after the quota reset, added the 28 approved figure images to the index: 774 chunks, 746 text and 28 figures.
+- **Exit test passes:** 25 of 25 figure questions find their figure, and every description in the index is approved.
+- **Tests**, on the real index with the app's own settings, graded by reading, with newly worded claims checked against the report text or the approved descriptions:
+  - **The 30 tests: 28 of 30, 1 wrong detail.** Evidence found 23 of 23, right page cited 22 of 22, no errors. The run of 2026-12-25 without figures had 29 of 30 and no wrong details.
+    - t07 fails: says the 8-hour emptying was "during" the countdown test; the report puts it after. This comes and goes, and was seen before figures were added.
+    - t27 fails: declined; expected nine.
+    - Loose passes: t20 (true reasons, but not the main ones), t30 (doesn't say outright that no surface crash is reported).
+  - **The 25 figure questions: 24 of 25, 1 wrong detail.** 22 cite and show a right figure. f03, f10 and f15 are answered correctly from the text instead.
+    - f05 fails: asked about the service module with the panel removed, it describes the foil on the removed panel (figure 4-8) as the inside of the bay.
+    - Loose passes: f06 (says "oxygen tanks"; the photo marks only tank 2's location), f20 (mostly course changes, little on the route).
+  - Search check: evidence 24 of 24, answerable at most 0.338, off-topic from 0.388.
+  - Screen checks: 20 of 20, with the stricter Surprise me check. Offline checks pass. Cited figures show at desktop and phone width: [desktop](screenshots/figure-desktop.png), [phone](screenshots/figure-phone.png).
+- **Decisions:** D-055.
+- **Next:** stage 6, photo questions. t07, t27 and f05 have to be fixed before launch, because the launch bar is 0 invented facts.
+
 ## 2026-12-25 · Stage 5: all figures approved, index waits for the quota
 
 - **Done:** the owner approved all 28 descriptions in the review page, without changing any text. The 25 figure questions can now be run as tests by `eval/run_eval.py`, which also reports whether a right figure is cited.
