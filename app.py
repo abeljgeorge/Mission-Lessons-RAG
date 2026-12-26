@@ -14,6 +14,7 @@ import os
 
 import streamlit as st
 
+import photos
 import questions
 import ui
 import unanswered
@@ -77,11 +78,19 @@ def offered_vectors():
     return embed_texts([q.text for q in questions.ALL], task_type="RETRIEVAL_QUERY")
 
 
-def answer(text, mission=None, search_text=None):
-    """Run one question. Returns what the answer view shows."""
+def answer(text, mission=None, search_text=None, photo=None, figure=None):
+    """Run one question. Returns what the answer view shows.
+
+    `photo` is a picture just sent, `figure` the one an earlier photo matched and this question follows.
+    """
     trace, result = [], {}
     try:
-        result = answer_query(collection, text, trace=trace, mission=mission, search_text=search_text)
+        if photo:
+            result = photos.answer_photo(collection, photo, text, trace=trace)
+            figure = result["figure"]
+        else:
+            result = answer_query(collection, text, trace=trace, mission=mission, search_text=search_text,
+                                  figure=figure and figure["figure"])
         content = result["answer"]
         unanswered.record(text, result)
     except Exception as e:
@@ -98,21 +107,31 @@ def answer(text, mission=None, search_text=None):
     follow = questions.follow_ups(text, st.session_state.asked, vectors, result.get("query_embedding"),
                                   mission=result.get("mission"))
     return {"content": content, "citations": result.get("citations", []), "trace": trace,
-            "mission": result.get("mission"), "follow_ups": follow}
+            "mission": result.get("mission"), "follow_ups": follow, "figure": figure}
 
 
-def ask(text, mission=None):
+def ask(text, mission=None, photo=None, figure=None):
     """Show a question's page and redraw; the answer is written there.
 
     A typed question that matches one the app offers is treated as that one.
     """
-    offered = questions.find(text)
+    offered = None if photo else questions.find(text)
     if offered:
-        text, mission = offered.text, offered.mission
+        text, mission, figure = offered.text, offered.mission, None
     st.session_state.asked.add(text)
     st.session_state.current = {"question": text, "mission": mission, "answer": None,
-                                "search": offered.search if offered else None}
+                                "search": offered.search if offered else None, "photo": photo, "figure": figure}
     st.rerun()
+
+
+def ask_photo(upload, text):
+    """Show the page for a photo and the question sent with it, if there was one."""
+    try:
+        photo = photos.prepare(upload.getvalue())
+    except photos.UnreadablePhotoError:
+        st.session_state.notice = "That file couldn't be opened as a picture. Please try a JPG, PNG or WebP file."
+        st.rerun()
+    ask(text or photos.DEFAULT_QUESTION, photo=photo)
 
 
 def mission_in_context(text):
@@ -123,27 +142,40 @@ def mission_in_context(text):
     return current["answer"]["mission"]
 
 
+def figure_in_context(text):
+    """The figure the current answer is about, so "What is the part on the left?" can follow a photo."""
+    current = st.session_state.current
+    if not current or not current["answer"] or route_question(text)[0] != "all":
+        return None
+    return current["answer"]["figure"]
+
+
 # asked: questions asked this session, so Surprise me and the follow-ups offer new ones.
 # current: the question on screen, or None for the start screen.
 st.session_state.setdefault("asked", set())
 st.session_state.setdefault("current", None)
 current = st.session_state.current
+# notice: a message about the last upload, shown once above the question box.
+notice = st.session_state.pop("notice", None)
 
 if current is None:
     picked = ui.start_screen(st.session_state.asked)
 elif current["answer"] is None:
-    ui.waiting_view(current["question"])
-    current["answer"] = answer(current["question"], current["mission"], current["search"])
+    ui.waiting_view(current["question"], photo=bool(current["photo"]))
+    current["answer"] = answer(current["question"], current["mission"], current["search"], current["photo"],
+                               current["figure"])
     st.rerun()
 else:
-    picked = ui.answer_view(current["question"], current["answer"], st.session_state.asked)
+    picked = ui.answer_view(current["question"], current["answer"], st.session_state.asked, current["photo"])
 ui.footer()
-typed = ui.question_box()
+typed, upload = ui.question_box(notice=notice)
 
 if picked == ui.START_OVER:
     st.session_state.current = None
     st.rerun()
 elif picked:
     ask(picked.text, picked.mission)
-elif typed and typed.strip():
-    ask(typed.strip(), mission_in_context(typed))
+elif upload:
+    ask_photo(upload, typed)
+elif typed:
+    ask(typed, mission_in_context(typed), figure=figure_in_context(typed))

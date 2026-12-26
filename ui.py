@@ -8,13 +8,15 @@ import streamlit as st
 
 from config import REPORTS
 from pages import figure_image, page_image, page_link
+from photos import FILE_TYPES, MAX_UPLOAD_MB
 from questions import CARDS, COMMON, HEADING, INTRO, surprise
 
 FOOTER = (
     "Includes NASA source material. NASA hasn't reviewed or endorsed this app.  \n"
     "Answers are written by AI and can be wrong, so check the page each one cites.  \n"
     "Questions the app can't answer are saved without names, to help choose what to add next. "
-    "Please don't type personal details."
+    "Please don't type personal details.  \n"
+    "A photo you add is only compared with the reports' figures. It isn't saved or sent to the AI."
 )
 
 # Streamlit gives an element with key="x" the class "st-key-x"; the rules below use those names.
@@ -74,6 +76,7 @@ CSS = """
 .st-key-panel [data-testid="stExpander"] summary { min-height: 44px; }
 /* A tall figure would push the sources off the screen. Its button opens it full size. */
 [class*="st-key-figure-"] img { width: auto !important; max-width: 100%; max-height: 26rem; }
+.st-key-match img { width: auto !important; max-width: 100%; max-height: 17rem; }
 .st-key-explore { gap: 0; margin-top: .6rem; }
 .st-key-explore .stMarkdown p { color: #B4BCD6; padding-bottom: .5rem; text-shadow: 0 0 6px #04060F; }
 
@@ -94,6 +97,10 @@ CSS = """
   .stApp { background: linear-gradient(rgba(4, 6, 15, .58), rgba(4, 6, 15, .58)),
     #04060F url("app/static/galaxy.webp") 66% top / cover no-repeat fixed; }
   .stMainBlockContainer { padding-top: 3.6rem; }
+  /* The two pictures stay side by side, so the answer is in view without scrolling. */
+  .st-key-match [data-testid="stHorizontalBlock"] { flex-wrap: nowrap; gap: .8rem; }
+  .st-key-match [data-testid="stColumn"] { min-width: 0; flex: 1 1 0; }
+  .st-key-match img { max-height: 11rem; }
   .stMainBlockContainer > [data-testid="stVerticalBlock"] { min-height: calc(100vh - 3.6rem); }
 }
 </style>
@@ -126,10 +133,16 @@ def start_screen(asked):
     return picked
 
 
-def question_box(disabled=False):
-    """The box for typed questions. Returns the text just sent, or None."""
+def question_box(disabled=False, notice=None):
+    """The box for typed questions and photos. Returns (text, photo file) just sent; each can be None."""
     with st.container(key="askbox"):
-        return st.chat_input("Ask your own question", disabled=disabled)
+        if notice:
+            st.warning(notice)
+        sent = st.chat_input("Ask your own question, or add a photo", disabled=disabled, accept_file=True,
+                             file_type=FILE_TYPES, max_upload_size=MAX_UPLOAD_MB)
+    if not sent:
+        return None, None
+    return sent.text.strip() or None, sent.files[0] if sent.files else None
 
 
 def footer():
@@ -152,7 +165,7 @@ def answer_panel(question):
     return st.container(key="panel")
 
 
-def waiting_view(question):
+def waiting_view(question, photo=False):
     """The whole page while an answer is being written.
 
     Streamlit leaves the previous page's elements up, still clickable, until a run ends, and a click
@@ -160,7 +173,8 @@ def waiting_view(question):
     answer are each replaced here by a single element, and the question box is locked.
     """
     st.html(f'<h1 class="question">{html.escape(question)}</h1>')
-    st.html('<div class="waiting" role="status">Searching the reports...</div>')
+    doing = "Looking for your picture in the reports..." if photo else "Searching the reports..."
+    st.html(f'<div class="waiting" role="status">{doing}</div>')
     st.empty()
     st.empty()
     footer()
@@ -181,12 +195,16 @@ def quote_html(text):
     return f'<blockquote class="quote">{html.escape(text)}</blockquote>'
 
 
-def answer_view(question, answer, asked):
+def answer_view(question, answer, asked, photo=None):
     """One answered question. Returns the Question picked next, START_OVER, or None."""
     picked = None
+    matched = answer["figure"]
     with answer_panel(question):
+        if photo:
+            show_match(photo, matched)
         st.html(answer_html(answer["content"]))
-        for c in [c for c in answer["citations"] if c.get("figure")][:MAX_FIGURES]:
+        shown = [c for c in answer["citations"] if c.get("figure") and not (photo and c["figure"] == matched["figure"])]
+        for c in shown[:MAX_FIGURES]:
             show_figure(c)
         for c in answer["citations"]:
             show_source(c)
@@ -205,6 +223,19 @@ def answer_view(question, answer, asked):
 
 
 MAX_FIGURES = 2  # shown under an answer; the rest are still listed as sources
+
+
+def show_match(photo, matched):
+    """The reader's photo next to the figure it matched, so they can see whether the match is right."""
+    with st.container(key="match"):
+        left, right = st.columns(2)
+        with left:
+            st.image(photo, width="stretch", alt="The picture you added")
+            st.caption("Your picture")
+        if matched:
+            with right:
+                st.image(figure_image(matched["figure"]), width="stretch", alt=matched["section"])
+                st.caption(f"Matched to {matched['section']}. {matched['label']}, page {matched['page']}")
 
 
 def show_figure(c):
@@ -240,31 +271,41 @@ def show_source(c):
 
 
 def show_workflow(trace):
-    """How one answer was made: the steps answer_query ran, with timings and results."""
+    """How one answer was made: the steps that ran, with timings and results."""
     if not trace:
         return
     steps = {t["step"]: t for t in trace}
-    total = sum(t["seconds"] for t in trace)
+    lines = []  # (step in bold with its details, optional list)
+    if "match" in steps:
+        m = steps["match"]
+        verdict = "It's a copy of the first one" if m["found"] else "None is close enough, so there's no answer"
+        lines.append((f"**Compare your picture with the {m['compared']} pictures of figures from the reports**, {m['seconds']}s. "
+                      f"This counts the places where small details line up. {verdict}. The closest:",
+                      [f"{c['section']}, {c['label']}, page {c['page']}: {c['places']} places" for c in m["candidates"]]))
+    if "embed" in steps:
+        e = steps["embed"]
+        lines.append((f"**Turn the question into numbers** that capture its meaning: `{e['model']}`, "
+                      f"{e['dimensions']} numbers, {e['seconds']}s", None))
+    if "retrieve" in steps:
+        r = steps["retrieve"]
+        where = ROUTE_TEXT[r["route"]].format(mission=MISSION_NAMES.get(r.get("mission"), ""))
+        lines.append((f"**Search** {where}: the best matches out of {r['index_size']} short passages, by meaning and "
+                      f"by shared words, {r['seconds']}s. A lower distance means a closer match.",
+                      [f"{hit['source']}, page {hit['page']}: distance {hit['distance']}, rank {hit.get('meaning_rank')} by meaning, "
+                       f"{hit.get('keyword_rank') or 'none'} by shared words" for hit in r["hits"]]))
+    if "check" in steps:
+        c = steps["check"]
+        verdict = "close enough to answer" if c["passed"] else "too far from anything in the reports, so no answer"
+        distance = "none" if c["closest_distance"] is None else f"{c['closest_distance']:.3f}"
+        lines.append((f"**Check the evidence**: the question is about {c['figure']}, which is in the reports" if c.get("figure") else
+                      f"**Check the evidence**: closest distance {distance} (limit {c['max_distance']}), {verdict}", None))
+    if "generate" in steps:
+        g = steps["generate"]
+        lines.append((f"**Write the answer from those passages only**: `{g['model']}`, {g['seconds']}s, "
+                      f"{g.get('citations', 0)} source(s) cited", None))
     with st.expander("How this answer was found"):
-        if "embed" in steps:
-            e = steps["embed"]
-            st.markdown(f"**1. Turn the question into numbers** that capture its meaning: `{e['model']}`, "
-                        f"{e['dimensions']} numbers, {e['seconds']}s")
-        if "retrieve" in steps:
-            r = steps["retrieve"]
-            where = ROUTE_TEXT[r["route"]].format(mission=MISSION_NAMES.get(r.get("mission"), ""))
-            st.markdown(f"**2. Search** {where}: the best matches out of {r['index_size']} short passages, by meaning and "
-                        f"by shared words, {r['seconds']}s. A lower distance means a closer match.")
-            st.markdown("\n".join(
-                f"- {hit['source']}, page {hit['page']}: distance {hit['distance']}, rank {hit.get('meaning_rank')} by meaning, "
-                f"{hit.get('keyword_rank') or 'none'} by shared words" for hit in r["hits"]))
-        if "check" in steps:
-            c = steps["check"]
-            verdict = "close enough to answer" if c["passed"] else "too far from anything in the reports, so no answer"
-            distance = "none" if c["closest_distance"] is None else f"{c['closest_distance']:.3f}"
-            st.markdown(f"**3. Check the evidence**: closest distance {distance} (limit {c['max_distance']}), {verdict}")
-        if "generate" in steps:
-            g = steps["generate"]
-            st.markdown(f"**4. Write the answer from those passages only**: `{g['model']}`, {g['seconds']}s, "
-                        f"{g.get('citations', 0)} source(s) cited")
-        st.caption(f"Total: {total:.1f}s")
+        for n, (line, items) in enumerate(lines, 1):
+            st.markdown(line.replace("**", f"**{n}. ", 1))
+            if items:
+                st.markdown("\n".join(f"- {item}" for item in items))
+        st.caption(f"Total: {sum(t['seconds'] for t in trace):.1f}s")

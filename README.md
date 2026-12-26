@@ -59,6 +59,8 @@ python eval/run_eval.py # run the test set
 
 Report text is split into chunks that each stay on one page and keep their report, page and section. Chunks are embedded with Gemini and stored in ChromaDB. A question is ranked against every chunk two ways, by meaning (embeddings) and by shared keywords (BM25), and the two rankings are combined, with meaning counting double. Questions about both missions get passages from each report. If even the closest chunk is a weak match, the app declines without asking Gemini. Otherwise Gemini writes an answer from the top 8 chunks only, each read with the text just around it on the same page. It cites report and page, and each citation is checked against those passages. Each figure has a description written by Gemini and checked by a person, in the same index. A figure that an answer cites is shown under it.
 
+You can also add a photo or screenshot of a figure. The app compares its small details with every figure (OpenCV), so it works on angled, cropped or blurred copies. If it's a copy of one, the answer comes from that figure's checked description and the report. If not, the app says so. The photo isn't saved or sent to Gemini.
+
 ## Documentation
 
 - [Product plan](docs/product-plan.md): what it does and doesn't do

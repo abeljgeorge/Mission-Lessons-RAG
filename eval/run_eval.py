@@ -3,6 +3,7 @@
 Usage (from the project root):
     venv/Scripts/python.exe eval/run_eval.py [--sleep 5] [--fresh] [--only t10,t13] [--test-model]
     venv/Scripts/python.exe eval/run_eval.py --questions eval/figure_questions.json --out eval/results_figures.json
+    venv/Scripts/python.exe eval/run_eval.py --questions eval/image_questions.json --out eval/results_images.json
 
 It reuses the real answer_query() from rag_system.py, so it tests exactly what
 users get. --test-model tries config.TEST_MODEL instead, and saves to its own file (D-048). Results are written after every question, and a rerun skips
@@ -29,6 +30,7 @@ sys.path.insert(0, ROOT)
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from config import REPORTS  # noqa: E402
+import photos  # noqa: E402
 import questions as app_questions  # noqa: E402
 import rag_system  # noqa: E402
 from rag_system import answer_query, is_daily_quota_error, load_collection  # noqa: E402
@@ -109,6 +111,12 @@ def summarize(results):
     figures = [r["figure_cited"] for r in results.values() if r.get("figure_cited") is not None]
     if figures:
         print(f"Figure cited: {sum(figures)}/{len(figures)}")
+    images = [r for r in results.values() if r.get("image")]
+    if images:
+        print(f"Images with the right outcome: {sum(bool(r['image_ok']) for r in images)}/{len(images)} "
+              f"(matched to the right figure: {sum(bool(r['image_ok']) for r in images if r['figure'])}"
+              f"/{sum(bool(r['figure']) for r in images)}, others declined: "
+              f"{sum(bool(r['image_ok']) for r in images if not r['figure'])}/{sum(not r['figure'] for r in images)})")
     print("Answers are graded by reading results.json against expected_answer (D-028).")
 
 
@@ -140,22 +148,34 @@ def main():
     print(f"{len(questions)} questions, {len(questions) - len(todo)} already done, {len(todo)} to run.\n")
 
     for i, q in enumerate(todo, 1):
-        print(f"[{i}/{len(todo)}] {q['id']} ({q['category']}): {q['question']}")
+        print(f"[{i}/{len(todo)}] {q['id']} ({q['category']}): {q['question'] or '(picture only)'}")
         record = {**q, "answer": None, "status": None, "citations": [], "retrieved_chunks": [], "retrieved_pages": [],
                   "evidence_hits": {}, "evidence_all_retrieved": None, "page_retrieved": None, "page_cited": None,
                   "declined": None, "model": None, "error": None}
+        record.setdefault("evidence", [])  # image tests have none
         quota_exhausted = overloaded = False
         try:
             trace = []
             # A question the app offers is asked the way the app asks it: with its mission and search wording (D-047).
-            offered = app_questions.find(q["question"])
-            result = answer_query(collection, q["question"], trace=trace,
-                                  mission=q.get("context_mission") or (offered.mission if offered else None),
-                                  search_text=offered.search if offered else None)
+            if q.get("image"):
+                with open(os.path.join(EVAL_DIR, "images", q["image"]), "rb") as f:
+                    result = photos.answer_photo(collection, photos.prepare(f.read()), q["question"], trace=trace)
+                compared = next(t for t in trace if t["step"] == "match")
+                matched = result["figure"]["figure"] if result["figure"] else None
+                # The right figure, or none for a picture that isn't one of them (stage 6 exit test).
+                record.update(matched_figure=matched, image_ok=matched == q["figure"],
+                              matching_places=[[c["figure"], c["places"]] for c in compared["candidates"]])
+                print(f"    picture: matched {matched}, expected {q['figure']}: {'ok' if record['image_ok'] else 'WRONG'} "
+                      f"{record['matching_places']}")
+            else:
+                offered = app_questions.find(q["question"])
+                result = answer_query(collection, q["question"], trace=trace,
+                                      mission=q.get("context_mission") or (offered.mission if offered else None),
+                                      search_text=offered.search if offered else None)
             answer, model = result["answer"], result["model"]
             search = next((t for t in trace if t["step"] == "retrieve"), {"hits": []})
             chunks = [h["text"] for h in search["hits"]]
-            hits = evidence_hits(q["evidence"], chunks)
+            hits = evidence_hits(record["evidence"], chunks)
             pages = [[h["report"], h["page"]] for h in search["hits"]]
             cited = [[c["report"], c["page"]] for c in result["citations"]]
             record.update(
@@ -182,7 +202,7 @@ def main():
                 declined=result["declined"],
             )
             print(f"    [{model or 'no model call'}] {result['status']} -> {answer.strip()[:200]}")
-            print(f"    route: {search.get('route')}, closest: {search.get('closest_distance'):.3f}, "
+            print(f"    route: {search.get('route')}, closest: {search.get('closest_distance') or 0:.3f}, "
                   f"searched: {[f'{r}:{p}' for r, p in pages]}")
             print(f"    cited: {[f'{r}:{p}' for r, p in cited]}, right page cited: {record['page_cited']}")
             if q.get("reports_all"):

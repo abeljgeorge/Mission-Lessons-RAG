@@ -29,8 +29,8 @@ The repo is a copy of RAG Policy Assistant. What it has, and what has to change:
 | 3. Citations and declining | Every answer cites report and page; weak evidence gets no answer | All 14 typed tests; page references 9 in 10 | **Done** 2026-12-25. Exit test passed on gemini-3.5-flash-lite (D-043), now the app's only answer model (D-048). Latest run: 14 of 14 starter tests, 29 of 30 overall, right page cited 22 of 22, 0 wrong details |
 | 4. Galaxy UI | Start screen, answer view, follow-ups, Surprise me | Manual walkthrough against both mockups | **Done** 2026-12-25: walkthrough passes against both mockups (D-044 to D-051) |
 | 5. Figures | Reviewed figure descriptions in the index; figures shown with answers | Figure questions return the right figure | **Done** 2026-12-26: 25 of 25 figure questions find their figure, all descriptions approved (D-052 to D-055). Answers: 28 of 30 tests, 24 of 25 figure questions, 2 wrong details to fix in stage 7 |
-| 6. Photo questions | Upload a photo of a figure and ask about it | 20 image tests: 18 matched, all unrelated photos declined | Not started |
-| 7. Full test and launch | 50 tests run, misses recorded, demo and case study published | All pass bars in the product plan | Not started |
+| 6. Photo questions | Upload a photo of a figure and ask about it | 20 image tests: 18 matched, all unrelated photos declined | **Done** 2026-12-26: 20 of 20 (D-056 to D-059) |
+| 7. Full test and launch | 50 tests run, misses recorded, demo and case study published | All pass bars in the product plan | In progress: launch queue |
 
 The product plan's build order has 6 steps. This plan keeps the same order and adds stage 0 (cleanup) and stage 4 (the UI, which the mockups define). Stage 3 here is product-plan step 3, and so on.
 
@@ -174,11 +174,11 @@ Tasks:
 
 Tasks:
 
-- [ ] Add photo upload next to the input box.
-- [ ] Send the photo to Gemini for a description in the same format as the stored figure descriptions. Don't identify people.
-- [ ] Search with that description. If it matches a figure closely enough, answer about that figure and cite its page. If not, decline (D-012).
-- [ ] Collect the 20 image tests: clear figures, angled, cropped and blurred copies, look-alike diagrams, unrelated photos. Store in `eval/images/` with the expected figure (or "decline").
-- [ ] Add image tests to `run_eval.py`.
+- [x] Add photo upload next to the input box.
+- [x] Send the photo to Gemini for a description in the same format as the stored figure descriptions. Don't identify people. *(Built and tested, then replaced: the photo is compared with the figures directly and never goes to Gemini, D-056.)*
+- [x] Search with that description. If it matches a figure closely enough, answer about that figure and cite its page. If not, decline (D-012). *(The match uses D-056 and D-057.)*
+- [x] Collect the 20 image tests: clear figures, angled, cropped and blurred copies, look-alike diagrams, unrelated photos. Store in `eval/images/` with the expected figure (or "decline").
+- [x] Add image tests to `run_eval.py`.
 
 **Exit test:** 18 of 20 images matched to the right figure. Every unrelated photo declined.
 
@@ -192,14 +192,35 @@ Tasks:
 
 Tasks:
 
-- [ ] Save the embeddings of the offered questions in a file, so the app doesn't make them again at each start (free limit: 1,000 embedding requests a day, one per question asked).
-- [ ] Known misses to fix first: t07 (sometimes puts the 8-hour emptying "during" the countdown test; the report puts it after), t27 (declines; the board made nine recommendations) and f05 (describes the removed panel's foil, figure 4-8, as the inside of the bay).
+- [ ] Clear the launch queue below.
 - [ ] Run all 50 tests. Score search and answer separately.
 - [ ] Record every miss with its cause (search, answer, page, figure) in `docs/eval-results.md`.
 - [ ] Fix, rerun, and record each round.
 - [ ] Deploy to Streamlit Community Cloud with the built index. Add the API key and the two Sheet settings to its Secrets.
 - [ ] Write the case study: problem, approach, decisions, results, what didn't work.
 - [ ] Add to the portfolio only after every pass bar is met.
+
+### Launch queue
+
+Everything that has to be fixed or checked before launch, most important first. New misses go here too.
+
+**Wrong answers (must be fixed: the bar is 0 invented facts)**
+
+- [ ] 1. **t07**, how long the tank heater ran: sometimes says the 8-hour emptying was "during" the countdown test. The report puts it after.
+- [ ] 2. **f05**, the service module with its panel off: describes the foil on the removed panel (figure 4-8) as the inside of the bay.
+- [ ] 3. **t27**, how many recommendations the Apollo 13 board made: declines. The answer is nine.
+- [ ] 4. Run each fixed question at least 5 times. t07 comes and goes, so one good run proves nothing.
+
+**Weak answers (true, but not the best answer)**
+
+- [ ] 5. t20 (misses the main reasons), t30 (doesn't say outright that no crash on the surface is reported), f06 (says "oxygen tanks"; the photo marks only tank 2's place), f20 (little on the route itself), i12 (asked about the oxygen graph, it adds water and power).
+
+**Before it goes online**
+
+- [ ] 6. Save the embeddings of the offered questions in a file. Now each start makes them again, out of 1,000 free requests a day.
+- [ ] 7. Try 5 to 10 real phone photos of figures, on paper and on a screen. The 20 image tests are made by code. *(Needs the owner's phone.)*
+- [ ] 8. Check that the app with photo matching fits in the memory Streamlit Community Cloud gives.
+- [ ] 9. Confirm that the test row in the unanswered-questions Google Sheet looks right, then delete it. *(Owner.)*
 
 **Exit test (from the product plan):** 0 invented facts, 27 of 30 typed questions fully correct, 18 of 20 images matched, page or figure reference correct in 9 of 10 answers, every unanswerable question and unrelated photo declined.
 

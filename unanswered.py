@@ -34,6 +34,7 @@ REASONS = {
     "not_in_reports": "passages found, but no answer in them",
     "refused": "not a question about the reports",
     "uncited": "answer had no usable citation",
+    "no_figure_match": "picture didn't match a figure in the reports",
 }
 MISSIONS = {r["id"]: r["mission"] for r in REPORTS}
 

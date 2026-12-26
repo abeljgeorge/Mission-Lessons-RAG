@@ -6,5 +6,9 @@ google-genai==2.28.0
 python-dotenv==1.2.4
 # Reads report text per page and renders pages and figures as images (D-009).
 pypdfium2==5.16.0
+# Compares a reader's photo with the reports' figures (D-056). Headless: no window system needed.
+opencv-python-headless==5.1.0.95
+numpy
+pillow
 # Newer SQLite for ChromaDB on Linux; no Windows build, so skipped locally.
 pysqlite3-binary; sys_platform == "linux"
