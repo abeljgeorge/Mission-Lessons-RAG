@@ -30,7 +30,7 @@ The repo is a copy of RAG Policy Assistant. What it has, and what has to change:
 | 4. Galaxy UI | Start screen, answer view, follow-ups, Surprise me | Manual walkthrough against both mockups | **Done** 2026-12-25: walkthrough passes against both mockups (D-044 to D-051) |
 | 5. Figures | Reviewed figure descriptions in the index; figures shown with answers | Figure questions return the right figure | **Done** 2026-12-26: 25 of 25 figure questions find their figure, all descriptions approved (D-052 to D-055). Answers: 28 of 30 tests, 24 of 25 figure questions, 2 wrong details to fix in stage 7 |
 | 6. Photo questions | Upload a photo of a figure and ask about it | 20 image tests: 18 matched, all unrelated photos declined | **Done** 2026-12-26: 20 of 20 (D-056 to D-059) |
-| 7. Full test and launch | 50 tests run, misses recorded, demo and case study published | All pass bars in the product plan | In progress. All pass bars met on 2026-12-27 ([test results](eval-results.md)). Online since 2026-12-27 at [mission-les-sons-rag.streamlit.app](https://mission-les-sons-rag.streamlit.app/). Next: case study |
+| 7. Full test and launch | 50 tests run, misses recorded, demo and case study published | All pass bars in the product plan | In progress. All pass bars met on 2026-12-27 ([test results](eval-results.md)). Online since 2026-12-27 at [mission-les-sons-rag.streamlit.app](https://mission-les-sons-rag.streamlit.app/). [Case study](case-study.md) written. Left: add it to the portfolio (owner) |
 
 The product plan's build order has 6 steps. This plan keeps the same order and adds stage 0 (cleanup) and stage 4 (the UI, which the mockups define). Stage 3 here is product-plan step 3, and so on.
 
@@ -197,7 +197,7 @@ Tasks:
 - [x] Record every miss with its cause (search, answer, page, figure) in [eval-results.md](eval-results.md).
 - [x] Fix, rerun, and record each round.
 - [x] Deploy to Streamlit Community Cloud with the built index. Add the API key and the two Sheet settings to its Secrets. *(The index is on GitHub (D-068). Steps for the owner: [DEPLOY.md](DEPLOY.md).)*
-- [ ] Write the case study: problem, approach, decisions, results, what didn't work.
+- [x] Write the case study: problem, approach, decisions, results, what didn't work. *([case-study.md](case-study.md), approved by the owner on 2026-12-27.)*
 - [ ] Add to the portfolio only after every pass bar is met.
 
 ### Launch queue

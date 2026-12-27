@@ -15,6 +15,15 @@ Template:
 
 ---
 
+## 2026-12-27 · Stage 7: case study
+
+- **Done:**
+  - The badge fix (D-069) is live: on a phone-sized window, the question box ends at 786 pixels and the badge starts at 798.
+  - [case-study.md](case-study.md), written for people who look at the owner's portfolio. The owner approved it as drafted. The start and answer screenshots were taken again, from the live app.
+- **Checked:** every number and claim against this log, the decisions and the saved results of the first run.
+- **Decisions:** none.
+- **Next:** the owner adds it to the portfolio. Optional: try the app with 3 to 5 people, and launch queue item 5 (extra details in some answers).
+
 ## 2026-12-27 · Stage 7: online
 
 - **Done:**

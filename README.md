@@ -64,6 +64,7 @@ You can also add a photo or screenshot of a figure. The app compares its small d
 
 ## Documentation
 
+- [Case study](docs/case-study.md): the problem, the decisions, and what was learned
 - [Product plan](docs/product-plan.md): what it does and doesn't do
 - [Build plan](docs/BUILD_PLAN.md): stages, tasks and tests
 - [Decisions](docs/DECISIONS.md): every decision and why
