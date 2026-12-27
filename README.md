@@ -2,7 +2,7 @@
 
 Explains why two space missions failed, Apollo 13 (1970) and Mars Climate Orbiter (1999). It answers only from the official investigation reports and shows the page or figure behind each answer. If the reports don't have the answer, it says so.
 
-**Status:** in development. See [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md) for the current stage.
+**Try it:** [mission-les-sons-rag.streamlit.app](https://mission-les-sons-rag.streamlit.app/). If it's asleep, wake it with the button on the page.
 
 ## Sources
 

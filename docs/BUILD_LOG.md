@@ -15,6 +15,31 @@ Template:
 
 ---
 
+## 2026-12-27 · Stage 7: online
+
+- **Done:**
+  - The owner put the app online: https://mission-les-sons-rag.streamlit.app/. A declined question arrived in the Google Sheet, and a photo straight from the owner's phone worked.
+  - The question box now sits above Streamlit's badges (D-069).
+- **Tests on the live app:**
+
+  | Test | Result |
+  | --- | --- |
+  | Screen checks | 20 of 20 |
+  | Upload checks | 15 of 15, on the second run |
+  | 6 of the hardest test questions (t02, t07, t13, t27, t30, f20) | 6 right, right pages, 3 to 10 seconds each |
+  | Two 48-megapixel photos at once | both matched, answers after 5 and 18 seconds |
+  | Badges and question box, 4 window sizes | covered in 3 before the fix, in none with it (tried in the test browser only) |
+
+  - The start screen appears in 4 to 10 seconds.
+  - After the fix, on our own computer: screen checks 20 of 20.
+- **Found:**
+  - In the first upload run, one check timed out. It most likely pressed Enter while the photo was still uploading. Streamlit locks the send button until then, so the question can't go off without its photo. The check now waits, as a person would.
+  - One local check failed once, because the live and local tests together went over Gemini's 15 answers a minute. Visitors share that limit too, and get the "too busy" message with Try again.
+  - t30: the sentence on what happened to the spacecraft had no source number; the next two did.
+  - The tests added about 4 rows to the Sheet.
+- **Decisions:** D-069.
+- **Next:** the case study.
+
 ## 2026-12-27 · Stage 7: ready to go online
 
 - **Done:**

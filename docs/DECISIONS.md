@@ -569,3 +569,9 @@ Template:
   - `numpy` and `pillow` now have fixed versions too, so the online app runs what was tested.
   - Python 3.14 online, the version all tests ran on. It can't be changed later without creating the app again.
 - Not chosen: building the index online at each start (774 of the 1,000 free embedding requests a day); hiding the changes from git with a local setting (a real rebuild could then be forgotten).
+
+## D-069. The question box sits above Streamlit's badges
+- Date: 2026-12-27 · Stage: 7 · Status: Decided.
+- Decision: in windows up to 1200 pixels wide, the question box has more space under it.
+- Why: Streamlit Community Cloud shows its own badges in the bottom right corner, and on a phone the red one covered part of the send button. It can't be seen when the app runs on our own computer.
+- Not chosen: hiding the badges (they belong to Streamlit's page around the app, which our styles can't reach).

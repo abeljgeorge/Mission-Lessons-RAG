@@ -93,6 +93,10 @@ CSS = """
 .stMain { overflow-x: hidden; }
 [data-testid="stChatInput"] > div { background: #0B1024; border: 1px solid #46527C; }
 
+/* Streamlit Community Cloud puts its own badges in the bottom right corner, 46 pixels high. On a narrower window
+   they'd cover the send button, so the box sits above them (D-069). */
+@media (max-width: 1200px) { .st-key-askbox { padding-bottom: 3.6rem; } }
+
 @media (max-width: 640px) {
   .stApp { background: linear-gradient(rgba(4, 6, 15, .58), rgba(4, 6, 15, .58)),
     #04060F url("app/static/galaxy.webp") 66% top / cover no-repeat fixed; }

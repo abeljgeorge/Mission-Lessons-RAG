@@ -30,7 +30,7 @@ The repo is a copy of RAG Policy Assistant. What it has, and what has to change:
 | 4. Galaxy UI | Start screen, answer view, follow-ups, Surprise me | Manual walkthrough against both mockups | **Done** 2026-12-25: walkthrough passes against both mockups (D-044 to D-051) |
 | 5. Figures | Reviewed figure descriptions in the index; figures shown with answers | Figure questions return the right figure | **Done** 2026-12-26: 25 of 25 figure questions find their figure, all descriptions approved (D-052 to D-055). Answers: 28 of 30 tests, 24 of 25 figure questions, 2 wrong details to fix in stage 7 |
 | 6. Photo questions | Upload a photo of a figure and ask about it | 20 image tests: 18 matched, all unrelated photos declined | **Done** 2026-12-26: 20 of 20 (D-056 to D-059) |
-| 7. Full test and launch | 50 tests run, misses recorded, demo and case study published | All pass bars in the product plan | In progress. All pass bars met on 2026-12-27 ([test results](eval-results.md)). Next: put it online |
+| 7. Full test and launch | 50 tests run, misses recorded, demo and case study published | All pass bars in the product plan | In progress. All pass bars met on 2026-12-27 ([test results](eval-results.md)). Online since 2026-12-27 at [mission-les-sons-rag.streamlit.app](https://mission-les-sons-rag.streamlit.app/). Next: case study |
 
 The product plan's build order has 6 steps. This plan keeps the same order and adds stage 0 (cleanup) and stage 4 (the UI, which the mockups define). Stage 3 here is product-plan step 3, and so on.
 
@@ -196,7 +196,7 @@ Tasks:
 - [x] Run all 50 tests. Score search and answer separately. *(30 of 30 typed, 20 of 20 pictures, 0 invented facts.)*
 - [x] Record every miss with its cause (search, answer, page, figure) in [eval-results.md](eval-results.md).
 - [x] Fix, rerun, and record each round.
-- [ ] Deploy to Streamlit Community Cloud with the built index. Add the API key and the two Sheet settings to its Secrets. *(The index is on GitHub (D-068). Steps for the owner: [DEPLOY.md](DEPLOY.md).)*
+- [x] Deploy to Streamlit Community Cloud with the built index. Add the API key and the two Sheet settings to its Secrets. *(The index is on GitHub (D-068). Steps for the owner: [DEPLOY.md](DEPLOY.md).)*
 - [ ] Write the case study: problem, approach, decisions, results, what didn't work.
 - [ ] Add to the portfolio only after every pass bar is met.
 
@@ -221,10 +221,11 @@ Everything that has to be fixed or checked before launch, most important first. 
 
 - [x] 6. Save the embeddings of the offered questions in a file. Now each start makes them again, out of 1,000 free requests a day. *(Done (D-061).)*
 - [x] 7. Try 5 to 10 real phone photos of figures, on paper and on a screen. The 20 image tests are made by code. *(8 photos of a screen: 8 of 8 right. No paper copies to try.)*
-- [ ] 8. Check that the app with photo matching fits in the memory Streamlit Community Cloud gives. *(Highest use 637 MB on this computer; 690 MB is guaranteed (D-062). Check again once online.)*
+- [x] 8. Check that the app with photo matching fits in the memory Streamlit Community Cloud gives. *(Highest use 637 MB on this computer; 690 MB is guaranteed (D-062). Online it handled 7 test visitors at once, 3 of them with photos, and two 48-megapixel photos at once, without stopping. Its exact memory use wasn't measured.)*
 - [x] 9. Confirm that the test row in the unanswered-questions Google Sheet looks right, then delete it. *(Owner. On 2026-12-27 the owner found no test row in the Sheet, though the script accepted it. A second row was sent that day and accepted too. The owner saw that one in the same Sheet and deletes it. Why the first is missing isn't known, so check for a row again once online.)*
 - [x] 12. Make the first photo after a start faster. It took 6 to 15 seconds here, and the online computer may be slower. *(Done (D-066): matching the first photo takes 1.2 seconds instead of 6.3.)*
 - [x] 13. When Gemini is overloaded, a question can fail after 5 tries. It happened to 3 of 75 test questions on 2026-12-27. Check what the reader sees, and how long they wait. *(Done (D-067): a clear message, a Try again button, and never more than about a minute. Questions can still fail while Gemini is overloaded.)*
+- [x] 14. On a phone, Streamlit's red badge covers part of the send button. Seen only online. *(Fixed (D-069).)*
 
 **Exit test (from the product plan):** 0 invented facts, 27 of 30 typed questions fully correct, 18 of 20 images matched, page or figure reference correct in 9 of 10 answers, every unanswerable question and unrelated photo declined.
 
