@@ -7,6 +7,8 @@ DATA_DIR = os.path.join(ROOT, "data")
 # The list of figures with their descriptions, and the cropped images (tools/figures.py, D-052).
 FIGURES_PATH = os.path.join(DATA_DIR, "figures.json")
 FIGURES_DIR = os.path.join(DATA_DIR, "figures")
+# The small details of each figure that photos are compared with (tools/save_figure_details.py, D-066).
+FIGURE_DETAILS_PATH = os.path.join(DATA_DIR, "figure_details.npz")
 
 # Embeddings of the questions the app offers (tools/save_question_embeddings.py, D-061).
 QUESTION_EMBEDDINGS_PATH = os.path.join(DATA_DIR, "question_embeddings.npz")

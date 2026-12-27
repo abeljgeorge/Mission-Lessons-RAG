@@ -6,7 +6,10 @@ this computer, so the photo isn't sent anywhere or saved. The answer is then wri
 checked description and the report. The answer model never sees the photo.
 """
 
+import hashlib
 import io
+import logging
+import os
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -17,7 +20,7 @@ import numpy as np
 from PIL import Image, ImageOps
 
 import rag_system
-from config import MIN_AGREEING_SHARE, MIN_MATCH_LEAD, MIN_MATCHING_PLACES
+from config import FIGURE_DETAILS_PATH, MIN_AGREEING_SHARE, MIN_MATCH_LEAD, MIN_MATCHING_PLACES
 from pages import figure_image
 
 DEFAULT_QUESTION = "What does this figure show?"  # for a photo sent without a question
@@ -81,12 +84,50 @@ _one_at_a_time = threading.Lock()
 
 @lru_cache(maxsize=1)
 def figure_details(figure_ids):
-    """{figure id: details} for a tuple of figures. Takes about 5 seconds, once per process."""
-    def read(figure_id):
-        with Image.open(figure_image(figure_id)) as picture:
-            return details(picture)
+    """{figure id: details} for a tuple of figures, once per process.
 
-    return {figure_id: read(figure_id) for figure_id in figure_ids}
+    They come from the saved file (D-066). A figure that isn't in it, or has changed since, is worked out
+    here instead, which takes about 0.2 seconds each.
+    """
+    saved, found = saved_details(), {}
+    for figure_id in figure_ids:
+        found[figure_id] = saved.get(figure_id)
+        if found[figure_id] is None:
+            logging.warning("No saved details for %s; run python tools/save_figure_details.py", figure_id)
+            with Image.open(figure_image(figure_id)) as picture:
+                found[figure_id] = details(picture)
+    return found
+
+
+def fingerprint(figure_id):
+    """Changes when the figure's picture, or the way its details are found, changes."""
+    with open(figure_image(figure_id), "rb") as f:
+        return hashlib.sha256(f.read() + f"{COMPARE_SIDE} {MAX_DETAILS}".encode()).hexdigest()
+
+
+def save_details(figure_ids):
+    """Write every figure's details to the file. What a detail looks like is 128 whole numbers from 0 to 255."""
+    arrays = {}
+    for figure_id in figure_ids:
+        with Image.open(figure_image(figure_id)) as picture:
+            points, looks, size = details(picture)
+        arrays.update({f"{figure_id}/points": points, f"{figure_id}/looks": looks.astype(np.uint8),
+                       f"{figure_id}/size": np.array(size), f"{figure_id}/fingerprint": np.array(fingerprint(figure_id))})
+    np.savez_compressed(FIGURE_DETAILS_PATH, **arrays)
+
+
+def saved_details():
+    """{figure id: details} from the file, leaving out figures that have changed. Empty without a usable file."""
+    if not os.path.exists(FIGURE_DETAILS_PATH):
+        return {}
+    try:
+        with np.load(FIGURE_DETAILS_PATH, allow_pickle=False) as f:
+            ids = [name.removesuffix("/fingerprint") for name in f.files if name.endswith("/fingerprint")]
+            return {i: (f[f"{i}/points"], f[f"{i}/looks"].astype(np.float32), tuple(f[f"{i}/size"].tolist()))
+                    for i in ids if os.path.exists(figure_image(i)) and str(f[f"{i}/fingerprint"]) == fingerprint(i)}
+    except Exception:  # a damaged file only costs time
+        logging.exception("Couldn't read %s", FIGURE_DETAILS_PATH)
+        return {}
 
 
 def matching_places(photo, figure):
@@ -159,7 +200,7 @@ def match(collection, photo, trace=None):
     return found
 
 
-def answer_photo(collection, photo, question=None, trace=None):
+def answer_photo(collection, photo, question=None, trace=None, on_wait=None):
     """Answer a question about a prepared photo. Returns what answer_query returns, plus:
       status  "no_figure_match" when the photo isn't one of the figures
       figure  the matched figure, as match() gives it, or None
@@ -169,5 +210,5 @@ def answer_photo(collection, photo, question=None, trace=None):
         return {"answer": NO_MATCH_MESSAGE, "status": "no_figure_match", "declined": True, "citations": [],
                 "model": None, "route": "all", "mission": None, "figure": None}
     result = rag_system.answer_query(collection, question or DEFAULT_QUESTION, trace=trace,
-                                     mission=figure["report"], figure=figure["figure"])
+                                     mission=figure["report"], figure=figure["figure"], on_wait=on_wait)
     return {**result, "figure": figure}

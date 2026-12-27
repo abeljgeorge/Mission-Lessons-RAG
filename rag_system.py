@@ -2,6 +2,7 @@ import json
 import logging
 import os
 import re
+import threading
 import time
 
 import chromadb
@@ -98,6 +99,22 @@ MAX_RETRIES = 5
 REQUEST_TIMEOUT_SECONDS = 60
 RETRYABLE_CODES = {429, 500, 503, 504}
 
+# How long a reader waits when Gemini is busy (D-067). An answer normally takes 2 to 8 seconds. A new try never
+# starts after GIVE_UP_SECONDS, so the longest wait is that plus one request: a minute.
+READER_TIMEOUT_SECONDS = 20
+GIVE_UP_SECONDS = 40
+
+
+class Patience:
+    """How long one question may keep trying, shared by all its requests. `on_wait` is called before each new try."""
+
+    def __init__(self, on_wait=None):
+        self.deadline = time.monotonic() + GIVE_UP_SECONDS
+        self.on_wait = on_wait
+
+    def allows(self, wait):
+        return time.monotonic() + wait < self.deadline
+
 
 def is_daily_quota_error(exc):
     """True for a 429 from a per-day quota: retrying can't help until the quota resets."""
@@ -110,9 +127,15 @@ def _server_retry_delay(exc):
     return float(match.group(1)) if match else None
 
 
-def _call_with_retry(fn, *args, attempts=MAX_RETRIES, first_delay=2, **kwargs):
+def is_busy_error(exc):
+    """Gemini can't answer now but probably can soon: overloaded, too slow, or too many questions this minute."""
+    return is_overload(exc) or (isinstance(exc, errors.APIError) and exc.code == 429 and not is_daily_quota_error(exc))
+
+
+def _call_with_retry(fn, *args, attempts=MAX_RETRIES, first_delay=2, patience=None, **kwargs):
     """Call fn, retrying timeouts and retryable API errors up to `attempts` times in all.
 
+    With `patience`, it also stops when the reader has waited long enough.
     Every attempt counts against a daily request quota, failed ones included (D-041).
     """
     delay = first_delay
@@ -120,34 +143,41 @@ def _call_with_retry(fn, *args, attempts=MAX_RETRIES, first_delay=2, **kwargs):
         try:
             return fn(*args, **kwargs)
         except httpx.TimeoutException as e:
-            # No response within REQUEST_TIMEOUT_SECONDS: the server is likely overloaded.
+            # No response in time: the server is likely overloaded.
             if attempt == attempts:
                 raise
-            print(f"[timeout] {type(e).__name__} - retrying in {delay}s (attempt {attempt}/{attempts})...")
-            time.sleep(delay)
-            delay = min(delay * 2, 60)
+            wait, problem = delay, f"[timeout] {type(e).__name__}"
+            error = e
         except errors.APIError as e:
             if e.code not in RETRYABLE_CODES or attempt == attempts or is_daily_quota_error(e):
                 raise
             # A per-minute quota says how long to wait; backing off by less just fails again.
-            wait = max(delay, (_server_retry_delay(e) or 0) + 1)
-            print(f"[{e.code}] {e.message[:120]} - retrying in {wait:.0f}s (attempt {attempt}/{attempts})...")
-            time.sleep(wait)
-            delay = min(delay * 2, 60)
+            wait, problem = max(delay, (_server_retry_delay(e) or 0) + 1), f"[{e.code}] {(e.message or '')[:120]}"
+            error = e
+        if patience and not patience.allows(wait):
+            print(f"{problem} - giving up: the reader has waited long enough (attempt {attempt}/{attempts})")
+            raise error
+        print(f"{problem} - retrying in {wait:.0f}s (attempt {attempt}/{attempts})...")
+        if patience and patience.on_wait:
+            patience.on_wait()
+        time.sleep(wait)
+        delay = min(delay * 2, 60)
 
 
 _client = None
+_client_lock = threading.Lock()
 
 
 def get_client():
     """Gemini client, created on first use so importing this module needs no API key."""
     global _client
-    if _client is None:
-        # Without a timeout, a call to an overloaded model can hang for good (stage 1 eval).
-        _client = genai.Client(
-            api_key=os.environ["GEMINI_API_KEY"],
-            http_options=types.HttpOptions(timeout=REQUEST_TIMEOUT_SECONDS * 1000),  # milliseconds
-        )
+    with _client_lock:  # two made at once: the first is thrown away, and closes while still in use
+        if _client is None:
+            # Without a timeout, a call to an overloaded model can hang for good (stage 1 eval).
+            _client = genai.Client(
+                api_key=os.environ["GEMINI_API_KEY"],
+                http_options=types.HttpOptions(timeout=REQUEST_TIMEOUT_SECONDS * 1000),  # milliseconds
+            )
     return _client
 
 
@@ -189,32 +219,39 @@ def saved_embeddings():
     return _saved_embeddings
 
 
-def embed_texts(texts, task_type):
+def embed_texts(texts, task_type, patience=None):
     """One embedding per text. Questions the app offers come from the saved file, at no request."""
     saved = saved_embeddings() if task_type == "RETRIEVAL_QUERY" else {}
     missing = list(dict.fromkeys(t for t in texts if t not in saved))
-    new = dict(zip(missing, _embed(missing, task_type))) if missing else {}
+    new = dict(zip(missing, _embed(missing, task_type, patience))) if missing else {}
     return [saved[t] if t in saved else new[t] for t in texts]
 
 
-def _embed(texts, task_type):
+def _embed(texts, task_type, patience=None):
     result = _call_with_retry(
         get_client().models.embed_content,
         model=EMBEDDING_MODEL,
         contents=texts,
-        config=types.EmbedContentConfig(task_type=task_type),
+        config=types.EmbedContentConfig(task_type=task_type, http_options=_time_limit(patience)),
+        patience=patience,
     )
     return [e.values for e in result.embeddings]
 
 
-def answer_query(collection, query, trace=None, mission=None, search_text=None, figure=None):
+def _time_limit(patience):
+    """A shorter time limit for a request that a reader is waiting for; None keeps the client's own."""
+    return types.HttpOptions(timeout=READER_TIMEOUT_SECONDS * 1000) if patience else None
+
+
+def answer_query(collection, query, trace=None, mission=None, search_text=None, figure=None, on_wait=None):
     """Answer a question from the reports.
 
     `mission` ("mco" or "apollo13") limits search to one report when the app knows the
     context, such as a mission card or a follow-up. `search_text` is searched for in place of the
     question, for a question the app offers whose own words miss the evidence (D-047); the answer
     model still gets the question itself. `figure` is the id of a figure the question is about, matched
-    from a reader's photo (D-059): it's always the first excerpt. Returns a dict:
+    from a reader's photo (D-059): it's always the first excerpt. `on_wait` is called each time Gemini
+    is busy and has to be asked again. If it stays busy, the error is raised (D-067). Returns a dict:
       answer     text shown to the reader, with citation markers [1], [2] ... in order
       status     answered | not_in_reports | refused | weak_evidence | uncited | error
       declined   True unless status is "answered"
@@ -224,8 +261,9 @@ def answer_query(collection, query, trace=None, mission=None, search_text=None, 
       query_embedding   the question's embedding, used to pick follow-up questions
     If `trace` is a list, one dict per step is appended to it, for "How this answer was found".
     """
+    patience = Patience(on_wait)
     started = time.perf_counter()
-    query_embedding = embed_texts([search_text or query], task_type="RETRIEVAL_QUERY")[0]
+    query_embedding = embed_texts([search_text or query], task_type="RETRIEVAL_QUERY", patience=patience)[0]
     _trace(trace, "embed", started, model=EMBEDDING_MODEL, dimensions=len(query_embedding))
 
     started = time.perf_counter()
@@ -258,7 +296,7 @@ def answer_query(collection, query, trace=None, mission=None, search_text=None, 
     contents = f"{excerpts}\n{note}\nQuestion: {query}\n{LAST_CHECKS}"
 
     started = time.perf_counter()
-    status, text, model, stray = _write_answer(contents, collection, query)
+    status, text, model, stray = _write_answer(contents, collection, query, patience)
     result["model"] = model
     if status == "error":
         _trace(trace, "generate", started, model=model, status="error")
@@ -292,20 +330,21 @@ def _read_reply(raw):
         return "error", ""
 
 
-def _write_answer(contents, collection, query):
+def _write_answer(contents, collection, query, patience=None):
     """(status, text, model, stray words). An answer with a word that doesn't belong is asked for once more (D-064).
 
     `stray words` are those of the first answer, [] normally. If the second has some too, the one with fewer is
-    used: a word in both is most likely an ordinary one that isn't on the list.
+    used: a word in both is most likely an ordinary one that isn't on the list. The second gets one try, and
+    only if the reader hasn't waited long already (D-067).
     """
-    raw, model = _generate(contents)
+    raw, model = _generate(contents, patience)
     status, text = _read_reply(raw)
     known = _keyword_index(collection).stems
     stray = stray_words.find(text, known, query) if status == "answered" else []
-    if stray:
+    if stray and (patience is None or patience.allows(0)):
         logging.warning("Words that don't belong in the answer, asking again: %s", stray)
         try:
-            second, _ = _generate(contents)
+            second, _ = _generate(contents, patience, attempts=1)
         except (errors.APIError, httpx.HTTPError):
             logging.warning("Asking again failed; the first answer is used")
         else:
@@ -588,24 +627,26 @@ TEST_MODEL_ATTEMPTS = 2
 TEST_MODEL_RETRY_WAIT_SECONDS = 60
 
 
-def _is_overload(exc):
+def is_overload(exc):
     """The model is busy rather than broken: 503 high demand, 504 deadline expired, or no reply in time."""
     return isinstance(exc, httpx.TimeoutException) or (isinstance(exc, errors.APIError) and exc.code in (503, 504))
 
 
-def _generate(contents):
+def _generate(contents, patience=None, attempts=MAX_RETRIES):
     """Write an answer with `answer_model`. Returns (text, model). There's no second model to fall
     back on: readers only get answers from the model that was graded (D-048)."""
+    retries = {"attempts": attempts, "patience": patience}
+    if answer_model == TEST_MODEL:
+        patience = None
+        retries = {"attempts": TEST_MODEL_ATTEMPTS, "first_delay": TEST_MODEL_RETRY_WAIT_SECONDS}
     config = types.GenerateContentConfig(
+        http_options=_time_limit(patience),
         system_instruction=SYSTEM_PROMPT,
         temperature=0.2,
         response_mime_type="application/json",
         response_schema=ANSWER_SCHEMA,
         thinking_config=types.ThinkingConfig(thinking_level=ANSWER_THINKING),
     )
-    retries = {}
-    if answer_model == TEST_MODEL:
-        retries = {"attempts": TEST_MODEL_ATTEMPTS, "first_delay": TEST_MODEL_RETRY_WAIT_SECONDS}
     response = _call_with_retry(
         get_client().models.generate_content, model=answer_model, contents=contents, config=config, **retries,
     )

@@ -151,6 +151,8 @@ def footer():
 
 
 START_OVER = "start over"
+TRY_AGAIN = "try again"
+BUSY_WAITING = "The AI service that writes the answers is busy. Still trying, for up to a minute..."
 ROUTE_TEXT = {
     "one": "only the {mission} report, because the question is about that mission",
     "both": "each report separately, because the question is about both missions",
@@ -171,14 +173,21 @@ def waiting_view(question, photo=False):
     Streamlit leaves the previous page's elements up, still clickable, until a run ends, and a click
     then would stop the answer and start it again. So the panel, follow-ups and buttons of the last
     answer are each replaced here by a single element, and the question box is locked.
+    Returns a function that says Gemini is busy, for when the answer takes longer.
     """
     st.html(f'<h1 class="question">{html.escape(question)}</h1>')
     doing = "Looking for your picture in the reports..." if photo else "Searching the reports..."
-    st.html(f'<div class="waiting" role="status">{doing}</div>')
+    panel = st.empty()
+
+    def show(message):
+        panel.html(f'<div class="waiting" role="status">{message}</div>')
+
+    show(doing)
     st.empty()
     st.empty()
     footer()
     question_box(disabled=True)
+    return lambda: show(BUSY_WAITING)
 
 
 def answer_html(text):
@@ -196,19 +205,22 @@ def quote_html(text):
 
 
 def answer_view(question, answer, asked, photo=None):
-    """One answered question. Returns the Question picked next, START_OVER, or None."""
+    """One answered question. Returns the Question picked next, START_OVER, TRY_AGAIN, or None."""
     picked = None
     matched = answer["figure"]
     with answer_panel(question):
         if photo:
             show_match(photo, matched)
         st.html(answer_html(answer["content"]))
+        if answer["failed"] and st.button("Try again", key="pill-retry"):
+            picked = TRY_AGAIN
         shown = [c for c in answer["citations"] if c.get("figure") and not (photo and c["figure"] == matched["figure"])]
         for c in shown[:MAX_FIGURES]:
             show_figure(c)
         for c in answer["citations"]:
             show_source(c)
-        show_workflow(answer["trace"])
+        if not answer["failed"]:
+            show_workflow(answer["trace"])
     with st.container(key="explore"):
         st.markdown("Keep exploring" if answer["citations"] else "Questions the reports can answer")
         for n, q in enumerate(answer["follow_ups"]):

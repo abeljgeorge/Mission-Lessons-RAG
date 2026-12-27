@@ -24,6 +24,7 @@ from rag_system import (
     answer_query,
     embed_texts,
     get_client,
+    is_busy_error,
     is_daily_quota_error,
     load_collection,
 )
@@ -78,36 +79,41 @@ def offered_vectors():
     return embed_texts([q.text for q in questions.ALL], task_type="RETRIEVAL_QUERY")
 
 
-def answer(text, mission=None, search_text=None, photo=None, figure=None):
+def answer(text, mission=None, search_text=None, photo=None, figure=None, on_wait=None):
     """Run one question. Returns what the answer view shows.
 
     `photo` is a picture just sent, `figure` the one an earlier photo matched and this question follows.
+    `on_wait` is called when Gemini is busy and has to be asked again. If it stays busy, the reader gets a
+    Try again button, so the question or photo doesn't have to be entered twice (D-067).
     """
-    trace, result = [], {}
+    trace, result, failed = [], {}, False
     try:
         if photo:
-            result = photos.answer_photo(collection, photo, text, trace=trace)
+            result = photos.answer_photo(collection, photo, text, trace=trace, on_wait=on_wait)
             figure = result["figure"]
         else:
             result = answer_query(collection, text, trace=trace, mission=mission, search_text=search_text,
-                                  figure=figure and figure["figure"])
-        content = result["answer"]
+                                  figure=figure and figure["figure"], on_wait=on_wait)
+        content, failed = result["answer"], result["status"] == "error"
         unanswered.record(text, result)
     except Exception as e:
         logging.exception("answer_query failed")
         if is_daily_quota_error(e):
             content = "The assistant has reached its daily question limit. Please try again tomorrow."
+        elif is_busy_error(e):
+            failed, content = True, ("The AI service that writes the answers is too busy right now, so your question "
+                                     "hasn't been answered. This is usually temporary. Please try again in a minute.")
         else:
-            content = "Sorry, something went wrong while answering. Please try again in a moment."
+            failed, content = True, "Sorry, something went wrong while answering. Please try again in a moment."
     try:
         vectors = offered_vectors() if result else None
     except Exception:
         logging.exception("Couldn't embed the offered questions; follow-ups use the list order")
         vectors = None
     follow = questions.follow_ups(text, st.session_state.asked, vectors, result.get("query_embedding"),
-                                  mission=result.get("mission"))
+                                  mission=result.get("mission", mission))
     return {"content": content, "citations": result.get("citations", []), "trace": trace,
-            "mission": result.get("mission"), "follow_ups": follow, "figure": figure}
+            "mission": result.get("mission", mission), "follow_ups": follow, "figure": figure, "failed": failed}
 
 
 def ask(text, mission=None, photo=None, figure=None):
@@ -161,9 +167,9 @@ notice = st.session_state.pop("notice", None)
 if current is None:
     picked = ui.start_screen(st.session_state.asked)
 elif current["answer"] is None:
-    ui.waiting_view(current["question"], photo=bool(current["photo"]))
+    say_busy = ui.waiting_view(current["question"], photo=bool(current["photo"]))
     current["answer"] = answer(current["question"], current["mission"], current["search"], current["photo"],
-                               current["figure"])
+                               current["figure"], on_wait=say_busy)
     st.rerun()
 else:
     picked = ui.answer_view(current["question"], current["answer"], st.session_state.asked, current["photo"])
@@ -172,6 +178,9 @@ typed, upload = ui.question_box(notice=notice)
 
 if picked == ui.START_OVER:
     st.session_state.current = None
+    st.rerun()
+elif picked == ui.TRY_AGAIN:
+    current["answer"] = None
     st.rerun()
 elif picked:
     ask(picked.text, picked.mission)

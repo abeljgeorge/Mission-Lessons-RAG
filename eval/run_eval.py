@@ -113,10 +113,10 @@ def summarize(results):
         print(f"Figure cited: {sum(figures)}/{len(figures)}")
     images = [r for r in results.values() if r.get("image")]
     if images:
-        print(f"Images with the right outcome: {sum(bool(r['image_ok']) for r in images)}/{len(images)} "
-              f"(matched to the right figure: {sum(bool(r['image_ok']) for r in images if r['figure'])}"
+        print(f"Images with the right outcome: {sum(bool(r.get('image_ok')) for r in images)}/{len(images)} "
+              f"(matched to the right figure: {sum(bool(r.get('image_ok')) for r in images if r['figure'])}"
               f"/{sum(bool(r['figure']) for r in images)}, others declined: "
-              f"{sum(bool(r['image_ok']) for r in images if not r['figure'])}/{sum(not r['figure'] for r in images)})")
+              f"{sum(bool(r.get('image_ok')) for r in images if not r['figure'])}/{sum(not r['figure'] for r in images)})")
     print("Answers are graded by reading results.json against expected_answer (D-028).")
 
 
@@ -214,7 +214,7 @@ def main():
             quota_exhausted = is_daily_quota_error(e)
             # On the test model, an overload hits every question alike, and each try
             # spends daily quota: stop and run again later the same day (D-041).
-            overloaded = args.test_model and rag_system._is_overload(e)
+            overloaded = args.test_model and rag_system.is_overload(e)
             print(f"    ERROR {record['error'][:200]}")
             earlier = results.get(q["id"])
             if earlier and earlier.get("answer") is not None:

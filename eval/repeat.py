@@ -32,7 +32,7 @@ _embeddings = {}
 _embed, _generate = rag_system.embed_texts, rag_system._generate
 
 
-def embed_once(texts, task_type):
+def embed_once(texts, task_type, patience=None):
     with _lock:
         for t in texts:
             if (t, task_type) not in _embeddings:
@@ -40,12 +40,12 @@ def embed_once(texts, task_type):
         return [_embeddings[t, task_type] for t in texts]
 
 
-def generate_in_turn(contents):
+def generate_in_turn(contents, *args, **kwargs):
     with _lock:
         start = max(_next[0], time.time())
         _next[0] = start + SECONDS_BETWEEN_CALLS
     time.sleep(max(0, start - time.time()))
-    return _generate(contents)
+    return _generate(contents, *args, **kwargs)
 
 
 def ask(collection, q):

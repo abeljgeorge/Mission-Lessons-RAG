@@ -519,7 +519,7 @@ Template:
 - Date: 2026-12-26 · Stage: 7 · Status: Decided.
 - Decision: one photo is processed at a time, figures are prepared one after another, and a large photo is made smaller while it's opened.
 - Why: Streamlit Community Cloud guarantees 690 MB (2.7 GB at most). The first photo took the app to 993 MB. Now the highest is 637 MB, with a 48-megapixel photo. Normal use is about 410 MB. Measured on Windows, so it has to be checked again once the app is online.
-- Cost: the first photo after a start takes about 5 seconds, and photos sent at the same moment wait for each other, under 1 second each.
+- Cost: the first photo after a start takes about 5 seconds (no longer, since D-066), and photos sent at the same moment wait for each other, under 1 second each.
 
 ## D-063. "MCC" is written out in the descriptions of figures 4-14 and 4-15
 - Date: 2026-12-27 · Stage: 7 · Status: Decided (owner approved 2026-12-27).
@@ -540,3 +540,22 @@ Template:
 - Date: 2026-12-27 · Stage: 7 · Status: Decided (owner approved 2026-12-27).
 - Decision: "PC + 2 hr for a Pacific landing (79:28)" became "an engine burn at PC + 2 hr (79:28) to move the landing point to the Pacific". The labels stay as printed. The figure was embedded again.
 - Why: 1 of 6 answers to a photo of the figure called it "a landing event at 79:28". Page 202 of the report describes the burn.
+
+## D-066. The figures' details are saved in a file
+- Date: 2026-12-27 · Stage: 7 · Status: Decided.
+- Decision: `data/figure_details.npz` (6.6 MB) holds the small details that photos are compared with, for all 28 figures. `tools/save_figure_details.py` makes it, and must be run again after a figure is added or its picture changes. It uses no Gemini requests.
+- Why: the app worked them out again after every start, so the first photo waited 5 to 10 seconds. Now matching the first photo takes 1.2 seconds instead of 6.3, the same as later ones. Matching is unchanged: identical results on the 20 test pictures and 8 phone photos.
+- If the file is missing or damaged, or a figure's picture or the settings have changed, the app works out those details as before and says so in its log.
+- Not chosen: working them out in the background at each start (a photo sent early would still wait, and it takes memory just as the app starts); saving fewer details per figure (a smaller file, but every match would have to be tested again).
+
+## D-067. When Gemini is busy, the reader is told, waits a minute at most, and can try again
+- Date: 2026-12-27 · Stage: 7 · Status: Decided. Changes D-025 for the app: 20 seconds per request instead of 60.
+- Decision:
+  - A request is given up after 20 seconds. No new try starts after 40 seconds, so the longest wait is about a minute. The limit covers all the requests of one question together.
+  - While it keeps trying, the page says that the AI service is busy.
+  - If it still fails, the message says that the service is too busy, that this is usually temporary, and to try again in a minute. A Try again button asks the same question, with its photo.
+  - Any other error gets the button too. The daily limit doesn't, because trying again can't help.
+  - The second try for a stray word (D-064) gets one attempt, and only within the 40 seconds.
+- Why: 3 of 75 test questions failed through all 5 tries on 2026-12-27. With 60 seconds for each request, a reader could have waited over 5 minutes, then seen "something went wrong" and had to enter everything again. 30 normal answers took 1.9 to 8.3 seconds, so 20 seconds is plenty.
+- Cost: questions still fail while Gemini is overloaded for longer than this. Building the index keeps the 60 seconds.
+- Not chosen: a second model as a backup (its answers haven't been graded, D-048); more tries (a longer wait, and failed tries count against the daily limit, D-041); billing (owner stays on the free tier).

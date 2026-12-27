@@ -51,6 +51,7 @@ On Streamlit Community Cloud, put the same two settings in the app's Secrets.
 python ingest.py        # build or update the index from data/ (resumes after a quota stop)
 streamlit run app.py    # the web app
 streamlit run tools/review_figures.py   # check and approve figure descriptions, then run ingest.py
+python tools/save_figure_details.py     # after changing a figure's picture: speeds up the first photo
 python rag_system.py    # questions in the terminal
 python eval/run_eval.py # run the test set
 ```
@@ -67,6 +68,7 @@ You can also add a photo or screenshot of a figure. The app compares its small d
 - [Build plan](docs/BUILD_PLAN.md): stages, tasks and tests
 - [Decisions](docs/DECISIONS.md): every decision and why
 - [Build log](docs/BUILD_LOG.md): what was done in each session
+- [Test results](docs/eval-results.md): 50 tests, every miss and what the results don't show
 
 ## Licence
 

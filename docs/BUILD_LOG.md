@@ -15,6 +15,32 @@ Template:
 
 ---
 
+## 2026-12-27 · Stage 7: busy Gemini, faster first photo, test report
+
+- **Done:**
+  - When Gemini is busy: a message while the app keeps trying, a wait of about a minute at most, and a Try again button (D-067).
+  - The figures' details are saved in a file, so the first photo is as fast as later ones (D-066).
+  - The test report: [eval-results.md](eval-results.md). Every pass bar in the product plan is met.
+  - Small fixes: an image test that fails no longer stops `run_eval.py` at the summary. Two questions starting at the same moment can no longer close each other's Gemini connection; that was seen once in `eval/repeat.py`, and the app itself opens the connection at its start. "Impending" is on the list of everyday words.
+- **Tests:**
+
+  | Test | Result |
+  | --- | --- |
+  | 30 typed tests, run again | 30 of 30, no wrong details |
+  | 20 image tests, run again | 20 of 20, no wrong details |
+  | Busy Gemini in the real app, with pretend errors | 16 of 16: it recovers, it stays busy, with a photo, on a phone-sized window, daily limit, another error |
+  | Longest wait, worked out with pretend errors | 51 seconds |
+  | Matching with and without the saved file, 28 pictures | identical |
+  | Saved file with a changed figure, a missing figure, or damaged | same details as without it |
+  | Screen and upload checks | 20 of 20 and 15 of 15 |
+
+  - The saved results in `eval/` are still those of the scored run earlier today. The 25 figure questions weren't run again: nothing that's sent to Gemini changed.
+  - Time per answer: 1.9 to 8.3 seconds. 6 of 36 requests got "overloaded" (503) first, and all recovered.
+  - Highest memory use: 638 MB, as before.
+- **Found:** the owner sees no test row in the Google Sheet. The script answers "ok" when it's sent a row, and nothing was saved to the local file instead. A second test row was sent today. Not solved yet: the script may be attached to a different Sheet, or write to another tab.
+- **Decisions:** D-066, D-067.
+- **Next:** find the test row, then put the app online.
+
 ## 2026-12-27 · Stage 7: stray words and the route figure
 
 - **Done:**
