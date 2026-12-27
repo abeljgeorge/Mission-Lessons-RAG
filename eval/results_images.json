@@ -23,7 +23,7 @@
       ],
       "width": 900
     },
-    "answer": "The photograph shows the service module against dark space, with bay 4 open and damaged [1]. Labels on the photograph mark fuel cells 1 and 3, the locations of oxygen tank 2, the oxygen panel and the hydrogen tank, and the damaged reflector and feeder horn of the high gain antenna [1].",
+    "answer": "The report shows an inflight photograph of the service module against dark space, with bay 4 open and damaged [1]. Labels mark fuel cells 1 and 3, the locations of oxygen tank 2, the oxygen panel and the hydrogen tank, and the damaged reflector and feeder horn of the high gain antenna [1].",
     "status": "answered",
     "citations": [
       {
@@ -36,11 +36,7 @@
     ],
     "retrieved_chunks": [
       "Apollo 13 report, page 8. Photo: Inflight photograph of service module showing damage to bay 4\nPhoto: Inflight photograph of service module showing damage to bay 4. This black and white photo, taken in flight, shows the service module against dark space, with bay 4 open and damaged. Labels mark fuel cells 1 and 3, the locations of oxygen tank 2, the oxygen panel and the hydrogen tank, and the damaged reflector and feeder horn of the high gain antenna. Labels: CM/SM umbilical; RCS quad C; Fuel cells 1 and 3; Oxygen tank 2 location; Oxygen panel location; Hydrogen tank location; Damaged reflector and feeder horn of high gain antenna.; Bay 4; Access panel; ECS radiator; Scan antenna; RCS quad B.",
-      "Apollo 13 report, page 115. Figure 4-3: Nominal and adverse tolerance cases\nFigure 4-3: Nominal and adverse tolerance cases. These two drawings show the coupling between the fill tube and the probe inside the oxygen tank, side by side: the adverse tolerance case on the left and the nominal tolerance case on the right. A table gives the maximum, nominal and minimum of dimensions a to e. Labels: Fill tube; Probe; Adverse tolerance case; Nominal tolerance case; Dimension a depends on value of e; a: max 0.28, nominal 0.24, min 0.16; b: max 1.095, nominal 1.080, min 1.065; c: max 0.26, nominal 0.20, min 0.14; d: max 1.45, nominal 1.43, min 1.41; e: max column 18°, nominal 21°, min column 24°.",
-      "Apollo 13 report, page 120. Figure 4-6: Oxygen tank shelf\nFigure 4-6: Oxygen tank shelf. This color photo shows the oxygen tank shelf inside the open bay of the service module. A large bare metal sphere sits through the shelf at left center, and the bay around it is lined with crumpled silver foil. A dark, shiny metal dome shows at the bottom, and the lower ends of the fuel cells show at the top. The report's text on page 124 says the sphere is oxygen tank no. 2.",
-      "Apollo 13 report, page 114. Figure 4-3: Nominal and adverse tolerance cases\nFigure 4-3: Nominal and adverse tolerance cases. These three drawings show the coupling between the fill tube and the probe inside the oxygen tank, for three cases: worst case long, nominal dimensions and worst case short. In the worst case short drawing, the coupling doesn't reach into the fill tube opening. A table gives dimensions a to e for each case. Labels: Worst case long; Nominal dimensions; Worst case short; Dimension a depends on value of e; a: worst long 0.28, nominal 0.24, worst short 0.16; b: worst long 1.095, nominal 1.080, worst short 1.065; c: worst long 0.26, nominal 0.20, worst short 0.14; d: worst long 1.41, nominal 1.43, worst short 1.45; e: worst long 18°, nominal 21°, worst short 24°.",
-      "Apollo 13 report, page 112. Figure 4-1: Oxygen tank no. 2 internal components\nFigure 4-1: Oxygen tank no. 2 internal components. This simplified cross-section shows the inside of oxygen tank no. 2, a round tank with an insulated wall and a dome on top. Two vertical tubes stand side by side in the middle: the capacitance gage with the temperature sensor near its top, and the heater tube with a fan motor at each end and thermostats near the top. Outside the tank, a supply line leads to the fuel cell/ECS, a pressure transducer, a pressure switch and a relief valve that opens overboard. Labels: Blowout disc; Closeout cap; Supply line; To fuel cell/ECS; Pressure transducer; Pressure switch; Relief valve; Overboard; Temperature sensor; Capacitance gage; Fan motor; Thermostat; Heater; Insulation.",
-      "Apollo 13 report, page 119. Figure 4-5: Fuel cells shelf\nFigure 4-5: Fuel cells shelf. This color photo shows the fuel cell shelf inside the open bay of the service module. Two large metal cylinders, the fuel cells, stand side by side with wiring and piping around them. The rounded top of a metal tank shows below the shelf, at the lower left. The report's text on page 124 says fuel cell 1 is on the right, fuel cell 3 on the left, fuel cell 2 behind them, and the tank is oxygen tank no. 2.",
+      "Apollo 13 report, page 111. Chapter 4, part 2 (Oxygen tank no. 2 history), Design\nheaters passes through the head of the quantity probe to a conduit in the dome. From there the wiring runs to a connector which ties it electrically to the appropriate external circuits in the CSM. The routing of wiring and lines from the tank through the dome is shown in figure 4-2. As shown in figure 4-2, the fill line from the exterior of the SM enters the oxygen tank and connects to the inner cylinder of the capacitance gage through a coupling of two Teflon adapters or sleeves and a short length of Inconel tubing. The dimensions and tolerances selected are such that if \"worst case\" variations in an actual system were to occur, the coupling might not reach from the fill line to the gage cylinder (fig. 4-3). Thus, the variations might be such that a very loose fit would result.",
       "Apollo 13 report, page 135. Chapter 4, part 3 (The-apollo 13 flight)\nhapter, \"Summary Analysis of the Accident.\" It is now clear that oxygen tank no. 2 or its associated tubing lost pressure integrity because of combustion within the tank, and that effects of oxygen escaping from the tank caused the removal of the panel covering bay 4 and a relatively slow leak in oxygen tank no. 1 or its lines or valves. Photos of the SM taken by the crew later in the mission show the panel missing, the fuel cells on the shelf above the oxygen shelf tilted, and the high-gain antenna damaged. The resultant loss of oxygen made the fuel cells inoperative, leaving the CM with batteries normally used only during reentry as the sole power source and with only that oxygen contained in a surge tank and repressurization packages (used to repressurize the CM after cabin venting).",
       "Apollo 13 report, page 173. Chapter 5, part 2 (Assessment of accident), Secondary effects of tank failure, finding 2\nA 'bang\" as heard by the crew.\n\nSpacecraft motion as felt by the crew and as measured by the attitude control system and the accelerometers in the command module (CM).\n\nMomentary loss of telemetry.\n\nClosing of several valves by shock loading.\n\nLoss of integrity of the oxygen tank no. 1 system.\n\nSlight temperature increases in bay 4 and adjacent sectors of the SM. Loss of the panel covering bay 4 of the SM, as observed and photographed by the crew.\n\nDisplacement of the fuel cells as photographed by the crew.\n\nDamage to the high-gain antenna as photographed by the crew.\n\nb. The panel covering of bay 4 could be blown off by pressurization of the bay. About 25 psi of uniform pressure in bay 4 is required to blow off the panel. c. The various bays and sectors of the SM are interconnected with open passages so that all would be pressurized if any one were supplied with a pressurant at a relatively slow rate\n\nd. The CM attachments would be failed by an average pressure of about 10 psi on the CM heat shield and this would separate the CM from the SM.\n\nDeterminations"
     ],
@@ -51,23 +47,7 @@
       ],
       [
         "apollo13",
-        115
-      ],
-      [
-        "apollo13",
-        120
-      ],
-      [
-        "apollo13",
-        114
-      ],
-      [
-        "apollo13",
-        112
-      ],
-      [
-        "apollo13",
-        119
+        111
       ],
       [
         "apollo13",
@@ -107,11 +87,7 @@
     "figure_cited": null,
     "distances": [
       0.0,
-      0.305,
-      0.307,
-      0.31,
-      0.303,
-      0.305,
+      0.311,
       0.056,
       0.08
     ],
@@ -144,7 +120,7 @@
       ],
       "width": 900
     },
-    "answer": "The picture shows the Apollo command and service module standing in a ground test, with the bay 4 panel removed so the inside of the bay can be seen [1]. White labels point to parts in and around the open bay, including fuel cells 1 and 3, oxygen tank 2, the oxygen panel, and a hydrogen tank [1]. The cone-shaped command module is on top, and three people in hard hats stand at the bottom left [1]. Two oxygen tanks are mounted on a shelf in bay 4 of the service module [2].",
+    "answer": "The black and white photo shows the Apollo command and service module standing in a ground test with the bay 4 panel removed [1]. White labels point to parts in and around the open bay, including fuel cells, an oxygen tank, an oxygen panel, and a hydrogen tank [1]. Two oxygen tanks are mounted on a shelf in bay 4 of the service module [2].",
     "status": "answered",
     "citations": [
       {
@@ -166,8 +142,6 @@
       "Apollo 13 report, page 7. Photo: CSM in ground test with bay 4 panel removed\nPhoto: CSM in ground test with bay 4 panel removed. This black and white photo shows the Apollo command and service module standing in a ground test, with the bay 4 panel removed so the inside of the bay can be seen. White labels point to parts in and around the open bay, including fuel cells 1 and 3, oxygen tank 2, the oxygen panel and a hydrogen tank. The cone-shaped command module is on top. Three people in hard hats stand at the bottom left. Labels: CM/SM umbilical; Fuel cell 1; Fuel cell 3; RCS quad B; Oxygen tank 2; Oxygen panel; Command module; RCS quad C; Hydrogen tank; Ground test equipment; ECS radiator.",
       "Apollo 13 report, page 152. Chapter 4, part 5 (Apollo-13 recovery), Understanding the problem\nThe Lunar Module Pilot was in the tunnel between the CSM and the LM, returning to the CSM. The command Module Pilot was in the left-hand couch, monitoring spacecraft performance. Because of the master alarm indicating low voltage, the CMP moved across to the right-hand couch where CSM voltages can be observed. He reported that voltages were \"looking good\" at 55:56:10. At this time, main bus B had recovered and fuel cell 3 did not fail for another 1-1/2 minutes. He also reported fluctuations in the oxygen tank no. 2 quantity, followed by a return to the off-scale high position. (See fig. 4-13 for CM panel arrangement). When fuel cells 1 and 3 electrical output readings went to zero, the ground controllers could not be certain that the cells had not somehow been disconnected from their respective busses and were not otherwise all right. Attention continued to be focused on electrical Problems.",
       "Apollo 13 report, page 116. Chapter 4, part 2 (Oxygen tank no. 2 history), Design\nerature and pressure which assures that it is a homogeneous, single-phase fluid. The burst pressure of the oxygen tank is about 2200 psi at -150° F, over twice the normal operating pressure at that temperature. The relief valve is designed to relieve pressure in the oxygen tank overboard at a pressure of approximately 1000 psi. The oxygen tank dome is open to the vacuum between the inner and outer tank shell and contains a rupture disc designed to blow out at about 75 psi. The approximate amounts of principal materials within the oxygen tank are set forth in table 4-I.",
-      "Apollo 13 report, page 154. Figure 4-13: Main display panel\nFigure 4-13: Main display panel. This black and white photo shows the right half of the main display panel in the command module. The panel is covered with rows of switches, dials and vertical gauges, and a second panel is angled along the right side.",
-      "Apollo 13 report, page 122. Figure 4-8: Inside view of panel covering bay 4\nFigure 4-8: Inside view of panel covering bay 4. This color photo shows the inside face of the panel that covers bay 4 of the service module. The tall, slightly curved panel stands upright in a workshop, next to a metal ladder. Most of it is covered in crumpled silver foil with a few openings, and the top part is bare metal. The report's text on page 124 says this panel was missing from the service module after the accident.",
       "Apollo 13 report, page 111. Chapter 4, part 2 (Oxygen tank no. 2 history), Design\nassemble, test, and deliver the Block II Apollo cryogenic gas storage subsystem. This was a follow-on to an earlier subcontract under which the somewhat different Block I subsystem was procured. As the simplified drawing in figure 4-1 indicates, each oxygen tank has an outer shell and an inner shell, arranged to provide a vacuum space to reduce heat leak, and a dome enclosing paths into the tank for transmission of fluids and electrical power and signals. The space between the shells and the space in the dome are filled with insulating materials. Mounted in the tank are two tubular assemblies. One, called the heater tube, contains two thermostatically protected heater coils and two small fans driven by 1800 rpm motors to stir the tank contents. The other, called the quantity probe, consists of an upper section which supports a cylindrical capacitance gage used to measure electrically the quantity of fluid in the tank.",
       "Apollo 13 report, page 124. Chapter 4, part 2 (Oxygen tank no. 2 history), Design\nTwo oxygen tanks are mounted on a shelf in bay 4 of the SM, as shown in figure 4-4. Figures 4-5 through 4-8 are photographs of portions of the Apollo 13 service module (SM 109) at the North American Rockwell plant prior to shipment to KSC. Figure 4-5 shows the fuel cell shelf, with fuel cell 1 on the right, fuel cell 3 on the left, and fuel cell 2 behind cells 1 and 3. The top of oxygen tank no. 2 can be seen at the lower left. Figure 4-6 shows the oxygen tank shelf, with oxygen tank no. 2 at left center. Figure 4-7 shows the hydrogen tank shelf with hydrogen tank no. 1 on top and hydrogen tank no. 2 below. The bottom of the oxygen shelf shows some of the oxygen system instrumentation and wiring, largely covered by insulation."
     ],
@@ -183,14 +157,6 @@
       [
         "apollo13",
         116
-      ],
-      [
-        "apollo13",
-        154
-      ],
-      [
-        "apollo13",
-        122
       ],
       [
         "apollo13",
@@ -232,8 +198,6 @@
       -0.0,
       0.344,
       0.362,
-      0.329,
-      0.33,
       0.363,
       0.084
     ],
@@ -266,7 +230,7 @@
       ],
       "width": 900
     },
-    "answer": "The modified lithium hydroxide canister shown in the figure was used by the crew to remove carbon dioxide from the spacecraft cabin atmosphere [1][2][3].",
+    "answer": "The modified lithium hydroxide (LiOH) canister shown in the photo was used by the crew to remove carbon dioxide [1][2]. Engineers devised this procedure using command module (CM) canisters because the lunar module (LM) cartridges would have become saturated [2].",
     "status": "answered",
     "citations": [
       {
@@ -282,21 +246,12 @@
         "page": 200,
         "section": "Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 46",
         "figure": null
-      },
-      {
-        "n": 3,
-        "report": "apollo13",
-        "page": 155,
-        "section": "Chapter 4, part 5 (Apollo-13 recovery), Return to earth",
-        "figure": null
       }
     ],
     "retrieved_chunks": [
       "Apollo 13 report, page 159. Figure 4-16: Lithium hydroxide canister modification\nFigure 4-16: Lithium hydroxide canister modification. This black and white photo shows the modified lithium hydroxide canister the crew used to remove carbon dioxide. It is a tall box with rounded corners. Clear plastic is taped over the top half with strips of tape, and a curved piece of stiff material arches over the top, under the plastic.",
-      "Apollo 13 report, page 122. Figure 4-8: Inside view of panel covering bay 4\nFigure 4-8: Inside view of panel covering bay 4. This color photo shows the inside face of the panel that covers bay 4 of the service module. The tall, slightly curved panel stands upright in a workshop, next to a metal ladder. Most of it is covered in crumpled silver foil with a few openings, and the top part is bare metal. The report's text on page 124 says this panel was missing from the service module after the accident.",
       "Apollo 13 report, page 116. Chapter 4, part 2 (Oxygen tank no. 2 history), Design\nThe supply line from the tank leads from the head of the quantity probe to the dome and thence, after passing around the tank between the inner and outer shells, exits through the dome to supply oxygen to the fuel cells in the service module (SM) and the environmental control system (ECS) in the command module (CM). The supply line also connects to a relief valve. Under normal conditions, pressure in the tank is measured by a pressure gage in the supply line and a pressure switch near this gage is provided to turn on the heaters in the oxygen tank if the pressure drops below a preselected value.",
       "Apollo 13 report, page 124. Chapter 4, part 2 (Oxygen tank no. 2 history), Design\n3 on the left, and fuel cell 2 behind cells 1 and 3. The top of oxygen tank no. 2 can be seen at the lower left. Figure 4-6 shows the oxygen tank shelf, with oxygen tank no. 2 at left center. Figure 4-7 shows the hydrogen tank shelf with hydrogen tank no. 1 on top and hydrogen tank no. 2 below. The bottom of the oxygen shelf shows some of the oxygen system instrumentation and wiring, largely covered by insulation. Figure 4-8 is a photograph of the bay 4 panel, which was missing from the service module after the accident. A more detailed description of the oxygen tank design is contained in Appendix D to this report.",
-      "Apollo 13 report, page 7. Photo: CSM in ground test with bay 4 panel removed\nPhoto: CSM in ground test with bay 4 panel removed. This black and white photo shows the Apollo command and service module standing in a ground test, with the bay 4 panel removed so the inside of the bay can be seen. White labels point to parts in and around the open bay, including fuel cells 1 and 3, oxygen tank 2, the oxygen panel and a hydrogen tank. The cone-shaped command module is on top. Three people in hard hats stand at the bottom left. Labels: CM/SM umbilical; Fuel cell 1; Fuel cell 3; RCS quad B; Oxygen tank 2; Oxygen panel; Command module; RCS quad C; Hydrogen tank; Ground test equipment; ECS radiator.",
       "Apollo 13 report, page 111. Chapter 4, part 2 (Oxygen tank no. 2 history), Design\nheaters passes through the head of the quantity probe to a conduit in the dome. From there the wiring runs to a connector which ties it electrically to the appropriate external circuits in the CSM. The routing of wiring and lines from the tank through the dome is shown in figure 4-2. As shown in figure 4-2, the fill line from the exterior of the SM enters the oxygen tank and connects to the inner cylinder of the capacitance gage through a coupling of two Teflon adapters or sleeves and a short length of Inconel tubing. The dimensions and tolerances selected are such that if \"worst case\" variations in an actual system were to occur, the coupling might not reach from the fill line to the gage cylinder (fig. 4-3). Thus, the variations might be such that a very loose fit would result.",
       "Apollo 13 report, page 200. Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 46\n46. Findings\n\na. The lithium hydroxide (LiOH) cartridges, which remove water and carbon dioxide from the LM cabin atmosphere, would have become ineffective due to saturation at about 100 hours.\n\nb. Mission rules set maximum allowable carbon dioxide partial pressure at 7.5mm Hg. LiOH cartridges are normally changed before cabin atmosphere carbon dioxide partial pressure reaches this value. c. Manned Spacecraft Center engineers devised and checked out a procedure for using the CM LiOH canisters to achieve carbon dioxide removal. Instructions were given on how to build a modified cartridge container using materials in the spacecraft.\n\nd. The crew made the modification at 93 hours, and carbon dioxide partial pressure in the LM dropped rapidly from 7.5mm Hg to 0.1mm Hg. e. Mission Control gave the crew further instructions for attaching additional cartridges in series with the first modification. After this addition, the carbon dioxide partial pressure remained below 2mm Hg for the remainder of the Earth-return trip.\n\nDetermination The Manned Spacecraft Center succeeded in improvising and checking out a modification to the filter system which maintained carbon dioxide concentration well within safe tolerances.\n\nLM Anomaly",
       "Apollo 13 report, page 163. Chapter 4, part 5 (Apollo-13 recovery), Table 4-iii.--cabin atmosphere carbon dioxide removal by lithium hydroxide\nTABLE 4-III.--CABIN ATMOSPHERE CARBON DIOXIDE REMOVAL BY LITHIUM HYDROXIDE\n\nRequired 85 hours\n\nAvailable in LM 53 hours\n\nAvailable in CM 182 hours\n\nA more detailed recounting of the events during the Apollo 13 launch countdown and mission will be found in Appendix B to this report.",
@@ -310,19 +265,11 @@
       ],
       [
         "apollo13",
-        122
-      ],
-      [
-        "apollo13",
         116
       ],
       [
         "apollo13",
         124
-      ],
-      [
-        "apollo13",
-        7
       ],
       [
         "apollo13",
@@ -375,9 +322,7 @@
     "distances": [
       -0.0,
       0.335,
-      0.335,
       0.336,
-      0.339,
       0.34,
       0.069,
       0.092,
@@ -413,32 +358,25 @@
       ],
       "width": 1000
     },
-    "answer": "The figure illustrates that the estimated trajectory passed Mars at 226 kilometers, while the actual trajectory passed at 57 kilometers [1]. Before the Mars Orbit Insertion, tracking data indicated that the first periapsis altitude was as low as 110 kilometers [2]. After the fact navigation estimates with corrected values indicated an initial periapsis of 57 kilometers [3]. At the time of Mars insertion, the spacecraft trajectory was approximately 170 kilometers lower than planned [4].",
+    "answer": "Approximately one hour before Mars Orbit Insertion, the first periapse altitude was calculated to be as low as 110 kilometers [1]. Later navigation estimates with corrected values indicated an initial periapsis, the lowest point of the orbit, of 57 kilometers [2]. At the time of Mars insertion, the spacecraft trajectory was approximately 170 kilometers lower than planned [3].",
     "status": "answered",
     "citations": [
       {
         "n": 1,
-        "report": "mco",
-        "page": 14,
-        "section": "Figure 4: Schematic MCO Encounter Diagram. Not to scale",
-        "figure": "mco-fig4"
-      },
-      {
-        "n": 2,
         "report": "mco",
         "page": 13,
         "section": "2. MCO mishap",
         "figure": null
       },
       {
-        "n": 3,
+        "n": 2,
         "report": "mco",
         "page": 14,
         "section": "2. MCO mishap",
         "figure": null
       },
       {
-        "n": 4,
+        "n": 3,
         "report": "mco",
         "page": 7,
         "section": "Executive summary",
@@ -556,7 +494,7 @@
       "tilt": 0.2,
       "seed": 501
     },
-    "answer": "The high gain antenna and bay 4 of the service module are damaged [1][2].",
+    "answer": "The report states that bay 4 of the service module lost its outer panel and the high-gain antenna was damaged [1][2][3][4][5][6]. Furthermore, oxygen tank no. 2 lost pressure integrity and oxygen tank no. 1 developed a leak [2][4].",
     "status": "answered",
     "citations": [
       {
@@ -572,6 +510,34 @@
         "page": 135,
         "section": "Chapter 4, part 3 (The-apollo 13 flight)",
         "figure": null
+      },
+      {
+        "n": 3,
+        "report": "apollo13",
+        "page": 190,
+        "section": "Chapter 5, part 3 (Supporting considerations), Mission events through accident, finding 31",
+        "figure": null
+      },
+      {
+        "n": 4,
+        "report": "apollo13",
+        "page": 169,
+        "section": "Chapter 5, part 1 (Introduction)",
+        "figure": null
+      },
+      {
+        "n": 5,
+        "report": "apollo13",
+        "page": 191,
+        "section": "Chapter 5, part 3 (Supporting considerations), Mission events through accident, finding 31",
+        "figure": null
+      },
+      {
+        "n": 6,
+        "report": "apollo13",
+        "page": 173,
+        "section": "Chapter 5, part 2 (Assessment of accident), Secondary effects of tank failure, finding 2",
+        "figure": null
       }
     ],
     "retrieved_chunks": [
@@ -580,7 +546,7 @@
       "Apollo 13 report, page 190. Chapter 5, part 3 (Supporting considerations), Mission events through accident, finding 31\nroximately 0.5 fps was imparted to the spacecraft between 55:54:53 and 55:54:55. d. Doppler tracking data measured an incremental velocity component of 0.26 fps along a line from the Earth to the spacecraft, at approximately 55:54:55.\n\ne. The crew heard a loud \"bang\" at about this time.\n\nf. Telemetry data were lost between approximately 55:54:53 and 55:54:55 and the spacecraft switched from the narrow-beam antenna to the wide-beam antenna. g. Crew observations and photographs showed the bay 4 panel to be missing and the high-gain antenna to be damaged.",
       "Apollo 13 report, page 169. Chapter 5, part 1 (Introduction)\n2 was in a hazardous condition when filled with oxygen and electrically powered. m. It was not until nearly 56 hours into the mission, however, that the fan motor wiring, possibly moved by the fan stirring, short circuited and ignited its insulation by means of an electric arc. The resulting combustion in the oxygen tank probably overheated and failed the wiring conduit where it enters the tank, and possibly a portion of the tank itself. n. The rapid expulsion of high-pressure oxygen which followed, possibly augmented by combustion of insulation in the space surrounding the tank, blew off the outer panel to bay 4 of the SM, caused a leak in the high-pressure system of oxygen tank no. 1, damaged the high-gain antenna, caused other miscellaneous damage, and aborted the mission. The accident is judged to have been nearly catastrophic. Only outstanding performance on the part of the crew, Mission Control, and other members of the team which supported the operations successfully returned the crew to Earth",
       "Apollo 13 report, page 191. Chapter 5, part 3 (Supporting considerations), Mission events through accident, finding 31\nDeterminations\n\n(1) The spacecraft was subjected to abnormal forces at approximately 55:54:53. These disturbances were reactions resulting from failure and venting of the oxygen tank no. 2 system and subsequent separation and ejection of the bay 4 panel.\n\n(2) The high-gain antenna was damaged either by the panel or a section thereof from bay 4 at the time of panel separation.",
-      "Apollo 13 report, page 122. Figure 4-8: Inside view of panel covering bay 4\nFigure 4-8: Inside view of panel covering bay 4. This color photo shows the inside face of the panel that covers bay 4 of the service module. The tall, slightly curved panel stands upright in a workshop, next to a metal ladder. Most of it is covered in crumpled silver foil with a few openings, and the top part is bare metal. The report's text on page 124 says this panel was missing from the service module after the accident.",
+      "Apollo 13 report, page 110. Chapter 4, part 1 (Introduction)\nPART 1. INTRODUCTION\n\nIt became clear in the course of the Board's review that the accident during the Apollo 13 mission was initiated in the service module cryogenic oxygen tank no. 2. Therefore, the following analysis centers on that tank and its history. In addition, the recovery steps taken in the period beginning with the accident and continuing to reentry are discussed. Two oxygen tanks essentially identical to oxygen tank no. 2 on Apollo 13, and two hydrogen tanks of similar design, operated satisfactorily on several unmanned Apollo flights and on the Apollo 7, 8, 9, 10, 11, and 12 manned missions. With this in mind, the Board placed particular emphasis on each difference in the history of oxygen tank no.",
       "Apollo 13 report, page 173. Chapter 5, part 2 (Assessment of accident), Secondary effects of tank failure, finding 2\nA 'bang\" as heard by the crew.\n\nSpacecraft motion as felt by the crew and as measured by the attitude control system and the accelerometers in the command module (CM).\n\nMomentary loss of telemetry.\n\nClosing of several valves by shock loading.\n\nLoss of integrity of the oxygen tank no. 1 system.\n\nSlight temperature increases in bay 4 and adjacent sectors of the SM. Loss of the panel covering bay 4 of the SM, as observed and photographed by the crew.\n\nDisplacement of the fuel cells as photographed by the crew.\n\nDamage to the high-gain antenna as photographed by the crew.\n\nb. The panel covering of bay 4 could be blown off by pressurization of the bay. About 25 psi of uniform pressure in bay 4 is required to blow off the panel. c. The various bays and sectors of the SM are interconnected with open passages so that all would be pressurized if any one were supplied with a pressurant at a relatively slow rate\n\nd. The CM attachments would be failed by an average pressure of about 10 psi on the CM heat shield and this would separate the CM from the SM.\n\nDeterminations"
     ],
     "retrieved_pages": [
@@ -606,7 +572,7 @@
       ],
       [
         "apollo13",
-        122
+        110
       ],
       [
         "apollo13",
@@ -646,7 +612,7 @@
       0.304,
       0.293,
       0.312,
-      0.317,
+      0.32,
       0.08
     ],
     "reports_retrieved": [
@@ -673,7 +639,7 @@
       "tilt": 0.22,
       "seed": 502
     },
-    "answer": "The figure shows a modified lithium hydroxide canister used by the crew to remove carbon dioxide, which is a tall box with rounded corners featuring clear plastic taped over the top half and a curved piece of stiff material arching over the top under the plastic [1].",
+    "answer": "The photo shows the modified lithium hydroxide canister the crew used to remove carbon dioxide, which is a tall box with rounded corners, clear plastic taped over the top half, and a curved piece of stiff material arching over the top under the plastic [1]. Engineers devised a procedure to use command module (CM) lithium hydroxide (LiOH) canisters, and the crew built the modification at 93 hours using materials in the spacecraft [2].",
     "status": "answered",
     "citations": [
       {
@@ -682,15 +648,18 @@
         "page": 159,
         "section": "Figure 4-16: Lithium hydroxide canister modification",
         "figure": "apollo13-fig4-16"
+      },
+      {
+        "n": 2,
+        "report": "apollo13",
+        "page": 200,
+        "section": "Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 46",
+        "figure": null
       }
     ],
     "retrieved_chunks": [
       "Apollo 13 report, page 159. Figure 4-16: Lithium hydroxide canister modification\nFigure 4-16: Lithium hydroxide canister modification. This black and white photo shows the modified lithium hydroxide canister the crew used to remove carbon dioxide. It is a tall box with rounded corners. Clear plastic is taped over the top half with strips of tape, and a curved piece of stiff material arches over the top, under the plastic.",
-      "Apollo 13 report, page 115. Figure 4-3: Nominal and adverse tolerance cases\nFigure 4-3: Nominal and adverse tolerance cases. These two drawings show the coupling between the fill tube and the probe inside the oxygen tank, side by side: the adverse tolerance case on the left and the nominal tolerance case on the right. A table gives the maximum, nominal and minimum of dimensions a to e. Labels: Fill tube; Probe; Adverse tolerance case; Nominal tolerance case; Dimension a depends on value of e; a: max 0.28, nominal 0.24, min 0.16; b: max 1.095, nominal 1.080, min 1.065; c: max 0.26, nominal 0.20, min 0.14; d: max 1.45, nominal 1.43, min 1.41; e: max column 18°, nominal 21°, min column 24°.",
-      "Apollo 13 report, page 120. Figure 4-6: Oxygen tank shelf\nFigure 4-6: Oxygen tank shelf. This color photo shows the oxygen tank shelf inside the open bay of the service module. A large bare metal sphere sits through the shelf at left center, and the bay around it is lined with crumpled silver foil. A dark, shiny metal dome shows at the bottom, and the lower ends of the fuel cells show at the top. The report's text on page 124 says the sphere is oxygen tank no. 2.",
-      "Apollo 13 report, page 114. Figure 4-3: Nominal and adverse tolerance cases\nFigure 4-3: Nominal and adverse tolerance cases. These three drawings show the coupling between the fill tube and the probe inside the oxygen tank, for three cases: worst case long, nominal dimensions and worst case short. In the worst case short drawing, the coupling doesn't reach into the fill tube opening. A table gives dimensions a to e for each case. Labels: Worst case long; Nominal dimensions; Worst case short; Dimension a depends on value of e; a: worst long 0.28, nominal 0.24, worst short 0.16; b: worst long 1.095, nominal 1.080, worst short 1.065; c: worst long 0.26, nominal 0.20, worst short 0.14; d: worst long 1.41, nominal 1.43, worst short 1.45; e: worst long 18°, nominal 21°, worst short 24°.",
-      "Apollo 13 report, page 112. Figure 4-1: Oxygen tank no. 2 internal components\nFigure 4-1: Oxygen tank no. 2 internal components. This simplified cross-section shows the inside of oxygen tank no. 2, a round tank with an insulated wall and a dome on top. Two vertical tubes stand side by side in the middle: the capacitance gage with the temperature sensor near its top, and the heater tube with a fan motor at each end and thermostats near the top. Outside the tank, a supply line leads to the fuel cell/ECS, a pressure transducer, a pressure switch and a relief valve that opens overboard. Labels: Blowout disc; Closeout cap; Supply line; To fuel cell/ECS; Pressure transducer; Pressure switch; Relief valve; Overboard; Temperature sensor; Capacitance gage; Fan motor; Thermostat; Heater; Insulation.",
-      "Apollo 13 report, page 119. Figure 4-5: Fuel cells shelf\nFigure 4-5: Fuel cells shelf. This color photo shows the fuel cell shelf inside the open bay of the service module. Two large metal cylinders, the fuel cells, stand side by side with wiring and piping around them. The rounded top of a metal tank shows below the shelf, at the lower left. The report's text on page 124 says fuel cell 1 is on the right, fuel cell 3 on the left, fuel cell 2 behind them, and the tank is oxygen tank no. 2.",
+      "Apollo 13 report, page 111. Chapter 4, part 2 (Oxygen tank no. 2 history), Design\nheaters passes through the head of the quantity probe to a conduit in the dome. From there the wiring runs to a connector which ties it electrically to the appropriate external circuits in the CSM. The routing of wiring and lines from the tank through the dome is shown in figure 4-2. As shown in figure 4-2, the fill line from the exterior of the SM enters the oxygen tank and connects to the inner cylinder of the capacitance gage through a coupling of two Teflon adapters or sleeves and a short length of Inconel tubing. The dimensions and tolerances selected are such that if \"worst case\" variations in an actual system were to occur, the coupling might not reach from the fill line to the gage cylinder (fig. 4-3). Thus, the variations might be such that a very loose fit would result.",
       "Apollo 13 report, page 200. Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 46\n46. Findings\n\na. The lithium hydroxide (LiOH) cartridges, which remove water and carbon dioxide from the LM cabin atmosphere, would have become ineffective due to saturation at about 100 hours.\n\nb. Mission rules set maximum allowable carbon dioxide partial pressure at 7.5mm Hg. LiOH cartridges are normally changed before cabin atmosphere carbon dioxide partial pressure reaches this value. c. Manned Spacecraft Center engineers devised and checked out a procedure for using the CM LiOH canisters to achieve carbon dioxide removal. Instructions were given on how to build a modified cartridge container using materials in the spacecraft.\n\nd. The crew made the modification at 93 hours, and carbon dioxide partial pressure in the LM dropped rapidly from 7.5mm Hg to 0.1mm Hg. e. Mission Control gave the crew further instructions for attaching additional cartridges in series with the first modification. After this addition, the carbon dioxide partial pressure remained below 2mm Hg for the remainder of the Earth-return trip.\n\nDetermination The Manned Spacecraft Center succeeded in improvising and checking out a modification to the filter system which maintained carbon dioxide concentration well within safe tolerances.\n\nLM Anomaly",
       "Apollo 13 report, page 163. Chapter 4, part 5 (Apollo-13 recovery), Table 4-iii.--cabin atmosphere carbon dioxide removal by lithium hydroxide\nTABLE 4-III.--CABIN ATMOSPHERE CARBON DIOXIDE REMOVAL BY LITHIUM HYDROXIDE\n\nRequired 85 hours\n\nAvailable in LM 53 hours\n\nAvailable in CM 182 hours\n\nA more detailed recounting of the events during the Apollo 13 launch countdown and mission will be found in Appendix B to this report.",
       "Apollo 13 report, page 200. Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 45\nModification of LM Carbon Dioxide Removal System",
@@ -703,23 +672,7 @@
       ],
       [
         "apollo13",
-        115
-      ],
-      [
-        "apollo13",
-        120
-      ],
-      [
-        "apollo13",
-        114
-      ],
-      [
-        "apollo13",
-        112
-      ],
-      [
-        "apollo13",
-        119
+        111
       ],
       [
         "apollo13",
@@ -767,11 +720,7 @@
     "figure_cited": null,
     "distances": [
       -0.0,
-      0.305,
-      0.307,
-      0.31,
-      0.303,
-      0.305,
+      0.311,
       0.069,
       0.092,
       0.082,
@@ -801,21 +750,28 @@
       "tilt": 0.2,
       "seed": 503
     },
-    "answer": "The real path was lower than planned because small force velocity changes reported by engineers were low by a factor of 4.45 [1]. This occurred because the impulse bit data used in the angular momentum desaturation file was delivered in pound-seconds instead of the specified and expected Newton-seconds [1]. Additionally, the increased angular momentum desaturation events combined with the impulse data being in English units rather than metric units introduced small errors into the trajectory estimate during the nine-month journey [2].",
+    "answer": "Over the nine-month journey, small errors were introduced into the trajectory estimate because angular momentum impulse data was in English rather than metric units [1]. The small forces velocity change values reported by spacecraft engineers were low by a factor of 4.45 because the impulse bit data was delivered in pound-seconds instead of Newton-seconds [2]. Furthermore, the main thrust during angular momentum desaturation events was perpendicular to the line-of-sight, leaving a systematic error from incorrect thruster modeling undetected during trajectory estimation [3].",
     "status": "answered",
     "citations": [
       {
         "n": 1,
+        "report": "mco",
+        "page": 7,
+        "section": "Executive summary",
+        "figure": null
+      },
+      {
+        "n": 2,
         "report": "mco",
         "page": 14,
         "section": "2. MCO mishap",
         "figure": null
       },
       {
-        "n": 2,
+        "n": 3,
         "report": "mco",
-        "page": 7,
-        "section": "Executive summary",
+        "page": 18,
+        "section": "5. MCO contributing causes and MPL recommendations",
         "figure": null
       }
     ],
@@ -917,7 +873,7 @@
       ],
       "width": 750
     },
-    "answer": "The figure shows the Apollo command and service module standing in a ground test with the bay 4 panel removed so the inside of the bay can be seen [1].",
+    "answer": "The photo shows the Apollo command and service module in a ground test with the bay 4 panel removed so the inside can be seen [1]. White labels point to parts in and around the bay, including fuel cells 1 and 3, oxygen tank 2, an oxygen panel, and a hydrogen tank, while the cone-shaped command module sits on top and three people in hard hats stand at the bottom left [1]. Two oxygen tanks are mounted on a shelf in bay 4 of the service module [2].",
     "status": "answered",
     "citations": [
       {
@@ -926,15 +882,18 @@
         "page": 7,
         "section": "Photo: CSM in ground test with bay 4 panel removed",
         "figure": "apollo13-p007"
+      },
+      {
+        "n": 2,
+        "report": "apollo13",
+        "page": 124,
+        "section": "Chapter 4, part 2 (Oxygen tank no. 2 history), Design",
+        "figure": null
       }
     ],
     "retrieved_chunks": [
       "Apollo 13 report, page 7. Photo: CSM in ground test with bay 4 panel removed\nPhoto: CSM in ground test with bay 4 panel removed. This black and white photo shows the Apollo command and service module standing in a ground test, with the bay 4 panel removed so the inside of the bay can be seen. White labels point to parts in and around the open bay, including fuel cells 1 and 3, oxygen tank 2, the oxygen panel and a hydrogen tank. The cone-shaped command module is on top. Three people in hard hats stand at the bottom left. Labels: CM/SM umbilical; Fuel cell 1; Fuel cell 3; RCS quad B; Oxygen tank 2; Oxygen panel; Command module; RCS quad C; Hydrogen tank; Ground test equipment; ECS radiator.",
-      "Apollo 13 report, page 115. Figure 4-3: Nominal and adverse tolerance cases\nFigure 4-3: Nominal and adverse tolerance cases. These two drawings show the coupling between the fill tube and the probe inside the oxygen tank, side by side: the adverse tolerance case on the left and the nominal tolerance case on the right. A table gives the maximum, nominal and minimum of dimensions a to e. Labels: Fill tube; Probe; Adverse tolerance case; Nominal tolerance case; Dimension a depends on value of e; a: max 0.28, nominal 0.24, min 0.16; b: max 1.095, nominal 1.080, min 1.065; c: max 0.26, nominal 0.20, min 0.14; d: max 1.45, nominal 1.43, min 1.41; e: max column 18°, nominal 21°, min column 24°.",
-      "Apollo 13 report, page 120. Figure 4-6: Oxygen tank shelf\nFigure 4-6: Oxygen tank shelf. This color photo shows the oxygen tank shelf inside the open bay of the service module. A large bare metal sphere sits through the shelf at left center, and the bay around it is lined with crumpled silver foil. A dark, shiny metal dome shows at the bottom, and the lower ends of the fuel cells show at the top. The report's text on page 124 says the sphere is oxygen tank no. 2.",
-      "Apollo 13 report, page 114. Figure 4-3: Nominal and adverse tolerance cases\nFigure 4-3: Nominal and adverse tolerance cases. These three drawings show the coupling between the fill tube and the probe inside the oxygen tank, for three cases: worst case long, nominal dimensions and worst case short. In the worst case short drawing, the coupling doesn't reach into the fill tube opening. A table gives dimensions a to e for each case. Labels: Worst case long; Nominal dimensions; Worst case short; Dimension a depends on value of e; a: worst long 0.28, nominal 0.24, worst short 0.16; b: worst long 1.095, nominal 1.080, worst short 1.065; c: worst long 0.26, nominal 0.20, worst short 0.14; d: worst long 1.41, nominal 1.43, worst short 1.45; e: worst long 18°, nominal 21°, worst short 24°.",
-      "Apollo 13 report, page 112. Figure 4-1: Oxygen tank no. 2 internal components\nFigure 4-1: Oxygen tank no. 2 internal components. This simplified cross-section shows the inside of oxygen tank no. 2, a round tank with an insulated wall and a dome on top. Two vertical tubes stand side by side in the middle: the capacitance gage with the temperature sensor near its top, and the heater tube with a fan motor at each end and thermostats near the top. Outside the tank, a supply line leads to the fuel cell/ECS, a pressure transducer, a pressure switch and a relief valve that opens overboard. Labels: Blowout disc; Closeout cap; Supply line; To fuel cell/ECS; Pressure transducer; Pressure switch; Relief valve; Overboard; Temperature sensor; Capacitance gage; Fan motor; Thermostat; Heater; Insulation.",
-      "Apollo 13 report, page 119. Figure 4-5: Fuel cells shelf\nFigure 4-5: Fuel cells shelf. This color photo shows the fuel cell shelf inside the open bay of the service module. Two large metal cylinders, the fuel cells, stand side by side with wiring and piping around them. The rounded top of a metal tank shows below the shelf, at the lower left. The report's text on page 124 says fuel cell 1 is on the right, fuel cell 3 on the left, fuel cell 2 behind them, and the tank is oxygen tank no. 2.",
+      "Apollo 13 report, page 111. Chapter 4, part 2 (Oxygen tank no. 2 history), Design\nheaters passes through the head of the quantity probe to a conduit in the dome. From there the wiring runs to a connector which ties it electrically to the appropriate external circuits in the CSM. The routing of wiring and lines from the tank through the dome is shown in figure 4-2. As shown in figure 4-2, the fill line from the exterior of the SM enters the oxygen tank and connects to the inner cylinder of the capacitance gage through a coupling of two Teflon adapters or sleeves and a short length of Inconel tubing. The dimensions and tolerances selected are such that if \"worst case\" variations in an actual system were to occur, the coupling might not reach from the fill line to the gage cylinder (fig. 4-3). Thus, the variations might be such that a very loose fit would result.",
       "Apollo 13 report, page 124. Chapter 4, part 2 (Oxygen tank no. 2 history), Design\nTwo oxygen tanks are mounted on a shelf in bay 4 of the SM, as shown in figure 4-4. Figures 4-5 through 4-8 are photographs of portions of the Apollo 13 service module (SM 109) at the North American Rockwell plant prior to shipment to KSC. Figure 4-5 shows the fuel cell shelf, with fuel cell 1 on the right, fuel cell 3 on the left, and fuel cell 2 behind cells 1 and 3. The top of oxygen tank no. 2 can be seen at the lower left. Figure 4-6 shows the oxygen tank shelf, with oxygen tank no. 2 at left center. Figure 4-7 shows the hydrogen tank shelf with hydrogen tank no. 1 on top and hydrogen tank no. 2 below. The bottom of the oxygen shelf shows some of the oxygen system instrumentation and wiring, largely covered by insulation."
     ],
     "retrieved_pages": [
@@ -944,23 +903,7 @@
       ],
       [
         "apollo13",
-        115
-      ],
-      [
-        "apollo13",
-        120
-      ],
-      [
-        "apollo13",
-        114
-      ],
-      [
-        "apollo13",
-        112
-      ],
-      [
-        "apollo13",
-        119
+        111
       ],
       [
         "apollo13",
@@ -996,11 +939,7 @@
     "figure_cited": null,
     "distances": [
       -0.0,
-      0.305,
-      0.307,
-      0.31,
-      0.303,
-      0.305,
+      0.311,
       0.084
     ],
     "reports_retrieved": [
@@ -1032,7 +971,7 @@
       ],
       "width": 700
     },
-    "answer": "The figure shows two paths of Mars Climate Orbiter approaching Mars, labelled as the estimated trajectory and the actual trajectory [1]. The upper estimated trajectory passes Mars at 226 kilometers, while the lower actual trajectory passes at 57 kilometers [1]. Small arrows pointing down along both lines represent angular momentum desaturation velocity changes, which are larger on the actual trajectory and are labeled as driving it down relative to the ecliptic plane [1]. A thicker arrow on each line marks the final trajectory correction maneuver-4 [1].",
+    "answer": "The diagram shows two paths of the Mars Climate Orbiter approaching Mars [1]. The upper line represents the estimated trajectory passing Mars at 226 kilometers, and the lower line shows the actual trajectory passing at 57 kilometers [1]. It also displays small arrows marking velocity changes and a thicker arrow marking a trajectory correction maneuver [1].",
     "status": "answered",
     "citations": [
       {
@@ -1045,11 +984,9 @@
     ],
     "retrieved_chunks": [
       "Mars Climate Orbiter report, page 14. Figure 4: Schematic MCO Encounter Diagram. Not to scale\nFigure 4: Schematic MCO Encounter Diagram. Not to scale. This diagram, not to scale, shows two paths of Mars Climate Orbiter approaching Mars. The upper line is the estimated trajectory, which passes Mars at 226 km. The lower line is the actual trajectory, which passes at 57 km. Small arrows pointing down along both lines are the AMD ΔV's; they are larger on the actual trajectory and are labeled as driving it down relative to the ecliptic plane. A thicker arrow on each line marks TCM-4. Labels: Schematic MCO Encounter Diagram; Not to scale; TCM-4; Larger AMD ΔV's Driving trajectory down relative to ecliptic plane; Estimated trajectory and AMD ΔV's; Actual trajectory and AMD ΔV's; MARS; 226 KM; 57 KM; To Earth.",
-      "Mars Climate Orbiter report, page 12. Figure 2: Mars Polar Lander\nFigure 2: Mars Polar Lander. This diagram shows the planned Mars Polar Lander mission in four stages along an arc from left to right: launch, cruise, entry, descent and landing, and landed operations. Pictures show the lander packed in its launch fairing, the cruise stage with solar panels, the cone-shaped entry capsule, and the lander standing on its legs with its solar panels and arm out. Labels: Mars Polar Lander; Cruise; RCS attitude control; Four trajectory correction maneuvers, Site Adjustment maneuver 9/1/99, Contingency maneuver up to Entry – 7 hr.; 11 Month Cruise; Near-simultaneous tracking w/ Mars Climate Orbiter or MGS during approach; Entry, Descent, and Landing; Arrival 12/3/99; Jettison Cruise Stage; Microprobes sep. from Cruise Stage; Hypersonic Entry (6.9 km/s); Parachute Descent; Propulsive Landing; Descent Imaging [MARDI]; Launch; Delta 7425; Launch 1/3/99; 576 kg Launch Mass; Landed Operations; 76° S Latitude, 195° W Longitude; Ls 256 (Southern Spring); 60-90 Day Landed Mission; MVACS, LIDAR Science; Data relay via Mars Climate Orbiter or MGS; Commanding via Mars Climate Orbiter or direct-to-Earth high-gain antenna.",
-      "Mars Climate Orbiter report, page 11. Figure 1: Mars Climate Orbiter\nFigure 1: Mars Climate Orbiter. This diagram shows the planned Mars Climate Orbiter mission in four stages: launch, cruise, Mars orbit insertion and aerobraking, and mapping and relay. A line runs from the spacecraft in its launch fairing, on the left, to the cruise stage and on to Mars, at the top right. There, green ellipses shrink towards a small circular orbit, with a red arrow marked Aerobraking. Labels: Mars Climate Orbiter; Cruise; 4 midcourse maneuvers; 10-Month Cruise; Launch; Delta 7425; Launch 12/11/98; 629 kg launch mass; Mapping/Relay; 12/3/99 - 3/1/00: Mars Polar Lander Support Phase; 3/00 - 1/02 Mapping Phase; PMIRR and MARCI Science; Relay for future landers; Mars Orbit Insertion and Aerobraking; Arrival 9/23/99; MOI is the only use of the main [biprop] engine. The 16- minute burn depletes oxidizer and captures vehicle into 13-14 hour orbit.; Subsequent burn using hydrazine thrusters reduce orbit period further.; Aerobraking to be completed prior to MPL arrival [12/3/99].; Aerobraking.",
       "Mars Climate Orbiter report, page 12. 1. MCO and MPL project descriptions\nFigure 2 Entry/Descent/Landing Phase Entry/Descent/Landing Phase SOLAR PANEL / INSTRUMENT DEPLOYMENTS (L + 20 min) RADAR GROUND ACQUISITION (ALTITUDE) (L – 50 s) 2500 m 85 m/s LANDER SEPARATION / POWERED DESCENT (L – 35 s) 1300 m 80 m/s TOUCHDOWN 2.5 m/s GUIDANCE SYSTEM INITIALIZATION (L – 15 min) 4600 km 5700 m/s TURN TO ENTRY ATTITUDE (L – 12 min) 3000 km 5900 m/s CRUISE RING SEPARATION / MICROPROBE SEPARATION 2300 km 6200 m/s ATMOSPHERIC ENTRY (L – 5 min) 125 km 6900 m/s PARACHUTE DEPLOYMENT (L – 2 min) 8800 m 490 m/s HEATSHIELD JETTISON (L – 110 s) 7500 m 250 m/s RADAR GROUND ACQUISITION (DOPPLER) (L – 36 s) 1400 m 80 m/s (L – 10 min) Figure 3 Mars Polar Mars Polar Lander Launch • Delta 7425\n• Launch 1/3/99\n• 576 kg Launch Mass Cruise\n• RCS attitude control\n• Four trajectory correction maneuvers, Site Adjustment maneuver 9/1/99, Contingency maneuver up to Entry – 7 hr.\n• 11 Month Cruise\n• Near-simultaneous tracking w/ Mars Climate Orbiter or MGS during approach Entry, Descent, and Landing\n• Arrival 12/3/99\n• Jettison Cruise Stage\n• Microprobes sep. from Cruise Stage",
-      "Mars Climate Orbiter report, page 12. Figure 3: Entry/Descent/Landing Phase\nFigure 3: Entry/Descent/Landing Phase. This diagram shows the planned entry, descent and landing of Mars Polar Lander, from the top left down to the surface. The marked steps, with times relative to landing (L), are guidance system initialization, turn to entry attitude, cruise ring and microprobe separation, atmospheric entry, parachute deployment, heatshield jettison, two radar ground acquisitions, lander separation and powered descent, touchdown, and solar panel and instrument deployment. Labels: GUIDANCE SYSTEM INITIALIZATION (L - 15 min) 4600 km 5700 m/s; TURN TO ENTRY ATTITUDE (L - 12 min) 3000 km 5900 m/s; CRUISE RING SEPARATION / MICROPROBE SEPARATION (L - 10 min) 2300 km 6200 m/s; ATMOSPHERIC ENTRY (L - 5 min) 125 km 6900 m/s; PARACHUTE DEPLOYMENT (L - 2 min) 8800 m 490 m/s; HEATSHIELD JETTISON (L - 110 s) 7500 m 250 m/s; RADAR GROUND ACQUISITION (ALTITUDE) (L - 50 s) 2500 m 85 m/s; RADAR GROUND ACQUISITION (DOPPLER) (L - 36 s) 1400 m 80 m/s; LANDER SEPARATION / POWERED DESCENT (L - 35 s) 1300 m 80 m/s; TOUCHDOWN 2.5 m/s; SOLAR PANEL / INSTRUMENT DEPLOYMENTS (L + 20 min).",
       "Mars Climate Orbiter report, page 11. 1. MCO and MPL project descriptions\nMars Climate Orbiter Mars Climate Orbiter Aerobraking Launch • Delta 7425\n• Launch 12/11/98\n• 629 kg launch mass Mapping/Relay\n• 12/3/99 –3/1/00: Mars Polar Lander Support Phase\n• 3/00 – 1/02 Mapping Phase - PMIRR and MARCI Science\n• Relay for future landers Mars Orbit Insertion and Aerobraking\n• Arrival 9/23/99\n• MOI is the only use of the main [biprop] engine. The 16- minute burn depletes oxidizer and captures vehicle into 13–14 hour orbit. • Subsequent burn using hydrazine thrusters reduce orbit period further.\n• Aerobraking to be completed prior to MPL arrival [12/3/99]. Cruise\n• 4 midcourse maneuvers\n• 10–Month Cruise Figure 1",
+      "Mars Climate Orbiter report, page 10. 1. MCO and MPL project descriptions\ntime command and monitoring operations from their facility in Denver, Colorado. JPL is responsible for overall project and mission management, system engineering, quality assurance, GDS maintenance, navigation, mission planning, and sequence integration. Each of the science teams is responsible for planning and sequencing their instrument observations, processing and archiving the resulting data, and performing off line data analysis. These operations are typically performed at the Principal Investigator's home institution. MSOP personnel are also currently supporting MGS operations. Nine and a half months after launch, in September 1999, MCO was to fire its main engine to achieve an elliptical orbit around Mars. See figure 1. The spacecraft was to then skim through Mars' upper atmosphere for several weeks in a technique called aerobraking to reduce velocity and move into a circular orbit. Friction against the spacecraft's single, 5.5- meter solar array was to have slowed the spacecraft as it dipped into the atmosphere each orbit, reducing its orbit period from more than 14 hours to 2 hours.",
       "Mars Climate Orbiter report, page 14. 2. MCO mishap\ndiscuss navigation discrepancies regarding velocity change (∆V) modeling issues. On September 29, 1999, it was discovered that the small forces ∆V’s reported by the spacecraft engineers for use in orbit determination solutions was low by a factor of 4.45 (1 pound force=4.45 Newtons) because the impulse bit data contained in the AMD file was delivered in lb-sec instead of the specified and expected units of Newton-sec. Finally, after the fact navigation estimates, using all available data through loss of signal, with corrected values for the small forces ∆V’s, indicated an initial periapsis (lowest point of orbit) of 57 km which was judged too low for spacecraft survival. Schematic MCO Encounter Diagram Not to scale Estimated trajectory and AMD V’s Actual trajectory and AMD V’s To Earth To Earth Figure 4",
       "Mars Climate Orbiter report, page 18. 5. MCO contributing causes and MPL recommendations\nlong the line of sight using the measurements of the spacecraft's Doppler shift. In the case of Mars Climate Orbiter (MCO), the major component of thrust during an AMD event was perpendicular to the line-of-sight. The limited observability of the direct effect of the thruster activity meant a systematic error due to the incorrect modeling of the thruster effects was present but undetected in the trajectory estimation. Second, the primary component of the thrust was also perpendicular to the spacecraft's flight path. See figure 4. In the case of MCO, this perturbation to the trajectory resulted in the actual spacecraft trajectory at the closest approach to Mars being lower than what was estimated by the navigators. MPL Recommendation: The Board recommends that the small forces models used for MPL be validated to assure the proper treatment of the modeled forces, including thruster activity used for attitude control and solar radiation pressure.",
       "Mars Climate Orbiter report, page 13. 2. MCO mishap\nshortly after the start of the Mars Orbit Insertion burn on September 23, 1999. Throughout spring and summer of 1999, concerns existed at the working level regarding discrepancies observed between navigation solutions. Residuals between the expected and observed Doppler signature of the more frequent AMD events was noted but only informally reported. As MCO approached Mars, three orbit determination schemes were employed. Doppler and range solutions were compared to those computed using only Doppler or range data. The Doppler-only solutions consistently indicated a flight path insertion closer to the planet. These discrepancies were not resolved. On September 8,1999, the final planned interplanetary Trajectory Correction Maneuver-4 (TCM-4) was computed. This maneuver was expected to adjust the trajectory such that soon after the Mars orbital insertion (MOI) burn, the first periapse altitude (point of closest approach to the planet) would be at a distance of 226km. See figure 4. This would have also resulted in the second periapse altitude becoming 210km, which was desired for the subsequent MCO aerobraking phase. TCM-4 was executed as planned on September 15, 1999. Mars orbit insertion was planned on September 23, 1999.",
@@ -1070,15 +1007,7 @@
       ],
       [
         "mco",
-        12
-      ],
-      [
-        "mco",
-        12
-      ],
-      [
-        "mco",
-        11
+        10
       ],
       [
         "mco",
@@ -1126,11 +1055,9 @@
     "figure_cited": null,
     "distances": [
       0.0,
-      0.316,
-      0.306,
       0.333,
-      0.311,
       0.34,
+      0.341,
       0.074,
       0.084,
       0.067,
@@ -1166,11 +1093,18 @@
       "blur": 6,
       "width": 1000
     },
-    "answer": "The modified lithium hydroxide canister shown in the photo has clear plastic taped over the top half with strips of tape, and a curved piece of stiff material arching over the top under the plastic [1].",
+    "answer": "The modified carbon dioxide filter was built using materials available in the spacecraft [1]. The picture shows it features clear plastic attached with strips of tape and a curved piece of stiff material underneath [2].",
     "status": "answered",
     "citations": [
       {
         "n": 1,
+        "report": "apollo13",
+        "page": 200,
+        "section": "Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 46",
+        "figure": null
+      },
+      {
+        "n": 2,
         "report": "apollo13",
         "page": 159,
         "section": "Figure 4-16: Lithium hydroxide canister modification",
@@ -1182,7 +1116,6 @@
       "Apollo 13 report, page 124. Chapter 4, part 2 (Oxygen tank no. 2 history), Manufacture\nMANUFACTURE\n\nThe manufacture of oxygen tank no. 2 began in 1966. Under subcontracts with Beech, the inner shell of the tank was manufactured by the Airite Products Division of Electrada Corporation; the quantity probe was made by Simmonds Precision Products, Inc., and the fans and fan motors were produced by Globe Industries, Inc. The Beech serial number assigned to the oxygen tank no. 2 flown in the Apollo 13 was 10024XTA0008. It was the eighth Block II oxygen tank built. Twenty-eight Block I oxygen tanks had previously been built by Beech.",
       "Apollo 13 report, page 178. Chapter 5, part 3 (Supporting considerations), Design, manufacturing, and test, finding 5\n5. Finding\n\nThe pressure vessel of the supercritical oxygen tank is constructed of Inconel 718, and is moderately stressed at normal operating pressure.\n\nDetermination From a structural viewpoint, the supercritical oxygen pressure vessel is quite adequately designed, employing a tough material well chosen for this application. The stress analysis and the results of the qualification burst test program confirm the ability of the tank to exhibit adequate performance in its intended application.",
       "Apollo 13 report, page 116. Chapter 4, part 2 (Oxygen tank no. 2 history), Design\nerature and pressure which assures that it is a homogeneous, single-phase fluid. The burst pressure of the oxygen tank is about 2200 psi at -150° F, over twice the normal operating pressure at that temperature. The relief valve is designed to relieve pressure in the oxygen tank overboard at a pressure of approximately 1000 psi. The oxygen tank dome is open to the vacuum between the inner and outer tank shell and contains a rupture disc designed to blow out at about 75 psi. The approximate amounts of principal materials within the oxygen tank are set forth in table 4-I.",
-      "Apollo 13 report, page 122. Figure 4-8: Inside view of panel covering bay 4\nFigure 4-8: Inside view of panel covering bay 4. This color photo shows the inside face of the panel that covers bay 4 of the service module. The tall, slightly curved panel stands upright in a workshop, next to a metal ladder. Most of it is covered in crumpled silver foil with a few openings, and the top part is bare metal. The report's text on page 124 says this panel was missing from the service module after the accident.",
       "Apollo 13 report, page 111. Chapter 4, part 2 (Oxygen tank no. 2 history), Design\nassemble, test, and deliver the Block II Apollo cryogenic gas storage subsystem. This was a follow-on to an earlier subcontract under which the somewhat different Block I subsystem was procured. As the simplified drawing in figure 4-1 indicates, each oxygen tank has an outer shell and an inner shell, arranged to provide a vacuum space to reduce heat leak, and a dome enclosing paths into the tank for transmission of fluids and electrical power and signals. The space between the shells and the space in the dome are filled with insulating materials. Mounted in the tank are two tubular assemblies. One, called the heater tube, contains two thermostatically protected heater coils and two small fans driven by 1800 rpm motors to stir the tank contents. The other, called the quantity probe, consists of an upper section which supports a cylindrical capacitance gage used to measure electrically the quantity of fluid in the tank. The inner cylinder of this probe serves both as a fill and drain tube and as one plate of the capacitance gage. In addition, a temperature sensor is mounted on the outside of the quantity probe near the head. Wiring for the gage, the temperature sensor, the fan motors, and the heaters passes through the head of the quantity probe to a conduit in the dome.",
       "Apollo 13 report, page 200. Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 46\n46. Findings\n\na. The lithium hydroxide (LiOH) cartridges, which remove water and carbon dioxide from the LM cabin atmosphere, would have become ineffective due to saturation at about 100 hours.\n\nb. Mission rules set maximum allowable carbon dioxide partial pressure at 7.5mm Hg. LiOH cartridges are normally changed before cabin atmosphere carbon dioxide partial pressure reaches this value. c. Manned Spacecraft Center engineers devised and checked out a procedure for using the CM LiOH canisters to achieve carbon dioxide removal. Instructions were given on how to build a modified cartridge container using materials in the spacecraft.\n\nd. The crew made the modification at 93 hours, and carbon dioxide partial pressure in the LM dropped rapidly from 7.5mm Hg to 0.1mm Hg. e. Mission Control gave the crew further instructions for attaching additional cartridges in series with the first modification. After this addition, the carbon dioxide partial pressure remained below 2mm Hg for the remainder of the Earth-return trip.\n\nDetermination The Manned Spacecraft Center succeeded in improvising and checking out a modification to the filter system which maintained carbon dioxide concentration well within safe tolerances.\n\nLM Anomaly",
       "Apollo 13 report, page 163. Chapter 4, part 5 (Apollo-13 recovery), Table 4-iii.--cabin atmosphere carbon dioxide removal by lithium hydroxide\nTABLE 4-III.--CABIN ATMOSPHERE CARBON DIOXIDE REMOVAL BY LITHIUM HYDROXIDE\n\nRequired 85 hours\n\nAvailable in LM 53 hours\n\nAvailable in CM 182 hours\n\nA more detailed recounting of the events during the Apollo 13 launch countdown and mission will be found in Appendix B to this report.",
@@ -1205,10 +1138,6 @@
       [
         "apollo13",
         116
-      ],
-      [
-        "apollo13",
-        122
       ],
       [
         "apollo13",
@@ -1264,7 +1193,6 @@
       0.33,
       0.343,
       0.355,
-      0.355,
       0.069,
       0.092,
       0.082,
@@ -1300,7 +1228,7 @@
       "blur": 6,
       "width": 1000
     },
-    "answer": "The photograph shows the service module against dark space with bay 4 open and damaged [1]. Labels on the photo mark fuel cells 1 and 3, the locations of oxygen tank 2, the oxygen panel, the hydrogen tank, and the damaged reflector and feeder horn of the high gain antenna [1].",
+    "answer": "The report features a black and white photograph taken in flight, showing the service module against dark space with bay 4 open and damaged [1]. Labels mark fuel cells 1 and 3, the locations of oxygen tank 2, the oxygen panel, the hydrogen tank, and the damaged reflector and feeder horn of the high-gain antenna [1]. Additional labels mark the command module and service module umbilical, reaction control system quad C, an access panel, an environmental control system radiator, a scan antenna, and reaction control system quad B [1].",
     "status": "answered",
     "citations": [
       {
@@ -1313,11 +1241,7 @@
     ],
     "retrieved_chunks": [
       "Apollo 13 report, page 8. Photo: Inflight photograph of service module showing damage to bay 4\nPhoto: Inflight photograph of service module showing damage to bay 4. This black and white photo, taken in flight, shows the service module against dark space, with bay 4 open and damaged. Labels mark fuel cells 1 and 3, the locations of oxygen tank 2, the oxygen panel and the hydrogen tank, and the damaged reflector and feeder horn of the high gain antenna. Labels: CM/SM umbilical; RCS quad C; Fuel cells 1 and 3; Oxygen tank 2 location; Oxygen panel location; Hydrogen tank location; Damaged reflector and feeder horn of high gain antenna.; Bay 4; Access panel; ECS radiator; Scan antenna; RCS quad B.",
-      "Apollo 13 report, page 115. Figure 4-3: Nominal and adverse tolerance cases\nFigure 4-3: Nominal and adverse tolerance cases. These two drawings show the coupling between the fill tube and the probe inside the oxygen tank, side by side: the adverse tolerance case on the left and the nominal tolerance case on the right. A table gives the maximum, nominal and minimum of dimensions a to e. Labels: Fill tube; Probe; Adverse tolerance case; Nominal tolerance case; Dimension a depends on value of e; a: max 0.28, nominal 0.24, min 0.16; b: max 1.095, nominal 1.080, min 1.065; c: max 0.26, nominal 0.20, min 0.14; d: max 1.45, nominal 1.43, min 1.41; e: max column 18°, nominal 21°, min column 24°.",
-      "Apollo 13 report, page 120. Figure 4-6: Oxygen tank shelf\nFigure 4-6: Oxygen tank shelf. This color photo shows the oxygen tank shelf inside the open bay of the service module. A large bare metal sphere sits through the shelf at left center, and the bay around it is lined with crumpled silver foil. A dark, shiny metal dome shows at the bottom, and the lower ends of the fuel cells show at the top. The report's text on page 124 says the sphere is oxygen tank no. 2.",
-      "Apollo 13 report, page 114. Figure 4-3: Nominal and adverse tolerance cases\nFigure 4-3: Nominal and adverse tolerance cases. These three drawings show the coupling between the fill tube and the probe inside the oxygen tank, for three cases: worst case long, nominal dimensions and worst case short. In the worst case short drawing, the coupling doesn't reach into the fill tube opening. A table gives dimensions a to e for each case. Labels: Worst case long; Nominal dimensions; Worst case short; Dimension a depends on value of e; a: worst long 0.28, nominal 0.24, worst short 0.16; b: worst long 1.095, nominal 1.080, worst short 1.065; c: worst long 0.26, nominal 0.20, worst short 0.14; d: worst long 1.41, nominal 1.43, worst short 1.45; e: worst long 18°, nominal 21°, worst short 24°.",
-      "Apollo 13 report, page 112. Figure 4-1: Oxygen tank no. 2 internal components\nFigure 4-1: Oxygen tank no. 2 internal components. This simplified cross-section shows the inside of oxygen tank no. 2, a round tank with an insulated wall and a dome on top. Two vertical tubes stand side by side in the middle: the capacitance gage with the temperature sensor near its top, and the heater tube with a fan motor at each end and thermostats near the top. Outside the tank, a supply line leads to the fuel cell/ECS, a pressure transducer, a pressure switch and a relief valve that opens overboard. Labels: Blowout disc; Closeout cap; Supply line; To fuel cell/ECS; Pressure transducer; Pressure switch; Relief valve; Overboard; Temperature sensor; Capacitance gage; Fan motor; Thermostat; Heater; Insulation.",
-      "Apollo 13 report, page 119. Figure 4-5: Fuel cells shelf\nFigure 4-5: Fuel cells shelf. This color photo shows the fuel cell shelf inside the open bay of the service module. Two large metal cylinders, the fuel cells, stand side by side with wiring and piping around them. The rounded top of a metal tank shows below the shelf, at the lower left. The report's text on page 124 says fuel cell 1 is on the right, fuel cell 3 on the left, fuel cell 2 behind them, and the tank is oxygen tank no. 2.",
+      "Apollo 13 report, page 111. Chapter 4, part 2 (Oxygen tank no. 2 history), Design\nheaters passes through the head of the quantity probe to a conduit in the dome. From there the wiring runs to a connector which ties it electrically to the appropriate external circuits in the CSM. The routing of wiring and lines from the tank through the dome is shown in figure 4-2. As shown in figure 4-2, the fill line from the exterior of the SM enters the oxygen tank and connects to the inner cylinder of the capacitance gage through a coupling of two Teflon adapters or sleeves and a short length of Inconel tubing. The dimensions and tolerances selected are such that if \"worst case\" variations in an actual system were to occur, the coupling might not reach from the fill line to the gage cylinder (fig. 4-3). Thus, the variations might be such that a very loose fit would result.",
       "Apollo 13 report, page 135. Chapter 4, part 3 (The-apollo 13 flight)\nhapter, \"Summary Analysis of the Accident.\" It is now clear that oxygen tank no. 2 or its associated tubing lost pressure integrity because of combustion within the tank, and that effects of oxygen escaping from the tank caused the removal of the panel covering bay 4 and a relatively slow leak in oxygen tank no. 1 or its lines or valves. Photos of the SM taken by the crew later in the mission show the panel missing, the fuel cells on the shelf above the oxygen shelf tilted, and the high-gain antenna damaged. The resultant loss of oxygen made the fuel cells inoperative, leaving the CM with batteries normally used only during reentry as the sole power source and with only that oxygen contained in a surge tank and repressurization packages (used to repressurize the CM after cabin venting).",
       "Apollo 13 report, page 173. Chapter 5, part 2 (Assessment of accident), Secondary effects of tank failure, finding 2\nA 'bang\" as heard by the crew.\n\nSpacecraft motion as felt by the crew and as measured by the attitude control system and the accelerometers in the command module (CM).\n\nMomentary loss of telemetry.\n\nClosing of several valves by shock loading.\n\nLoss of integrity of the oxygen tank no. 1 system.\n\nSlight temperature increases in bay 4 and adjacent sectors of the SM. Loss of the panel covering bay 4 of the SM, as observed and photographed by the crew.\n\nDisplacement of the fuel cells as photographed by the crew.\n\nDamage to the high-gain antenna as photographed by the crew.\n\nb. The panel covering of bay 4 could be blown off by pressurization of the bay. About 25 psi of uniform pressure in bay 4 is required to blow off the panel. c. The various bays and sectors of the SM are interconnected with open passages so that all would be pressurized if any one were supplied with a pressurant at a relatively slow rate\n\nd. The CM attachments would be failed by an average pressure of about 10 psi on the CM heat shield and this would separate the CM from the SM.\n\nDeterminations"
     ],
@@ -1328,23 +1252,7 @@
       ],
       [
         "apollo13",
-        115
-      ],
-      [
-        "apollo13",
-        120
-      ],
-      [
-        "apollo13",
-        114
-      ],
-      [
-        "apollo13",
-        112
-      ],
-      [
-        "apollo13",
-        119
+        111
       ],
       [
         "apollo13",
@@ -1384,11 +1292,7 @@
     "figure_cited": null,
     "distances": [
       0.0,
-      0.305,
-      0.307,
-      0.31,
-      0.303,
-      0.305,
+      0.311,
       0.056,
       0.08
     ],
@@ -1416,7 +1320,7 @@
       "tilt": 0.15,
       "seed": 504
     },
-    "answer": "At lunar module (LM) jettison, the remaining oxygen was 28.53 pounds [1]. The remaining water at that time was 28.2 pounds [2]. The remaining electrical power was 189.0 amp hours [3].",
+    "answer": "The report does not refer to an end. When the lunar module (LM) was jettisoned at 141:30, 28.53 pounds of usable oxygen remained [1]. The approximate remaining margins at that time were 4-1/2 hours for electrical power, 5-1/2 hours for water, and 124 hours for oxygen [2].",
     "status": "answered",
     "citations": [
       {
@@ -1429,44 +1333,24 @@
       {
         "n": 2,
         "report": "apollo13",
-        "page": 160,
-        "section": "Figure 4-17: Usable remaining water",
-        "figure": "apollo13-fig4-17"
-      },
-      {
-        "n": 3,
-        "report": "apollo13",
-        "page": 161,
-        "section": "Figure 4-18: Electrical power system consumables status",
-        "figure": "apollo13-fig4-18"
+        "page": 199,
+        "section": "Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 45",
+        "figure": null
       }
     ],
     "retrieved_chunks": [
       "Apollo 13 report, page 162. Figure 4-19: Usable remaining oxygen\nFigure 4-19: Usable remaining oxygen. This graph shows how much usable oxygen was left, in pounds, against time in hours from 50 to 150. The line falls from about 50 lbs at the anomaly (55:54) to 28.53 lbs remaining at LM jettison (141:30). Dashed lines also mark when the crew entered the LM (57:43) and when they were behind the Moon (77:09). Labels: Oxygen, lbs; Anomaly 55:54; Crew enters LM (57:43); Behind moon (77:09); LM jettison (141:30); 28.53 lbs remaining; Time, hours.",
-      "Apollo 13 report, page 160. Figure 4-17: Usable remaining water\nFigure 4-17: Usable remaining water. This graph shows how much usable water was left, in pounds, against time in hours from 50 to 150. The line falls from a little over 300 lbs at the anomaly (55:54) to 28.2 lbs remaining at LM jettison (141:30). Dashed lines also mark when the crew entered the LM (57:43) and when they were behind the Moon (77:09). Labels: Water, lbs; Time, hours; Anomaly 55:54; Crew enters LM (57:43); Behind moon (77:09); LM jettison (141:30); 28.2 lbs remaining.",
-      "Apollo 13 report, page 161. Figure 4-18: Electrical power system consumables status\nFigure 4-18: Electrical power system consumables status. This graph shows how much usable electrical power was left, in amp hours, against time in hours from 50 to 150. The line falls from nearly 2000 amp hours at the anomaly (55:54) to 189.0 amp hours remaining at LM jettison (141:30). Dashed lines also mark when the crew entered the LM (57:43) and when they were behind the Moon (77:09). Labels: Amp hrs (usable remaining); Time, hours; Anomaly 55:54; Crew enters LM (57:43); Behind moon (77:09); 189.0 Amp hrs remaining; LM jettison (141:30).",
-      "Apollo 13 report, page 158. Figure 4-15: Final trajectory phase\nFigure 4-15: Final trajectory phase. This diagram shows the last part of Apollo 13's flight back to Earth, from right to left. The marked events, in ground elapsed time, are LM power up (133:35), MCC-7 (137:40), SM jettison (138:01), CM power up (140:10), LM jettison (141:30), entry altitude (142:30) and landing (142:54). Small drawings show the service module separating from the other two, then the lunar module separating from the command module. Labels: CM power up G.E.T. 140:10; MCC-7 G.E.T. 137:40; LM power up G.E.T. 133:35; Entry altitude G.E.T. 142:30; LM jettison G.E.T. 141:30; SM jettison G.E.T. 138:01; Landing G.E.T. 142:54; E.",
       "Apollo 13 report, page 125. Chapter 4, part 2 (Oxygen tank no. 2 history), Tank tests at beech\nTANK TESTS AT BEECH\n\nAcceptance testing of oxygen tank no. 2 at Beech included extensive dielectric, insulation, and functional tests of heaters, fans, and vacuum pumps. The tank was then leak tested at 500 psi and proof tested at 1335 psi with helium. After the helium proof test, the tank was filled with liquid oxygen and pressurized to a proof pressure of 1335 psi by use of the tank heaters powered by 65 V ac. Extensive heat-leak tests were run at 900 psi for 25 to 30 hours over a range of ambient conditions and out-flow rates. At the conclusion of the heat-leak tests, about 100 pounds of oxygen remained in the tank. About three-fourths of this was released by venting the tank at a controlled rate through the supply line to about 20 psi. The tank was then emptied applying warm gas at about 30 psi to the vent line to force the liquid oxygen (LOX) in the tank out the fill line (see fig. 4-2). No difficulties were recorded in this detanking operation. The acceptance test indicated that the rate of heat leak into the tank was higher than permitted by the specifications. After some reworking, the rate improved, but was still somewhat higher than specified. The tank was accepted with a formal waiver of this condition. Several other minor discrepancies were also accepted.",
       "Apollo 13 report, page 150. Chapter 4, part 5 (Apollo-13 recovery), Understanding the problem\n, but it was believed for a time that perhaps the thrusters were malfunctioning. The failure of oxygen tank no. 2 and consequent removal of the bay 4 panel produced a shock which closed valves in the oxygen supply lines to fuel cells 1 and 3. These fuel cells ceased to provide power in about 3 minutes, when the supply of oxygen between the closed valves and the cells was depleted. Fuel cell 2 continued to power ac bus 1 through dc main bus A, but the failure of fuel cell 3 left dc main bus B and ac bus 2 unpowered (see fig. 4 12). The oxygen tank no. 2 temperature and quantity gages were connected to ac bus 2 at the time of the accident. Thus, these parameters could not be read once fuel cell 3 failed at 55:57:44 until power was applied to ac bus 2 from main bus A. The crew was not alerted to closure of the oxygen feed valves to fuel cells 1 and 3 because the valve position indicators in the CM were arranged to give warning only if both the oxygen and hydrogen valves closed. The hydrogen valves remained open. The crew had not been alerted to the oxygen tank no.",
+      "Apollo 13 report, page 129. Chapter 4, part 2 (Oxygen tank no. 2 history), Testing at KSC\ntry to \"boil off\" the remaining oxygen in tank no. 2 by use of the tank heaters. The heaters were energized with the 65 V dc. GSE power supply, and, about 1-1/2 hours later, the fans were turned on to add more heat and mixing. After 6 hours of heater operation, the quantity had only decreased to 35 percent, and it was decided to attempt a pressure cycling technique. With the heaters and fans still energized, the tank was pressurized to about 300 psi, held for a few minutes, and then vented through the fill line. The first cycle produced a 7-percent quantity decrease, and the process was continued, with the tank emptied after five pressure/vent cycles. The fans and heaters were turned off after about 8 hours of heater operation. Suspecting the loosely fitting fill line connection to the quantity probe inner cylinder, KSC personnel consulted with cognizant personnel at MSC and at NR and decided to test whether the oxygen tank no. 2 could be filled without problems.",
       "Apollo 13 report, page 199. Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 45\ndance and navigation system to be kept powered up for the second abort maneuver. d. Mission Control developed contingency plans for further reduction of LM power for use in case an LM battery problem developed. Procedures for use of CM water in the LM also were developed for use if needed.\n\ne. Toward the end of the mission, sufficient consumable margins existed to allow usage rates to be increased above earlier planned levels. This was done. f. When the LM was jettisoned at 141:30 the approximate remaining margins were:\n\nElectrical power 4-1/2 hours Water 5-1/2 hours Oxygen 124 hours\n\nDeterminations\n\n(1) Earlier contingency plans and available checklists were adequate to extend life support capability of the LM well beyond its normal intended capability. (2) Mission Control maintained the flexibility of being able to further increase the LM consumables margins.",
-      "Apollo 13 report, page 139. Chapter 4, part 3 (The-apollo 13 flight), Table 4-ii.- detailed chronology from 2.5 minutes before the accident to 5 minutes after the accident\n55:53:41.172 22.9-amp rise in fuel cell 3 current for one sample.\n\n55:53:41.192 Stabilization control system electrical disturbance indicates a power transient.\n\n55:54:00 Oxygen tank no. 2 pressure rise ends at a pressure of 953.8 psia.\n\n55:54:15 Oxygen tank no. 2 pressure begins to rise.\n\n55:54:30 Oxygen tank no. 2 quantity drops from full scale for 2 seconds and then reads 75.3 percent. 55:54:31 Oxygen tank no. 2 temperature begins to rise rapidly.\n\n55:54:43 Flow rate of oxygen to all three fuel cells begins to decrease.\n\n55:54:45 Oxygen tank no. 2 pressure reaches maximum value of 1008.3 psia.\n\n55:54:48 Oxygen tank no. 2 temperature rises 40° F for one sample (invalid reading). 55:54:51 Oxygen tank no. 2 quantity Jumps to off-scale high and then begins to drop until the time of telemetry loss, indicating failed sensor.\n\n55:54:52 Oxygen tank no. 2 temperature reads -151.3° F.\n\n55:54:52.703 Oxygen tank no. 2 temperature suddenly goes off scale low, indicating failed sensor.\n\n55:54:52.763 Last telemetered pressure from oxygen tank no. 2 before telemetry loss is 995.7 psia."
+      "Apollo 13 report, page 139. Chapter 4, part 3 (The-apollo 13 flight), Table 4-ii.- detailed chronology from 2.5 minutes before the accident to 5 minutes after the accident\n55:53:41.172 22.9-amp rise in fuel cell 3 current for one sample.\n\n55:53:41.192 Stabilization control system electrical disturbance indicates a power transient.\n\n55:54:00 Oxygen tank no. 2 pressure rise ends at a pressure of 953.8 psia.\n\n55:54:15 Oxygen tank no. 2 pressure begins to rise.\n\n55:54:30 Oxygen tank no. 2 quantity drops from full scale for 2 seconds and then reads 75.3 percent. 55:54:31 Oxygen tank no. 2 temperature begins to rise rapidly.\n\n55:54:43 Flow rate of oxygen to all three fuel cells begins to decrease.\n\n55:54:45 Oxygen tank no. 2 pressure reaches maximum value of 1008.3 psia.\n\n55:54:48 Oxygen tank no. 2 temperature rises 40° F for one sample (invalid reading). 55:54:51 Oxygen tank no. 2 quantity Jumps to off-scale high and then begins to drop until the time of telemetry loss, indicating failed sensor.\n\n55:54:52 Oxygen tank no. 2 temperature reads -151.3° F.\n\n55:54:52.703 Oxygen tank no. 2 temperature suddenly goes off scale low, indicating failed sensor.\n\n55:54:52.763 Last telemetered pressure from oxygen tank no. 2 before telemetry loss is 995.7 psia.",
+      "Apollo 13 report, page 149. Chapter 4, part 4 (Summary analysis of the accident), Loss 0f oxygen tank no. 1 integrity\nLOSS 0F OXYGEN TANK NO. 1 INTEGRITY\n\nKey Data\n\n55:54:53.323 Oxygen tank no. 1 pressure drops 4 psia (from 883 psia to 879 psia). 55:54:53.555 to Loss of telemetry data. 55:54:55.35 55:54:56 Oxygen tank no. 1 pressure reads 782 psia and drops steadily. Pressure drops over a period of 130 minutes to the point at which it was insufficient to sustain operation of fuel cell no. 2. There is no clear evidence of abnormal behavior associated with oxygen tank no. 1 prior to loss of signal, although the one data bit (4 psi) drop in pressure in the last tank no. 1 pressure reading prior to loss of signal may indicate that a problem was beginning. Immediately after signal strength was regained, data show that tank no. 1 system had lost its integrity."
     ],
     "retrieved_pages": [
       [
         "apollo13",
         162
-      ],
-      [
-        "apollo13",
-        160
-      ],
-      [
-        "apollo13",
-        161
-      ],
-      [
-        "apollo13",
-        158
       ],
       [
         "apollo13",
@@ -1478,11 +1362,19 @@
       ],
       [
         "apollo13",
+        129
+      ],
+      [
+        "apollo13",
         199
       ],
       [
         "apollo13",
         139
+      ],
+      [
+        "apollo13",
+        149
       ]
     ],
     "evidence_hits": {},
@@ -1514,13 +1406,12 @@
     "figure_cited": null,
     "distances": [
       0.0,
-      0.33,
-      0.334,
-      0.341,
       0.312,
       0.348,
+      0.32,
       0.09,
-      0.102
+      0.102,
+      0.096
     ],
     "reports_retrieved": [
       "apollo13"
@@ -1551,7 +1442,7 @@
       ],
       "width": 800
     },
-    "answer": "The figure shows the oxygen tank shelf inside the open bay of the service module [1]. A large bare metal sphere sits through the shelf at left center, with the bay around it lined with crumpled silver foil [1]. A dark, shiny metal dome shows at the bottom, and the lower ends of the fuel cells show at the top [1].",
+    "answer": "The report shows that the figure is a color photo of the oxygen tank shelf inside the open bay of the service module, featuring a large bare metal sphere at left center [1]. The report also states that this sphere is oxygen tank no. 2 [1][2]. The bay around it is lined with crumpled silver foil, a dark, shiny metal dome shows at the bottom, and the lower ends of the fuel cells show at the top [1].",
     "status": "answered",
     "citations": [
       {
@@ -1560,14 +1451,17 @@
         "page": 120,
         "section": "Figure 4-6: Oxygen tank shelf",
         "figure": "apollo13-fig4-6"
+      },
+      {
+        "n": 2,
+        "report": "apollo13",
+        "page": 124,
+        "section": "Chapter 4, part 2 (Oxygen tank no. 2 history), Design",
+        "figure": null
       }
     ],
     "retrieved_chunks": [
       "Apollo 13 report, page 120. Figure 4-6: Oxygen tank shelf\nFigure 4-6: Oxygen tank shelf. This color photo shows the oxygen tank shelf inside the open bay of the service module. A large bare metal sphere sits through the shelf at left center, and the bay around it is lined with crumpled silver foil. A dark, shiny metal dome shows at the bottom, and the lower ends of the fuel cells show at the top. The report's text on page 124 says the sphere is oxygen tank no. 2.",
-      "Apollo 13 report, page 115. Figure 4-3: Nominal and adverse tolerance cases\nFigure 4-3: Nominal and adverse tolerance cases. These two drawings show the coupling between the fill tube and the probe inside the oxygen tank, side by side: the adverse tolerance case on the left and the nominal tolerance case on the right. A table gives the maximum, nominal and minimum of dimensions a to e. Labels: Fill tube; Probe; Adverse tolerance case; Nominal tolerance case; Dimension a depends on value of e; a: max 0.28, nominal 0.24, min 0.16; b: max 1.095, nominal 1.080, min 1.065; c: max 0.26, nominal 0.20, min 0.14; d: max 1.45, nominal 1.43, min 1.41; e: max column 18°, nominal 21°, min column 24°.",
-      "Apollo 13 report, page 114. Figure 4-3: Nominal and adverse tolerance cases\nFigure 4-3: Nominal and adverse tolerance cases. These three drawings show the coupling between the fill tube and the probe inside the oxygen tank, for three cases: worst case long, nominal dimensions and worst case short. In the worst case short drawing, the coupling doesn't reach into the fill tube opening. A table gives dimensions a to e for each case. Labels: Worst case long; Nominal dimensions; Worst case short; Dimension a depends on value of e; a: worst long 0.28, nominal 0.24, worst short 0.16; b: worst long 1.095, nominal 1.080, worst short 1.065; c: worst long 0.26, nominal 0.20, worst short 0.14; d: worst long 1.41, nominal 1.43, worst short 1.45; e: worst long 18°, nominal 21°, worst short 24°.",
-      "Apollo 13 report, page 112. Figure 4-1: Oxygen tank no. 2 internal components\nFigure 4-1: Oxygen tank no. 2 internal components. This simplified cross-section shows the inside of oxygen tank no. 2, a round tank with an insulated wall and a dome on top. Two vertical tubes stand side by side in the middle: the capacitance gage with the temperature sensor near its top, and the heater tube with a fan motor at each end and thermostats near the top. Outside the tank, a supply line leads to the fuel cell/ECS, a pressure transducer, a pressure switch and a relief valve that opens overboard. Labels: Blowout disc; Closeout cap; Supply line; To fuel cell/ECS; Pressure transducer; Pressure switch; Relief valve; Overboard; Temperature sensor; Capacitance gage; Fan motor; Thermostat; Heater; Insulation.",
-      "Apollo 13 report, page 119. Figure 4-5: Fuel cells shelf\nFigure 4-5: Fuel cells shelf. This color photo shows the fuel cell shelf inside the open bay of the service module. Two large metal cylinders, the fuel cells, stand side by side with wiring and piping around them. The rounded top of a metal tank shows below the shelf, at the lower left. The report's text on page 124 says fuel cell 1 is on the right, fuel cell 3 on the left, fuel cell 2 behind them, and the tank is oxygen tank no. 2.",
       "Apollo 13 report, page 111. Chapter 4, part 2 (Oxygen tank no. 2 history), Design\nheaters passes through the head of the quantity probe to a conduit in the dome. From there the wiring runs to a connector which ties it electrically to the appropriate external circuits in the CSM. The routing of wiring and lines from the tank through the dome is shown in figure 4-2. As shown in figure 4-2, the fill line from the exterior of the SM enters the oxygen tank and connects to the inner cylinder of the capacitance gage through a coupling of two Teflon adapters or sleeves and a short length of Inconel tubing. The dimensions and tolerances selected are such that if \"worst case\" variations in an actual system were to occur, the coupling might not reach from the fill line to the gage cylinder (fig. 4-3). Thus, the variations might be such that a very loose fit would result.",
       "Apollo 13 report, page 124. Chapter 4, part 2 (Oxygen tank no. 2 history), Design\nTwo oxygen tanks are mounted on a shelf in bay 4 of the SM, as shown in figure 4-4. Figures 4-5 through 4-8 are photographs of portions of the Apollo 13 service module (SM 109) at the North American Rockwell plant prior to shipment to KSC. Figure 4-5 shows the fuel cell shelf, with fuel cell 1 on the right, fuel cell 3 on the left, and fuel cell 2 behind cells 1 and 3. The top of oxygen tank no. 2 can be seen at the lower left. Figure 4-6 shows the oxygen tank shelf, with oxygen tank no. 2 at left center. Figure 4-7 shows the hydrogen tank shelf with hydrogen tank no. 1 on top and hydrogen tank no. 2 below. The bottom of the oxygen shelf shows some of the oxygen system instrumentation and wiring, largely covered by insulation. Figure 4-8 is a photograph of the bay 4 panel, which was missing from the service module after the accident."
     ],
@@ -1575,22 +1469,6 @@
       [
         "apollo13",
         120
-      ],
-      [
-        "apollo13",
-        115
-      ],
-      [
-        "apollo13",
-        114
-      ],
-      [
-        "apollo13",
-        112
-      ],
-      [
-        "apollo13",
-        119
       ],
       [
         "apollo13",
@@ -1630,10 +1508,6 @@
     "figure_cited": null,
     "distances": [
       0.0,
-      0.305,
-      0.31,
-      0.303,
-      0.305,
       0.311,
       0.056
     ],
@@ -1667,7 +1541,7 @@
       "blur": 1.5,
       "width": 900
     },
-    "answer": "The lunar module was jettisoned at 141:30 ground elapsed time [1].",
+    "answer": "The lunar module (LM) was jettisoned at 141:30 ground elapsed time [1][2].",
     "status": "answered",
     "citations": [
       {
@@ -1676,10 +1550,17 @@
         "page": 158,
         "section": "Figure 4-15: Final trajectory phase",
         "figure": "apollo13-fig4-15"
+      },
+      {
+        "n": 2,
+        "report": "apollo13",
+        "page": 199,
+        "section": "Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 45",
+        "figure": null
       }
     ],
     "retrieved_chunks": [
-      "Apollo 13 report, page 158. Figure 4-15: Final trajectory phase\nFigure 4-15: Final trajectory phase. This diagram shows the last part of Apollo 13's flight back to Earth, from right to left. The marked events, in ground elapsed time, are LM power up (133:35), MCC-7 (137:40), SM jettison (138:01), CM power up (140:10), LM jettison (141:30), entry altitude (142:30) and landing (142:54). Small drawings show the service module separating from the other two, then the lunar module separating from the command module. Labels: CM power up G.E.T. 140:10; MCC-7 G.E.T. 137:40; LM power up G.E.T. 133:35; Entry altitude G.E.T. 142:30; LM jettison G.E.T. 141:30; SM jettison G.E.T. 138:01; Landing G.E.T. 142:54; E.",
+      "Apollo 13 report, page 158. Figure 4-15: Final trajectory phase\nFigure 4-15: Final trajectory phase. This diagram shows the last part of Apollo 13's flight back to Earth, from right to left. The marked events, in ground elapsed time, are LM power up (133:35), midcourse correction MCC-7 (137:40), SM jettison (138:01), CM power up (140:10), LM jettison (141:30), entry altitude (142:30) and landing (142:54). Small drawings show the service module separating from the other two, then the lunar module separating from the command module. Labels: CM power up G.E.T. 140:10; MCC-7 G.E.T. 137:40; LM power up G.E.T. 133:35; Entry altitude G.E.T. 142:30; LM jettison G.E.T. 141:30; SM jettison G.E.T. 138:01; Landing G.E.T. 142:54; E.",
       "Apollo 13 report, page 133. Chapter 4, part 3 (The-apollo 13 flight)\nApollo 13 passed over the Merritt Island Launch Area, Florida, tracking station. The S-IVB restarted at 02:35:46 g.e.t for the translunar injection burn, with shutdown coming some 5 minutes 51 seconds later. Accuracy of the Saturn V instrument unit guidance for the TLI burn was such that a planned midcourse correction maneuver at 11:41:23 g.e.t. was not necessary. After TLI, Apollo 13 was calculated to be on a free-return trajectory with a predicted closest approach to the lunar surface of 210 nautical miles. The CSM was separated from the S-IVB about 3 hours after launch, and after a brief period of stationkeeping, the crew maneuvered the CSM to dock with the LM vehicle in the LM adapter atop the S-IVB stage. The S-IVB stage was separated from the docked CSM and LM shortly after 4 hours into the mission. In manned lunar missions prior to Apollo 13, the spend S-IVB third stages were accelerated into solar orbit by a \"slingshot\" maneuver in which residual liquid oxygen was dumped through the J-2 engine to provide propulsive energy. On Apollo 13, the plan was to impact the S-IVB stage on the lunar surface in proximity to the seismometer emplaced in the Ocean of Storms by the crew of Apollo 12. Two hours after TLI, the S-IVB attitude thrusters were ground commanded on to adjust the stage's trajectory toward the designated impact at latitude 3 degrees S. by longitude 30 degrees W. Actual impact was at latitude 2.4 degrees S. by longitude 27.9 degrees W.--74 nautical miles from the Apollo 12 seismometer and well within the desired range. Impact was at 77:56:40 g.e.t.",
       "Apollo 13 report, page 199. Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 45\ndance and navigation system to be kept powered up for the second abort maneuver. d. Mission Control developed contingency plans for further reduction of LM power for use in case an LM battery problem developed. Procedures for use of CM water in the LM also were developed for use if needed.\n\ne. Toward the end of the mission, sufficient consumable margins existed to allow usage rates to be increased above earlier planned levels. This was done. f. When the LM was jettisoned at 141:30 the approximate remaining margins were:\n\nElectrical power 4-1/2 hours Water 5-1/2 hours Oxygen 124 hours\n\nDeterminations\n\n(1) Earlier contingency plans and available checklists were adequate to extend life support capability of the LM well beyond its normal intended capability. (2) Mission Control maintained the flexibility of being able to further increase the LM consumables margins.",
       "Apollo 13 report, page 147. Chapter 4, part 4 (Summary analysis of the accident), Loss of oxygen tank no. 2 system integrity\nvalves feeding two of the three fuel cells, were shocked to the closed position. The \"bang\" reported by the crew also probably occurred in this time period. Telemetry signals from Apollo 13 were lost for a period of 1.8 seconds. When signal was reacquired, all instrument indicators from oxygen tank no. 2 were off-scale, high or low. Temperatures recorded by sensors in several different locations in the SM showed slight increases in the several seconds following reacquisition of signal. Photographs taken later by the Apollo 13 crew as the SM was jettisoned show that the bay 4 panel was ejected, undoubtedly during this event. Data are not adequate to determine precisely the way in which the oxygen tank no. 2 system lost its integrity. However, available information, analyses, and tests performed during this investigation indicate that most probably the combustion within the pressure vessel ultimately led to localized heating and failure at the pressure vessel closure.",
@@ -1750,14 +1631,14 @@
     "closest_distance": 0.28115564584732056,
     "figure_cited": null,
     "distances": [
-      -0.0,
+      0.0,
       0.283,
       0.289,
       0.319,
       0.327,
       0.33,
-      0.085,
-      0.097
+      0.084,
+      0.094
     ],
     "reports_retrieved": [
       "apollo13"

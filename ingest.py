@@ -185,7 +185,7 @@ SECTION_PATTERNS = {
     "chapter": re.compile(r"^CHAPTER (\d+)\b"),  # the title follows on the same unwrapped line
     "part": re.compile(r"^PART (\d+)\.? +(.+)$"),
     "finding": re.compile(r"^(\d+)\. Findings?$"),
-    "recommendations": re.compile(r"^PART 4\. +RECOMMENDATIONS$"),
+    "recommendation": re.compile(r"^(\d+)\. "),
 }
 
 
@@ -209,6 +209,20 @@ def section_label(state):
     if state.get("finding"):
         label += f", finding {state['finding']}"
     return label
+
+
+def number_recommendations(records):
+    """Say in the section name how many recommendations there are: "part 4 (Recommendations, 9 in total)" (D-060).
+
+    They take two pages, so no passage shows them all, and the answer model rightly won't count a list it
+    can't see whole (t27). The numbers are the report's own; the build stops if they aren't 1, 2, 3 ...
+    """
+    part = [r for r in records if r["section"].endswith("(Recommendations)")]
+    numbers = [int(m.group(1)) for r in part if (m := SECTION_PATTERNS["recommendation"].match(r["text"].strip()))]
+    if not numbers or numbers != list(range(1, len(numbers) + 1)):
+        raise ValueError(f"The recommendations aren't numbered in order: {numbers}")
+    for r in part:
+        r["section"] = r["section"].replace("(Recommendations)", f"(Recommendations, {len(numbers)} in total)")
 
 
 def text_report_chunks(report):
@@ -243,6 +257,7 @@ def text_report_chunks(report):
             state.pop("finding", None)
         records.append({"text": para, "pdf_page": page, "score": round(score, 2), "section": section_label(state),
                         "chapter": state.get("chapter"), "part": state.get("part"), "finding": state.get("finding")})
+    number_recommendations(records)
     return pdf_pages, records
 
 

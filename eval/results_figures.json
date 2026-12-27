@@ -12,7 +12,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: mco-fig1",
-    "answer": "The planned Mars Climate Orbiter mission consists of four stages: launch, cruise, Mars orbit insertion and aerobraking, and mapping and relay [1].",
+    "answer": "The report shows that the planned Mars Climate Orbiter mission consists of four stages: launch, cruise, Mars orbit insertion and aerobraking, and mapping and relay [1].",
     "status": "answered",
     "citations": [
       {
@@ -105,7 +105,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: mco-fig2",
-    "answer": "The report includes a diagram of the planned Mars Polar Lander mission showing launch, cruise, entry, descent and landing, and landed operations [1][2].",
+    "answer": "The report includes a diagram of the planned Mars Polar Lander mission showing four stages along an arc from left to right [1]. These stages are launch, cruise, entry, descent and landing, and landed operations [1].",
     "status": "answered",
     "citations": [
       {
@@ -114,13 +114,6 @@
         "page": 12,
         "section": "Figure 2: Mars Polar Lander",
         "figure": "mco-fig2"
-      },
-      {
-        "n": 2,
-        "report": "mco",
-        "page": 12,
-        "section": "1. MCO and MPL project descriptions",
-        "figure": null
       }
     ],
     "retrieved_chunks": [
@@ -200,11 +193,18 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: mco-fig3, mco-fig2",
-    "answer": "The Mars Polar Lander was scheduled to release two microprobes about 10 minutes before touchdown and dive directly into the Martian atmosphere using an aeroshell and a parachute [1]. After the heat shield was jettisoned, a camera was to take pictures of the landing site during descent [1]. Finally, the lander was to rely on onboard guidance, radar, and retro-rockets for a soft propulsive landing [1].",
+    "answer": "The planned landing sequence began with guidance system initialization fifteen minutes before landing, followed by a turn to entry attitude and cruise ring and microprobe separation [1]. The lander was then to enter the atmosphere using an aeroshell and a parachute, jettison its heatshield, and complete two radar ground acquisitions [1][2]. The final steps were lander separation and powered descent to touchdown, followed twenty minutes later by solar panel and instrument deployments [1].",
     "status": "answered",
     "citations": [
       {
         "n": 1,
+        "report": "mco",
+        "page": 12,
+        "section": "Figure 3: Entry/Descent/Landing Phase",
+        "figure": "mco-fig3"
+      },
+      {
+        "n": 2,
         "report": "mco",
         "page": 10,
         "section": "1. MCO and MPL project descriptions",
@@ -243,13 +243,13 @@
     "evidence_hits": {},
     "evidence_all_retrieved": null,
     "page_retrieved": true,
-    "page_cited": false,
+    "page_cited": true,
     "declined": false,
     "model": "gemini-3.5-flash-lite",
     "error": null,
     "route": "one",
     "closest_distance": 0.2436460256576538,
-    "figure_cited": false,
+    "figure_cited": true,
     "distances": [
       0.249,
       0.244,
@@ -275,7 +275,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: mco-fig4",
-    "answer": "The report includes a schematic diagram showing two paths of Mars Climate Orbiter approaching Mars, with the upper estimated trajectory passing at 226 kilometers and the lower actual trajectory passing at 57 kilometers [1].",
+    "answer": "The report contains a diagram of the orbiter's estimated and actual paths as it approached Mars [1]. The upper line shows the estimated trajectory passing Mars at 226 kilometers, and the lower line shows the actual trajectory passing at 57 kilometers [1].",
     "status": "answered",
     "citations": [
       {
@@ -362,7 +362,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: apollo13-p007",
-    "answer": "With the bay 4 panel removed, the service module shows parts in and around the open bay, including fuel cells 1 and 3, oxygen tank 2, the oxygen panel, and a hydrogen tank [1]. The inside view reveals crumpled silver foil covering most of the interior, along with a cone-shaped command module on top and three people in hard hats standing at the bottom left during ground tests [2][1].",
+    "answer": "With the bay 4 panel removed, the inside of the open bay can be seen with parts including fuel cells 1 and 3, oxygen tank 2, the oxygen panel, and a hydrogen tank [1]. An inflight view shows bay 4 open and damaged, with visible fuel cells, oxygen tank and panel locations, hydrogen tank location, and the damaged reflector and feeder horn of the high gain antenna [2].",
     "status": "answered",
     "citations": [
       {
@@ -375,9 +375,9 @@
       {
         "n": 2,
         "report": "apollo13",
-        "page": 122,
-        "section": "Figure 4-8: Inside view of panel covering bay 4",
-        "figure": "apollo13-fig4-8"
+        "page": 8,
+        "section": "Photo: Inflight photograph of service module showing damage to bay 4",
+        "figure": "apollo13-p008"
       }
     ],
     "retrieved_chunks": [
@@ -456,7 +456,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: apollo13-p008",
-    "answer": "The report includes an inflight photograph of the service module showing bay 4 open and damaged, with labels marking fuel cells, oxygen tanks, the oxygen panel, the hydrogen tank, and the antenna [1].",
+    "answer": "An inflight photograph shows the service module against dark space, with bay 4 open and damaged [1].",
     "status": "answered",
     "citations": [
       {
@@ -543,25 +543,18 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: apollo13-fig4-1",
-    "answer": "Oxygen tank no. 2 contained an inner shell and an outer shell, as well as a heater assembly [1]. Inside the tank were a quantity probe, also called a capacitance gage, with a temperature sensor near its top, and a heater tube with a fan motor at each end and thermostats near the top [1][2]. The tank also contained materials that can burn in supercritical oxygen, such as Teflon and aluminum, and potential ignition sources like electrical wiring, unsealed electric motors, and rotating aluminum fans [3].",
+    "answer": "Inside oxygen tank no. 2, there were two vertical tubes side by side, including a capacitance gage with a temperature sensor near its top and a heater tube with a fan motor at each end and thermostats near the top [1]. The tank also contained materials like Teflon and aluminum, as well as electrical wiring, unsealed electric motors, and rotating aluminum fans [2].",
     "status": "answered",
     "citations": [
       {
         "n": 1,
-        "report": "apollo13",
-        "page": 124,
-        "section": "Chapter 4, part 2 (Oxygen tank no. 2 history), Manufacture",
-        "figure": null
-      },
-      {
-        "n": 2,
         "report": "apollo13",
         "page": 112,
         "section": "Figure 4-1: Oxygen tank no. 2 internal components",
         "figure": "apollo13-fig4-1"
       },
       {
-        "n": 3,
+        "n": 2,
         "report": "apollo13",
         "page": 171,
         "section": "Chapter 5, part 2 (Assessment of accident), Failure of oxygen tank no. 2, finding 1",
@@ -656,7 +649,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: apollo13-fig4-2",
-    "answer": "The design required moving a substantial amount of wire inside the tank during assembly [1]. Workers had to pull the heater assembly wires through the head of the quantity probe and a coiled conduit in the dome [1][2].",
+    "answer": "The report explains that the tank design required the heater assembly to be inserted and bolted in place after the tank shells were assembled and welded [1]. The quantity probe was then inserted, and the heater assembly wires were pulled through the head of the quantity probe and a coiled conduit in the dome [1].",
     "status": "answered",
     "citations": [
       {
@@ -665,13 +658,6 @@
         "page": 124,
         "section": "Chapter 4, part 2 (Oxygen tank no. 2 history), Manufacture",
         "figure": null
-      },
-      {
-        "n": 2,
-        "report": "apollo13",
-        "page": 113,
-        "section": "Figure 4-2: Oxygen tank wiring and lines",
-        "figure": "apollo13-fig4-2"
       }
     ],
     "retrieved_chunks": [
@@ -711,13 +697,13 @@
     "evidence_hits": {},
     "evidence_all_retrieved": null,
     "page_retrieved": true,
-    "page_cited": true,
+    "page_cited": false,
     "declined": false,
     "model": "gemini-3.5-flash-lite",
     "error": null,
     "route": "one",
     "closest_distance": 0.1941213607788086,
-    "figure_cited": true,
+    "figure_cited": false,
     "distances": [
       0.212,
       0.227,
@@ -746,7 +732,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: apollo13-fig4-3a, apollo13-fig4-3b",
-    "answer": "The report includes drawings that show the coupling between the fill tube and the probe inside the oxygen tank for nominal and adverse tolerance cases [1][2]. One of these drawings illustrates the worst case short where the coupling does not reach into the fill tube opening [1]. Another cutaway drawing shows how the wiring and lines, including the fill tube, run through the dome at the top of the oxygen tank and into the tank [3].",
+    "answer": "The report includes drawings of the coupling between the fill tube and the probe inside the oxygen tank for nominal and adverse tolerance cases [1][2]. In the worst case short drawing, the coupling does not reach into the fill tube opening [1].",
     "status": "answered",
     "citations": [
       {
@@ -762,13 +748,6 @@
         "page": 115,
         "section": "Figure 4-3: Nominal and adverse tolerance cases",
         "figure": "apollo13-fig4-3b"
-      },
-      {
-        "n": 3,
-        "report": "apollo13",
-        "page": 113,
-        "section": "Figure 4-2: Oxygen tank wiring and lines",
-        "figure": "apollo13-fig4-2"
       }
     ],
     "retrieved_chunks": [
@@ -841,7 +820,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: apollo13-fig4-4",
-    "answer": "Two oxygen tanks are mounted on a shelf in bay 4 of the service module [1].",
+    "answer": "The two oxygen tanks were mounted on a shelf in bay 4 of the service module [1][2]. Oxygen tank 2 was located at the front left and oxygen tank 1 was behind it [2].",
     "status": "answered",
     "citations": [
       {
@@ -850,6 +829,13 @@
         "page": 124,
         "section": "Chapter 4, part 2 (Oxygen tank no. 2 history), Design",
         "figure": null
+      },
+      {
+        "n": 2,
+        "report": "apollo13",
+        "page": 117,
+        "section": "Figure 4-4: Arrangement of fuel cells and cryogenic systems in bay 4",
+        "figure": "apollo13-fig4-4"
       }
     ],
     "retrieved_chunks": [
@@ -899,13 +885,13 @@
     "evidence_hits": {},
     "evidence_all_retrieved": null,
     "page_retrieved": true,
-    "page_cited": false,
+    "page_cited": true,
     "declined": false,
     "model": "gemini-3.5-flash-lite",
     "error": null,
     "route": "one",
     "closest_distance": 0.19421452283859253,
-    "figure_cited": false,
+    "figure_cited": true,
     "distances": [
       0.194,
       0.214,
@@ -934,7 +920,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: apollo13-fig4-5",
-    "answer": "Two large metal cylinders, the fuel cells, stand side by side with wiring and piping around them [1]. Fuel cells 1, 2 and 3 are on the top shelf, with fuel cell 1 on the right, fuel cell 3 on the left, and fuel cell 2 behind cells 1 and 3 [2][3].",
+    "answer": "A photograph in the report shows two large metal cylinders standing side by side with wiring and piping around them inside the open bay of the service module [1]. Later photographs taken by the crew show the fuel cells on the shelf above the oxygen shelf tilted [2].",
     "status": "answered",
     "citations": [
       {
@@ -947,16 +933,9 @@
       {
         "n": 2,
         "report": "apollo13",
-        "page": 124,
-        "section": "Chapter 4, part 2 (Oxygen tank no. 2 history), Design",
+        "page": 135,
+        "section": "Chapter 4, part 3 (The-apollo 13 flight)",
         "figure": null
-      },
-      {
-        "n": 3,
-        "report": "apollo13",
-        "page": 117,
-        "section": "Figure 4-4: Arrangement of fuel cells and cryogenic systems in bay 4",
-        "figure": "apollo13-fig4-4"
       }
     ],
     "retrieved_chunks": [
@@ -1043,7 +1022,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: apollo13-fig4-6, apollo13-fig4-11",
-    "answer": "The report includes color photographs of oxygen tank no. 2, such as an overall view of the oxygen tank shelf, a view showing the top of the tank, and a close-up view of the shelf [1][2][3][4]. There is also a black-and-white photo of a ground test with the panel removed, showing the tank labeled [5].",
+    "answer": "The report includes several photos showing the oxygen tank, including a color photo of the oxygen tank shelf that shows oxygen tank no. 2 at left center [1][2]. Other photos show the top of oxygen tank no. 2 below the fuel cell shelf, part of a round metal tank on the oxygen tank shelf, an oxygen tank above the hydrogen tank shelf, and a ground test with a label pointing to oxygen tank 2 [2][3][4][5][6].",
     "status": "answered",
     "citations": [
       {
@@ -1063,23 +1042,30 @@
       {
         "n": 3,
         "report": "apollo13",
+        "page": 7,
+        "section": "Photo: CSM in ground test with bay 4 panel removed",
+        "figure": "apollo13-p007"
+      },
+      {
+        "n": 4,
+        "report": "apollo13",
         "page": 119,
         "section": "Figure 4-5: Fuel cells shelf",
         "figure": "apollo13-fig4-5"
       },
       {
-        "n": 4,
+        "n": 5,
+        "report": "apollo13",
+        "page": 121,
+        "section": "Figure 4-7: Hydrogen tank shelf",
+        "figure": "apollo13-fig4-7"
+      },
+      {
+        "n": 6,
         "report": "apollo13",
         "page": 148,
         "section": "Figure 4-11: Closeup view of oxygen tank shelf",
         "figure": "apollo13-fig4-11"
-      },
-      {
-        "n": 5,
-        "report": "apollo13",
-        "page": 7,
-        "section": "Photo: CSM in ground test with bay 4 panel removed",
-        "figure": "apollo13-p007"
       }
     ],
     "retrieved_chunks": [
@@ -1158,7 +1144,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: apollo13-fig4-7",
-    "answer": "Two hydrogen tanks are stacked one above the other through the shelf, looking like one tall shape [1]. They feature ribbed silver bands and dark domed ends [1].",
+    "answer": "Two hydrogen tanks are stacked one above the other, and together they look like one tall shape with ribbed silver bands and dark domed ends [1].",
     "status": "answered",
     "citations": [
       {
@@ -1245,7 +1231,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: apollo13-fig4-8",
-    "answer": "The tall, slightly curved panel stands upright in a workshop, next to a metal ladder [1]. Most of it is covered in crumpled silver foil with a few openings, and the top part is bare metal [1].",
+    "answer": "The inside face of the panel that covers bay 4 of the service module was tall and slightly curved [1]. Most of it was covered in crumpled silver foil with a few openings, and the top part was bare metal [1].",
     "status": "answered",
     "citations": [
       {
@@ -1338,7 +1324,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: apollo13-fig4-9",
-    "answer": "A fixture suspended from a crane was placed under the shelf to lift it and extract it from bay 4 [1].",
+    "answer": "A fixture suspended from a crane was placed under the shelf and used to lift it and extract it from bay 4 of the service module [1]. The shelf was held by a sling adapter fixed to a long horizontal sling with an arm going up to the hoist and balance weights with chains [2].",
     "status": "answered",
     "citations": [
       {
@@ -1347,6 +1333,13 @@
         "page": 126,
         "section": "Chapter 4, part 2 (Oxygen tank no. 2 history), Assembly and test at north american rockwell",
         "figure": null
+      },
+      {
+        "n": 2,
+        "report": "apollo13",
+        "page": 127,
+        "section": "Figure 4-9: Hoist and sling arrangement - oxygen shelf",
+        "figure": "apollo13-fig4-9"
       }
     ],
     "retrieved_chunks": [
@@ -1396,13 +1389,13 @@
     "evidence_hits": {},
     "evidence_all_retrieved": null,
     "page_retrieved": true,
-    "page_cited": false,
+    "page_cited": true,
     "declined": false,
     "model": "gemini-3.5-flash-lite",
     "error": null,
     "route": "one",
     "closest_distance": 0.20514774322509766,
-    "figure_cited": false,
+    "figure_cited": true,
     "distances": [
       0.213,
       0.252,
@@ -1433,7 +1426,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: apollo13-fig4-10a, apollo13-fig4-10b",
-    "answer": "The report includes a figure showing telemetry records from 55:53:15 to 55:55:15 ground elapsed time [1].",
+    "answer": "The report includes a telemetry record graph covering ground elapsed time from 55:53:15 to 55:55:15 [1].",
     "status": "answered",
     "citations": [
       {
@@ -1516,7 +1509,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: apollo13-fig4-11, apollo13-fig4-6",
-    "answer": "The report states that the space around the oxygen tank is lined with crumpled silver and gold insulation [1]. Another description notes that the bay around the oxygen tank is lined with crumpled silver foil [2].",
+    "answer": "In a close-up view of the oxygen tank shelf, the space around the parts is lined with crumpled silver and gold insulation [1]. Another view shows that the bay around oxygen tank no. 2 is lined with crumpled silver foil [2].",
     "status": "answered",
     "citations": [
       {
@@ -1610,7 +1603,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: apollo13-fig4-12",
-    "answer": "Fuel cells 1 and 2 fed direct current (dc) main bus A, which then powered inverter 1 and alternating current (ac) bus 1 [1]. Fuel cell 3 fed dc main bus B, which then powered inverter 2 and ac bus 2 [1].",
+    "answer": "Fuel cells 1 and 2 fed direct current (DC) main bus A, which then powered inverter 1 and alternating current (AC) bus 1 [1]. Fuel cell 3 fed DC main bus B, which then powered inverter 2 and AC bus 2 [1].",
     "status": "answered",
     "citations": [
       {
@@ -1693,7 +1686,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: apollo13-fig4-13a, apollo13-fig4-13b",
-    "answer": "The right half of the main display panel in the command module is covered with rows of switches, dials, and vertical gauges, with a second panel angled along the right side [1]. The left half of the panel is covered with rows of switches, dials, and gauges, including two large round instruments and a keypad [2].",
+    "answer": "The right half of the command module's main display panel was covered with rows of switches, dials, and vertical gauges, with a second panel angled along the right side [1]. The left half of the panel featured rows of switches, dials, and gauges, including two large round instruments and a keypad [2].",
     "status": "answered",
     "citations": [
       {
@@ -1793,20 +1786,20 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: apollo13-fig4-14",
-    "answer": "After translunar injection, Apollo 13 was calculated to be on a free-return trajectory with a predicted closest approach to the lunar surface of 210 nautical miles [1]. A midcourse correction maneuver later took the spacecraft off the free-return trajectory and placed it on a non-free-return trajectory to control the arrival time at the Moon for proper lighting conditions at the landing site [2]. This hybrid transfer burn lowered the predicted closest approach, or pericynthion, altitude at the Moon from 210 to 64 nautical miles [2]. A midcourse correction was subsequently made to return the spacecraft to a free-return trajectory before it passed the Moon and headed back toward Earth [3].",
+    "answer": "After translunar injection, Apollo 13 was on a free-return trajectory, but a maneuver at 30:40:49 ground elapsed time (g.e.t.) placed it on a non-free-return trajectory with a predicted closest approach to the Moon of 64 nautical miles [1][2]. The path around the Moon and back included a midcourse correction to free-return before the Moon, and subsequent midcourse corrections for the entry corridor and a Pacific landing after passing behind the Moon [3].",
     "status": "answered",
     "citations": [
       {
         "n": 1,
         "report": "apollo13",
-        "page": 133,
+        "page": 134,
         "section": "Chapter 4, part 3 (The-apollo 13 flight)",
         "figure": null
       },
       {
         "n": 2,
         "report": "apollo13",
-        "page": 134,
+        "page": 133,
         "section": "Chapter 4, part 3 (The-apollo 13 flight)",
         "figure": null
       },
@@ -1819,11 +1812,11 @@
       }
     ],
     "retrieved_chunks": [
-      "Apollo 13 report, page 157. Figure 4-14: Translunar trajectory phase\nFigure 4-14: Translunar trajectory phase. This diagram shows Apollo 13's path around the Moon and back to Earth. The marked events are the start of the problem (55:55) and the MCC to free-return (61:30), both before the Moon; then, after passing behind the Moon, PC + 2 hr for a Pacific landing (79:28), MCC-5 for the entry corridor (105:18) and MCC-7 for the entry corridor (137:40). A solid line leads back to Earth. A dashed line also goes around the Moon, but it misses Earth. Labels: Start of problem (55:55); MCC to free-return (61:30); MCC-7 for entry corridor (137:40); MCC-5 for entry corridor (105:18); PC + 2 hr for Pacific landing (79:28).",
+      "Apollo 13 report, page 157. Figure 4-14: Translunar trajectory phase\nFigure 4-14: Translunar trajectory phase. This diagram shows Apollo 13's path around the Moon and back to Earth. The marked events are the start of the problem (55:55) and the midcourse correction (MCC) to free-return (61:30), both before the Moon; then, after passing behind the Moon, PC + 2 hr for a Pacific landing (79:28), midcourse correction MCC-5 for the entry corridor (105:18) and midcourse correction MCC-7 for the entry corridor (137:40). A solid line leads back to Earth. A dashed line also goes around the Moon, but it misses Earth. Labels: Start of problem (55:55); MCC to free-return (61:30); MCC-7 for entry corridor (137:40); MCC-5 for entry corridor (105:18); PC + 2 hr for Pacific landing (79:28).",
       "Apollo 13 report, page 134. Chapter 4, part 3 (The-apollo 13 flight)\nAt 30:40:49 g.e.t., a midcourse correction maneuver was made using the service module propulsion system. The crew preparations for the burn and the burn itself were monitored by the Mission Control Center (MCC) at MSC by telemetered data and by television from the spacecraft. This midcourse correction maneuver was a 23.2 feet per second hybrid transfer burn which took Apollo 13 off a free-return trajectory and placed it on a non-free-return trajectory. A similar trajectory had been flown on Apollo 12. The objective of leaving a free-return trajectory is to control the arrival time at the Moon to insure the proper lighting conditions at the landing site. Apollo 8, 10, and 11 flew a pure free-return trajectory until lunar orbit insertion. The Apollo 13 hybrid transfer maneuver lowered the predicted closest approach, or pericynthion, altitude at the Moon from 210 to 64 nautical miles. From launch through the first 46 hours of the mission, the performance of oxygen tank no. 2 was normal, so far as telemetered data and crew observations indicate. At 46:40:02, the crew turned on the fans in oxygen tank no. 2 as a routine operation. Within 3 seconds, the oxygen tank no.",
       "Apollo 13 report, page 133. Chapter 4, part 3 (The-apollo 13 flight)\nApollo 13 passed over the Merritt Island Launch Area, Florida, tracking station. The S-IVB restarted at 02:35:46 g.e.t for the translunar injection burn, with shutdown coming some 5 minutes 51 seconds later. Accuracy of the Saturn V instrument unit guidance for the TLI burn was such that a planned midcourse correction maneuver at 11:41:23 g.e.t. was not necessary. After TLI, Apollo 13 was calculated to be on a free-return trajectory with a predicted closest approach to the lunar surface of 210 nautical miles. The CSM was separated from the S-IVB about 3 hours after launch, and after a brief period of stationkeeping, the crew maneuvered the CSM to dock with the LM vehicle in the LM adapter atop the S-IVB stage. The S-IVB stage was separated from the docked CSM and LM shortly after 4 hours into the mission.",
       "Apollo 13 report, page 132. Chapter 4, part 3 (The-apollo 13 flight)\nPART 3. THE-APOLLO 13 FLIGHT The Apollo 13 mission was designed to perform the third manned lunar landing. The selected site was in the hilly uplands of the Fra Mauro formation. A package of five scientific experiments was planned for emplacement on the lunar surface near the lunar module (LM) landing point: (1) a lunar passive seismometer to measure and relay meteoroid impact and moonquakes and to serve as the second point in a seismic net begun with the Apollo 12 seismometer; (2) a heat flow device for measuring the heat flux from the lunar interior to the surface and",
-      "Apollo 13 report, page 158. Figure 4-15: Final trajectory phase\nFigure 4-15: Final trajectory phase. This diagram shows the last part of Apollo 13's flight back to Earth, from right to left. The marked events, in ground elapsed time, are LM power up (133:35), MCC-7 (137:40), SM jettison (138:01), CM power up (140:10), LM jettison (141:30), entry altitude (142:30) and landing (142:54). Small drawings show the service module separating from the other two, then the lunar module separating from the command module. Labels: CM power up G.E.T. 140:10; MCC-7 G.E.T. 137:40; LM power up G.E.T. 133:35; Entry altitude G.E.T. 142:30; LM jettison G.E.T. 141:30; SM jettison G.E.T. 138:01; Landing G.E.T. 142:54; E.",
+      "Apollo 13 report, page 158. Figure 4-15: Final trajectory phase\nFigure 4-15: Final trajectory phase. This diagram shows the last part of Apollo 13's flight back to Earth, from right to left. The marked events, in ground elapsed time, are LM power up (133:35), midcourse correction MCC-7 (137:40), SM jettison (138:01), CM power up (140:10), LM jettison (141:30), entry altitude (142:30) and landing (142:54). Small drawings show the service module separating from the other two, then the lunar module separating from the command module. Labels: CM power up G.E.T. 140:10; MCC-7 G.E.T. 137:40; LM power up G.E.T. 133:35; Entry altitude G.E.T. 142:30; LM jettison G.E.T. 141:30; SM jettison G.E.T. 138:01; Landing G.E.T. 142:54; E.",
       "Apollo 13 report, page 133. Chapter 4, part 3 (The-apollo 13 flight)\n12 seismometer and well within the desired range. Impact was at 77:56:40 g.e.t. Seismic signals relayed by the Apollo 12 seismometer as the 30,700-pound stage hit the Moon lasted almost 4 hours and provided lunar scientists with additional data on the structure of the Moon. As in previous lunar missions, the Apollo 13 spacecraft was set up in the passive thermal control (PTC) mode which calls for a continuous roll rate of three longitudinal axis revolutions each hour. During crew rest periods and at other times in translunar and transearth coast when a stable attitude is not required, the spacecraft is placed in PTC to stabilize the thermal response by spacecraft structures and systems."
     ],
     "retrieved_pages": [
@@ -1860,14 +1853,14 @@
     "model": "gemini-3.5-flash-lite",
     "error": null,
     "route": "one",
-    "closest_distance": 0.23643779754638672,
+    "closest_distance": 0.2344571352005005,
     "figure_cited": true,
     "distances": [
-      0.236,
+      0.234,
       0.25,
       0.253,
       0.283,
-      0.279,
+      0.274,
       0.298
     ],
     "reports_retrieved": [
@@ -1888,7 +1881,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: apollo13-fig4-15",
-    "answer": "The service module was jettisoned at ground elapsed time 138 hours and 1 minute [1]. The lunar module was jettisoned at ground elapsed time 141 hours and 30 minutes [1].",
+    "answer": "The service module (SM) was jettisoned at 138:01 ground elapsed time [1]. The lunar module (LM) was jettisoned at 141:30 ground elapsed time [1].",
     "status": "answered",
     "citations": [
       {
@@ -1901,7 +1894,7 @@
     ],
     "retrieved_chunks": [
       "Apollo 13 report, page 133. Chapter 4, part 3 (The-apollo 13 flight)\nApollo 13 passed over the Merritt Island Launch Area, Florida, tracking station. The S-IVB restarted at 02:35:46 g.e.t for the translunar injection burn, with shutdown coming some 5 minutes 51 seconds later. Accuracy of the Saturn V instrument unit guidance for the TLI burn was such that a planned midcourse correction maneuver at 11:41:23 g.e.t. was not necessary. After TLI, Apollo 13 was calculated to be on a free-return trajectory with a predicted closest approach to the lunar surface of 210 nautical miles. The CSM was separated from the S-IVB about 3 hours after launch, and after a brief period of stationkeeping, the crew maneuvered the CSM to dock with the LM vehicle in the LM adapter atop the S-IVB stage. The S-IVB stage was separated from the docked CSM and LM shortly after 4 hours into the mission. In manned lunar missions prior to Apollo 13, the spend S-IVB third stages were accelerated into solar orbit by a \"slingshot\" maneuver in which residual liquid oxygen was dumped through the J-2 engine to provide propulsive energy. On Apollo 13, the plan was to impact the S-IVB stage on the lunar surface in proximity to the seismometer emplaced in the Ocean of Storms by the crew of Apollo 12. Two hours after TLI, the S-IVB attitude thrusters were ground commanded on to adjust the stage's trajectory toward the designated impact at latitude 3 degrees S. by longitude 30 degrees W. Actual impact was at latitude 2.4 degrees S. by longitude 27.9 degrees W.--74 nautical miles from the Apollo 12 seismometer and well within the desired range. Impact was at 77:56:40 g.e.t.",
-      "Apollo 13 report, page 158. Figure 4-15: Final trajectory phase\nFigure 4-15: Final trajectory phase. This diagram shows the last part of Apollo 13's flight back to Earth, from right to left. The marked events, in ground elapsed time, are LM power up (133:35), MCC-7 (137:40), SM jettison (138:01), CM power up (140:10), LM jettison (141:30), entry altitude (142:30) and landing (142:54). Small drawings show the service module separating from the other two, then the lunar module separating from the command module. Labels: CM power up G.E.T. 140:10; MCC-7 G.E.T. 137:40; LM power up G.E.T. 133:35; Entry altitude G.E.T. 142:30; LM jettison G.E.T. 141:30; SM jettison G.E.T. 138:01; Landing G.E.T. 142:54; E.",
+      "Apollo 13 report, page 158. Figure 4-15: Final trajectory phase\nFigure 4-15: Final trajectory phase. This diagram shows the last part of Apollo 13's flight back to Earth, from right to left. The marked events, in ground elapsed time, are LM power up (133:35), midcourse correction MCC-7 (137:40), SM jettison (138:01), CM power up (140:10), LM jettison (141:30), entry altitude (142:30) and landing (142:54). Small drawings show the service module separating from the other two, then the lunar module separating from the command module. Labels: CM power up G.E.T. 140:10; MCC-7 G.E.T. 137:40; LM power up G.E.T. 133:35; Entry altitude G.E.T. 142:30; LM jettison G.E.T. 141:30; SM jettison G.E.T. 138:01; Landing G.E.T. 142:54; E.",
       "Apollo 13 report, page 147. Chapter 4, part 4 (Summary analysis of the accident), Loss of oxygen tank no. 2 system integrity\nvalves feeding two of the three fuel cells, were shocked to the closed position. The \"bang\" reported by the crew also probably occurred in this time period. Telemetry signals from Apollo 13 were lost for a period of 1.8 seconds. When signal was reacquired, all instrument indicators from oxygen tank no. 2 were off-scale, high or low. Temperatures recorded by sensors in several different locations in the SM showed slight increases in the several seconds following reacquisition of signal. Photographs taken later by the Apollo 13 crew as the SM was jettisoned show that the bay 4 panel was ejected, undoubtedly during this event. Data are not adequate to determine precisely the way in which the oxygen tank no. 2 system lost its integrity. However, available information, analyses, and tests performed during this investigation indicate that most probably the combustion within the pressure vessel ultimately led to localized heating and failure at the pressure vessel closure.",
       "Apollo 13 report, page 134. Chapter 4, part 3 (The-apollo 13 flight)\nSubsequent events indicated that a short was the more likely failure mode. At 47:54:50 and at 51:07:44, the oxygen tank no. 2 fans were turned on again, with no apparent adverse effects. The quantity gage continued to read off-scale high. Following a rest period, the Apollo 13 crew began preparations for activating and powering up the LM for checkout. At 53:27 g.e.t., the Commander (CMR) and Lunar Module Pilot (LMP) were cleared to enter the LM to commence inflight inspection of the LM. Ground tests before launch had indicated the possibility of a high heat-leak rate in the LM descent stage supercritical helium tank. Crew verification of actual pressures found the helium pressure to be within normal limits. Supercritical helium is stored in the LM for pressurizing propellant tanks.",
       "Apollo 13 report, page 132. Chapter 4, part 3 (The-apollo 13 flight)\nPART 3. THE-APOLLO 13 FLIGHT The Apollo 13 mission was designed to perform the third manned lunar landing. The selected site was in the hilly uplands of the Fra Mauro formation.",
@@ -1945,7 +1938,7 @@
     "figure_cited": true,
     "distances": [
       0.266,
-      0.285,
+      0.284,
       0.291,
       0.314,
       0.296,
@@ -1969,7 +1962,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: apollo13-fig4-16",
-    "answer": "The modified lithium hydroxide canister used by the crew appeared as a tall box with rounded corners [1]. Clear plastic was taped over the top half using strips of tape [1]. A curved piece of stiff material arched over the top, underneath the plastic [1].",
+    "answer": "The report shows that the modified lithium hydroxide canister was a tall box with rounded corners [1]. Clear plastic was taped over the top half with strips of tape, and a curved piece of stiff material arched over the top, under the plastic [1].",
     "status": "answered",
     "citations": [
       {
@@ -2044,7 +2037,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: apollo13-fig4-17",
-    "answer": "At lunar module (LM) jettison, the usable remaining water was 28.2 pounds [1].",
+    "answer": "At lunar module (LM) jettison, 28.2 pounds of usable water remained [1]. This represented an approximate remaining water margin of 5-1/2 hours [2].",
     "status": "answered",
     "citations": [
       {
@@ -2053,6 +2046,13 @@
         "page": 160,
         "section": "Figure 4-17: Usable remaining water",
         "figure": "apollo13-fig4-17"
+      },
+      {
+        "n": 2,
+        "report": "apollo13",
+        "page": 199,
+        "section": "Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 45",
+        "figure": null
       }
     ],
     "retrieved_chunks": [
@@ -2113,7 +2113,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: apollo13-fig4-18",
-    "answer": "At lunar module jettison, the usable electrical power remaining was 189.0 amp hours [1].",
+    "answer": "At lunar module (LM) jettison, 189.0 amp hours of usable electrical power remained [1].",
     "status": "answered",
     "citations": [
       {
@@ -2194,7 +2194,7 @@
     ],
     "evidence": [],
     "expected_answer": "Agrees with the approved description of: apollo13-fig4-19",
-    "answer": "The report shows that 28.53 pounds of usable remaining oxygen were left at lunar module jettison [1].",
+    "answer": "At the jettison of the lunar module (LM), 28.53 pounds of usable oxygen remained [1].",
     "status": "answered",
     "citations": [
       {

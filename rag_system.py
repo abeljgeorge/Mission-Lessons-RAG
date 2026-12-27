@@ -6,6 +6,7 @@ import time
 
 import chromadb
 import httpx
+import numpy as np
 from dotenv import load_dotenv
 from google import genai
 from google.genai import errors
@@ -13,6 +14,7 @@ from google.genai import types
 
 from search import KeywordIndex, chunk_body, fuse, route_question
 from config import (
+    ANSWER_THINKING,
     CHROMA_PATH,
     CHUNK_OVERLAP,
     COLLECTION_NAME,
@@ -23,6 +25,7 @@ from config import (
     MAX_DISTANCE,
     NEIGHBOUR_CHUNKS,
     OVERVIEW_QUERY,
+    QUESTION_EMBEDDINGS_PATH,
     REPORTS,
     SUMMARY_K_PER_REPORT,
     TEST_MODEL,
@@ -46,6 +49,9 @@ How to answer
 - Write about the reports, not the excerpts: say "the report", never "the excerpts" or "the provided text". An excerpt may start or stop mid-list; don't count the items of a list you can't see whole, and don't say that text is cut off.
 - For a question about both missions (what they share, how they differ), make the comparison yourself: say what each report says, with citations, then the similarity or difference it shows. Compare like with like: what caused each failure, and why it wasn't caught in time, such as a check, test or safeguard that didn't work. Name the specific thing in each mission, not just "mistakes", and call each mission by its name. Keep each report's findings and wording to that report: never describe one mission in words that only the other mission's report uses. Neither report mentions the other mission, so don't decline just because no excerpt makes the comparison. Decline only if the excerpts say nothing relevant about one of the missions.
 - Only say one thing caused another if an excerpt says so. Don't link separate events from different excerpts into a sequence or a cause that the excerpts don't state. If an excerpt gives the board's conclusion about a cause, use that conclusion.
+- An excerpt headed "Figure" or "Photo" describes one picture. Say what a picture shows from its own excerpt only; never add details from another picture, even of the same machine. A label such as "tank location" marks where a thing belongs; it doesn't mean the thing is there or can be seen, so say "the location of". If the question names one of several alike things, or an excerpt does (tank no. 2, tank no. 1), keep saying which one.
+- If a figure excerpt shows what the question asks about, use it in the answer.
+- When asked how a problem went unnoticed or wasn't caught, say which checks, tests, reviews or warnings should have caught it, and what the report says happened with each.
 - When asked what someone said, quote the words exactly. Say who spoke or acted only as the excerpt does: if it says "the crew", don't name a person or a role.
 - Be exactly as sure as the report is. If it says "most probably", "could have" or "did not appear to", say so too; don't turn it into a plain fact.
 
@@ -163,7 +169,34 @@ def load_collection():
     return collection
 
 
+_saved_embeddings = None
+
+
+def saved_embeddings():
+    """{text: embedding} for the questions the app offers, made ahead with the current model (D-061).
+
+    Without the file, or after a change of model, it's empty and every text is embedded as it comes.
+    """
+    global _saved_embeddings
+    if _saved_embeddings is None:
+        found = {}
+        if os.path.exists(QUESTION_EMBEDDINGS_PATH):
+            with np.load(QUESTION_EMBEDDINGS_PATH, allow_pickle=False) as f:
+                if str(f["model"]) == EMBEDDING_MODEL:
+                    found = {str(t): v.tolist() for t, v in zip(f["texts"], f["vectors"])}
+        _saved_embeddings = found
+    return _saved_embeddings
+
+
 def embed_texts(texts, task_type):
+    """One embedding per text. Questions the app offers come from the saved file, at no request."""
+    saved = saved_embeddings() if task_type == "RETRIEVAL_QUERY" else {}
+    missing = list(dict.fromkeys(t for t in texts if t not in saved))
+    new = dict(zip(missing, _embed(missing, task_type))) if missing else {}
+    return [saved[t] if t in saved else new[t] for t in texts]
+
+
+def _embed(texts, task_type):
     result = _call_with_retry(
         get_client().models.embed_content,
         model=EMBEDDING_MODEL,
@@ -221,7 +254,7 @@ def answer_query(collection, query, trace=None, mission=None, search_text=None, 
     note = _both_missions_note(hits) if found["route"] == "both" else ""
     if figure:
         note += FIGURE_NOTE
-    contents = f"{excerpts}\n{note}\nQuestion: {query}"
+    contents = f"{excerpts}\n{note}\nQuestion: {query}\n{LAST_CHECKS}"
 
     started = time.perf_counter()
     raw, model = _generate(contents)
@@ -252,9 +285,17 @@ def answer_query(collection, query, trace=None, mission=None, search_text=None, 
     return result
 
 
+# Placed right after the question, because the same rules inside SYSTEM_PROMPT weren't kept (D-060).
+LAST_CHECKS = """
+Check before you answer:
+- What does the question take for granted (an outcome, a place, a cause, a person)? If no excerpt says it happened that way, the first sentence must say so: "The report doesn't say that ...". Then say what the report does say.
+- Timing: write "during", "before" or "after" something only if an excerpt says that about this very event. Two sentences side by side can be about different days. If one excerpt gives the timing more exactly than another, use that one. Otherwise give the date, or no timing.
+- A total in an excerpt's heading, such as "9 in total", answers "how many".
+"""
+
 # Placed next to a question asked with a photo. The answer model never sees the photo (D-059).
 FIGURE_NOTE = """
-The reader is looking at the figure in excerpt [1]. "This", "the picture", "the photo" or "the figure" in the question means that figure. For what it shows, use only excerpt [1] and cite it. If asked what it shows, say so in plain words, then what the other excerpts say about the thing it shows, if they do. If excerpt [1] gives part of the answer, such as some of what a thing is made of, give that part. If the excerpts give none of it, set status "not_in_reports"; don't guess what the picture looks like. If the question isn't about the figure, answer it from the other excerpts as usual.
+The reader is looking at the figure in excerpt [1]. "This", "the picture", "the photo" or "the figure" in the question means that figure. For what it shows, use only excerpt [1] and cite it. If asked what it shows, say so in plain words, then what the other excerpts say about the thing it shows, if they do. If excerpt [1] gives part of the answer, such as some of what a thing is made of, give that part. If the excerpts give none of it, set status "not_in_reports"; don't guess what the picture looks like. Other figures may be among the excerpts; leave out what they show unless the question asks for it. If the question isn't about the figure, answer it from the other excerpts as usual.
 """
 QUESTION_HITS = 5  # with a figure: excerpts found by the question's words, then by the figure itself
 FIGURE_HITS = 4
@@ -271,7 +312,8 @@ def add_figure(collection, figure, question_hits):
     near = retrieve(collection, chunk_body(text), [float(x) for x in stored["embeddings"][0]],
                     mission=meta["report"])["hits"]
     own = next(h for h in near if h["figure"] == figure)  # nothing is closer to a figure than itself
-    near = [h for h in near if not h["figure"]]  # a second, similar figure could be mistaken for this one
+    # A second figure could be mistaken for this one, and its numbers would crowd into the answer (i12).
+    near, question_hits = ([h for h in group if not h["figure"]] for group in (near, question_hits))
     hits, used = [own], {own["id"]}
     for group, size in ((question_hits, QUESTION_HITS), (near, FIGURE_HITS)):
         fresh = [h for h in group if not used & set(h["chunks"])][:size]
@@ -527,6 +569,7 @@ def _generate(contents):
         temperature=0.2,
         response_mime_type="application/json",
         response_schema=ANSWER_SCHEMA,
+        thinking_config=types.ThinkingConfig(thinking_level=ANSWER_THINKING),
     )
     retries = {}
     if answer_model == TEST_MODEL:

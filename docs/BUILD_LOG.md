@@ -15,6 +15,55 @@ Template:
 
 ---
 
+## 2026-12-27 · Stage 7: launch queue, all tests rerun
+
+- **Done:**
+  - "MCC" is written out as midcourse correction in the descriptions of figures 4-14 and 4-15, approved by the owner (D-063). 2 figures embedded again; the index still holds 774.
+  - The tests left over from 2026-12-26 were run with all the changes (D-060 to D-063).
+- **Tests:**
+
+  | Test set | Result | Before these changes |
+  | --- | --- | --- |
+  | 30 typed tests (run 2026-12-26) | 30 of 30, no wrong details | 28 of 30 |
+  | 20 image tests | 20 of 20: 14 of 14 figures, 6 of 6 others declined, right page 14 of 14 | 20 of 20 |
+  | 25 figure questions | 25 of 25, no wrong details. Figure found 25 of 25, figure and right page cited 24 of 25 | 24 of 25, cited 22 of 25 |
+  | Screen checks | 20 of 20 | 20 of 20 |
+  | Upload checks | 15 of 15 | 15 of 15 |
+
+  - The typed tests weren't run again after the "MCC" change: none of them brings back figure 4-14 or 4-15.
+  - Repeats (`eval/repeat.json`): f05, t07 and t30 right in 5 of 5. f20 right in 8 of 8, never with Mission Control Center. i12 gave the right amount in 7 of 7.
+- **Found:**
+  - f20: one answer called the burn 2 hours after passing the Moon a midcourse correction. That looked wrong, because chapter 3 calls it a "LM DPS maneuver", but page 202 lists it under "the following midcourse corrections were made". The answer is right.
+  - i12: true, but it still adds power and water in 6 of 8 answers. They now come from the report's text (page 199), not from other figures. One answer began with "The report does not refer to an end", probably from the check on what a question takes for granted (D-060).
+  - f08 (wires in the oxygen tank) is right and cites page 124, where the report explains it, but doesn't show figure 4-2.
+  - Three test runs at once went over the free limit of answers a minute, and retries made it worse. One i12 attempt failed and was asked again. With every attempt spaced 4.3 seconds apart, retries included, the limit wasn't reached.
+- **Decisions:** D-063.
+- **Next:** the rest of the launch queue. The owner's part: phone photos of figures, and the test row in the Google Sheet.
+
+## 2026-12-26 · Stage 7: launch queue, wrong answers (paused by the owner; tests finished on 2026-12-27)
+
+- **Done:**
+  - t07, f05, t27, t30, t20 and f06: fixed with a reasoning step in the answer model, checks placed next to the question, and the number of recommendations in their section name (D-060). 12 passages were embedded again; the index still holds 774.
+  - `eval/repeat.py` asks chosen questions several times, because some mistakes come and go.
+  - The offered questions' embeddings are saved in a file (D-061).
+  - The app's highest memory use is down from 993 to 637 MB (D-062).
+- **Tests so far:**
+  - **The 30 typed tests: 30 of 30, no wrong details.** Evidence 23 of 23, right page cited in 25 of 25. Fine details checked against the report pages. The earlier score was 28 of 30.
+  - 5 runs each: t07, t27, t30, t20 and f06 right in 5 of 5.
+- **Found, not finished:**
+  - f05: its first mistake is gone, but 2 of 5 runs said the in-flight photo shows oxygen tank 2. The label says "location"; the tank was destroyed. A rule was added afterwards and **hasn't been tested yet**.
+  - i12: the photo of the oxygen graph also brought the water and power figures. Other figures are now left out for photo questions, **not tested yet**.
+  - f20: 1 of 5 runs explained "MCC" in figure 4-14 as Mission Control Center. In figures 4-14 and 4-15 it means midcourse correction (chapter 3 of the report: "a final midcourse correction (MCC-7)"). The approved descriptions don't explain it. Changing them needs the owner's approval.
+  - t30: 1 of 5 runs had a stray word ("in Regents atmosphere"). Watch for it.
+  - Gemini was busy during the runs (503 errors); the retries handled it.
+- **Not run yet with these changes:** the 25 figure questions (stopped at 8), the 20 image tests, and the repeats of f05 and i12. `eval/results_figures.json` and `eval/results_images.json` are still from before the changes.
+- **Decisions:** D-060, D-061, D-062.
+- **To carry on**, about 10 minutes:
+  1. `python eval/repeat.py f05,i12,f20`
+  2. `python eval/run_eval.py --fresh --sleep 1.5 --questions eval/figure_questions.json --out eval/results_figures.json`
+  3. `python eval/run_eval.py --fresh --sleep 1.5 --questions eval/image_questions.json --out eval/results_images.json`
+  4. Read the answers, then commit.
+
 ## 2026-12-26 · Stage 6: photo questions (stage 6 done)
 
 - **Done:**

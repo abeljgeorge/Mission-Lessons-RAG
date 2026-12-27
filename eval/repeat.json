@@ -1,0 +1,860 @@
+{
+  "t07": {
+    "question": "How long did the tank heater run during the special emptying procedure?",
+    "expected_answer": "About 8 hours.",
+    "runs": [
+      {
+        "status": "answered",
+        "answer": "During a special emptying procedure on March 27 and 28, the heater was subjected to about 8 hours of continuous operation [1]. A second special emptying procedure of shorter duration followed on March 30, 1970 [1].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            176,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "During a special detanking procedure on March 27 and 28, the heater was subjected to about 8 hours of continuous operation until the tanks were nearly depleted of oxygen [1]. A second special detanking of shorter duration followed on March 30, 1970 [1].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            176,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "During the special detanking procedure on March 27 and 28, the heater was subjected to about 8 hours of continuous operation until the tanks were nearly depleted of oxygen [1]. A second special detanking of shorter duration followed on March 30, 1970 [1].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            176,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "During a special emptying procedure on March 27 and 28, the heater was subjected to about 8 hours of continuous operation until the tanks were nearly depleted of oxygen [1]. A second special detanking of shorter duration followed on March 30, 1970 [1].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            176,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "During a special detanking procedure on March 27 and 28, the oxygen tank heater operated continuously for about 8 hours until the tanks were nearly depleted of oxygen [1]. A second special detanking of shorter duration followed on March 30, 1970 [1].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            176,
+            null
+          ]
+        ]
+      }
+    ]
+  },
+  "f05": {
+    "question": "What did the Apollo 13 service module look like with the bay 4 panel removed?",
+    "expected_answer": "Agrees with the approved description of: apollo13-p007",
+    "runs": [
+      {
+        "status": "answered",
+        "answer": "The Apollo command and service module with the bay 4 panel removed shows the inside of the bay [1]. White labels point to parts in and around the open bay, including fuel cells 1 and 3, oxygen tank 2, the oxygen panel and a hydrogen tank [1]. The cone-shaped command module is on top, and three people in hard hats stand at the bottom left [1].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            7,
+            "apollo13-p007"
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "With the bay 4 panel removed, the inside of the service module bay can be seen with parts in and around the open bay, including fuel cells 1 and 3, oxygen tank 2, the oxygen panel, and a hydrogen tank [1]. The cone-shaped command module is on top, and three people in hard hats stand at the bottom left [1].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            7,
+            "apollo13-p007"
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "When the panel is removed, the inside of the bay can be seen with parts in and around the open bay, including fuel cells 1 and 3, oxygen tank 2, the oxygen panel, and a hydrogen tank [1]. The cone-shaped command module is on top, and three people in hard hats stand at the bottom left [1].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            7,
+            "apollo13-p007"
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "A photo in the report shows the service module with the bay 4 panel removed, revealing parts inside the bay including fuel cells 1 and 3, oxygen tank 2, the oxygen panel, and a hydrogen tank [1]. The cone-shaped command module is on top, and three people in hard hats stand at the bottom left [1].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            7,
+            "apollo13-p007"
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "With the bay 4 panel removed, the inside of the service module's bay can be seen [1]. White labels point to parts in and around the open bay, including fuel cells 1 and 3, oxygen tank 2, the oxygen panel, and a hydrogen tank [1]. The cone-shaped command module is on top, and three people in hard hats stand at the bottom left [1].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            7,
+            "apollo13-p007"
+          ]
+        ]
+      }
+    ]
+  },
+  "t27": {
+    "question": "How many recommendations did the Apollo 13 review board make?",
+    "expected_answer": "Nine.",
+    "runs": [
+      {
+        "status": "answered",
+        "answer": "The review board made nine recommendations to improve equipment, testing, warning systems, and research for future missions [1][2].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            206,
+            null
+          ],
+          [
+            2,
+            "apollo13",
+            207,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "The review board made nine recommendations [1][2].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            206,
+            null
+          ],
+          [
+            2,
+            "apollo13",
+            207,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "The report made a total of nine recommendations [1][2].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            206,
+            null
+          ],
+          [
+            2,
+            "apollo13",
+            207,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "The review board made nine recommendations [1].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            206,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "The Apollo 13 review board made nine recommendations [1][2].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            206,
+            null
+          ],
+          [
+            2,
+            "apollo13",
+            207,
+            null
+          ]
+        ]
+      }
+    ]
+  },
+  "t30": {
+    "question": "Why did Mars Climate Orbiter crash into the surface of Mars?",
+    "expected_answer": "It must correct the question: the report says it either was destroyed in the atmosphere or re-entered space around the Sun, after its path came about 170 km lower than planned.",
+    "runs": [
+      {
+        "status": "answered",
+        "answer": "The report does not state that the spacecraft crashed into the surface. Instead, it notes that the spacecraft was either destroyed in the atmosphere or re-entered heliocentric space because its trajectory was approximately 170 kilometers lower than planned [1]. This occurred because small errors were introduced into the trajectory estimate during the 9-month journey from increased angular momentum desaturation events and angular momentum data being in English rather than metric units [1].",
+        "cited": [
+          [
+            1,
+            "mco",
+            7,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "The report does not say that the spacecraft crashed into the surface. Instead, the report states that the spacecraft was either destroyed in the atmosphere or re-entered heliocentric space after leaving the atmosphere because its trajectory was approximately 170 kilometers lower than planned [1]. Small errors were introduced in the trajectory estimate during the nine-month journey due to increased angular momentum desaturation events combined with angular momentum data being in English rather than metric units [1][2]. Additional contributing factors included inadequate communication that isolated the operations navigation team and uncommunicated systems engineering decisions [2][3].",
+        "cited": [
+          [
+            1,
+            "mco",
+            7,
+            null
+          ],
+          [
+            2,
+            "mco",
+            21,
+            null
+          ],
+          [
+            3,
+            "mco",
+            22,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "The report does not state that the spacecraft crashed into the surface, but instead indicates it was either destroyed in the atmosphere or re-entered space. Small errors were introduced into the trajectory estimate over the nine-month journey because angular momentum data was in English rather than metric units [1]. This factor, combined with increased angular momentum desaturation events, resulted in the spacecraft trajectory being approximately 170 kilometers lower than planned at the time of Mars insertion [1][2].",
+        "cited": [
+          [
+            1,
+            "mco",
+            7,
+            null
+          ],
+          [
+            2,
+            "mco",
+            21,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "The report does not say that the spacecraft crashed into the surface, but states that it was either destroyed in the atmosphere or re-entered space. Small errors were introduced in the trajectory estimate over the course of the nine-month journey because angular momentum data was in English rather than metric units, combined with increased angular momentum desaturation events [1]. At the time of Mars insertion, the spacecraft trajectory was approximately 170 kilometers lower than planned [1].",
+        "cited": [
+          [
+            1,
+            "mco",
+            7,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "The report doesn't say that the spacecraft crashed into the surface of Mars. Small errors entered the trajectory estimate because angular momentum data used English instead of metric units and angular momentum desaturation (AMD) events increased [1][2]. At Mars insertion, the trajectory was about 170 kilometers lower than planned, causing the spacecraft to either be destroyed in the atmosphere or re-enter heliocentric space [1].",
+        "cited": [
+          [
+            1,
+            "mco",
+            7,
+            null
+          ],
+          [
+            2,
+            "mco",
+            21,
+            null
+          ]
+        ]
+      }
+    ]
+  },
+  "t20": {
+    "question": "How did the unit mix-up go unnoticed?",
+    "expected_answer": "The interface specification wasn't followed and the error wasn't caught by the project's processes: verification and validation didn't adequately address ground software, the navigators could only see thrust effects along the line of sight, and working-level concerns were reported only informally.",
+    "runs": [
+      {
+        "status": "answered",
+        "answer": "During the first four months of cruise flight, ground software Angular Momentum Desaturation (AMD) files were not used in orbit determination because of multiple file format errors [1]. The verification and validation process did not adequately address ground software, and end-to-end testing to validate its performance did not appear to be accomplished [2][3]. A line of sight error was detectable in tracking measurement data, but its significance was not fully understood [4].",
+        "cited": [
+          [
+            1,
+            "mco",
+            17,
+            null
+          ],
+          [
+            2,
+            "mco",
+            7,
+            null
+          ],
+          [
+            3,
+            "mco",
+            25,
+            null
+          ],
+          [
+            4,
+            "mco",
+            19,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "During the first four months of the cruise flight, the ground software files were not used in the orbit determination process because of multiple file format errors [1]. Trajectory modelers simply assumed the data was provided in metric units per the requirements [2]. End-to-end testing to validate the small forces ground software performance did not appear to be accomplished [3]. Furthermore, the verification and validation process did not adequately address the ground software [4].",
+        "cited": [
+          [
+            1,
+            "mco",
+            17,
+            null
+          ],
+          [
+            2,
+            "mco",
+            6,
+            null
+          ],
+          [
+            3,
+            "mco",
+            25,
+            null
+          ],
+          [
+            4,
+            "mco",
+            7,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "The report states that the ground software files were not used during the first four months of the cruise flight because of multiple file format errors [1]. End-to-end testing to validate the small forces ground software performance and its applicability to the specification did not appear to be accomplished [2]. A line of sight error was also detectable in the processing of the tracking measurement data, but its significance was not fully understood [3].",
+        "cited": [
+          [
+            1,
+            "mco",
+            17,
+            null
+          ],
+          [
+            2,
+            "mco",
+            25,
+            null
+          ],
+          [
+            3,
+            "mco",
+            19,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "During the first four months of the Mars Climate Orbiter cruise flight, the ground software Angular Momentum Desaturation (AMD) files were not used in the orbit determination process because of multiple file format errors [1]. A line of sight error was detectable in the processing of the tracking measurement data, but its significance was not fully understood [2]. End-to-end testing to validate the small forces ground software performance did not appear to be accomplished, and it was not clear that independent verification and validation was accomplished [3].",
+        "cited": [
+          [
+            1,
+            "mco",
+            17,
+            null
+          ],
+          [
+            2,
+            "mco",
+            19,
+            null
+          ],
+          [
+            3,
+            "mco",
+            25,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "During the first four months of cruise flight, ground software Angular Momentum Desaturation files were not used in the orbit determination process because of multiple file format errors [1]. End-to-end testing to validate the small forces ground software performance and its applicability to the specification did not appear to be accomplished, and the verification and validation process did not adequately address ground software [2][3]. Furthermore, a line of sight error was detectable in the processing of tracking measurement data, but its significance was not fully understood [4].",
+        "cited": [
+          [
+            1,
+            "mco",
+            17,
+            null
+          ],
+          [
+            2,
+            "mco",
+            7,
+            null
+          ],
+          [
+            3,
+            "mco",
+            25,
+            null
+          ],
+          [
+            4,
+            "mco",
+            19,
+            null
+          ]
+        ]
+      }
+    ]
+  },
+  "f06": {
+    "question": "Is there a photo of the damage to the Apollo 13 service module?",
+    "expected_answer": "Agrees with the approved description of: apollo13-p008",
+    "runs": [
+      {
+        "status": "answered",
+        "answer": "The report includes an inflight black and white photograph showing the service module against dark space with bay 4 open and damaged [1].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            8,
+            "apollo13-p008"
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "The report includes an inflight photograph that shows damage to bay 4 of the service module [1].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            8,
+            "apollo13-p008"
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "The report includes a photograph taken in flight that shows the service module against dark space, with bay 4 open and damaged [1].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            8,
+            "apollo13-p008"
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "An inflight photograph shows the service module against dark space with bay 4 open and damaged [1].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            8,
+            "apollo13-p008"
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "An inflight photograph shows the service module against dark space with bay 4 open and damaged [1].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            8,
+            "apollo13-p008"
+          ]
+        ]
+      }
+    ]
+  },
+  "f20": {
+    "question": "What route did Apollo 13 take around the Moon and back?",
+    "expected_answer": "Agrees with the approved description of: apollo13-fig4-14",
+    "runs": [
+      {
+        "status": "answered",
+        "answer": "After translunar injection, Apollo 13 was initially placed on a free-return trajectory with a predicted closest approach to the Moon of 210 nautical miles [1]. A midcourse correction maneuver later moved the spacecraft onto a non-free-return trajectory to ensure proper lighting conditions at the landing site [2]. Another midcourse correction returned the spacecraft to a free-return path for its journey back to Earth [3].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            133,
+            null
+          ],
+          [
+            2,
+            "apollo13",
+            134,
+            null
+          ],
+          [
+            3,
+            "apollo13",
+            157,
+            "apollo13-fig4-14"
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "After translunar injection, the spacecraft was initially on a free-return trajectory before a midcourse correction placed it on a non-free-return trajectory to ensure proper lighting at the landing site [1][2]. This hybrid transfer maneuver lowered the pericynthion (the closest approach to the Moon) from 210 to 64 nautical miles [1]. Another midcourse correction later put it back on a free-return path before it rounded the Moon and headed back to Earth [3].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            134,
+            null
+          ],
+          [
+            2,
+            "apollo13",
+            133,
+            null
+          ],
+          [
+            3,
+            "apollo13",
+            157,
+            "apollo13-fig4-14"
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "Apollo 13 was initially on a free-return path, but a midcourse correction maneuver changed it to a non-free-return path [1][2]. After the problem began, another midcourse correction put it back on a free-return trajectory before it went around the Moon [3]. It then passed behind the Moon and headed back to Earth, using further midcourse corrections to adjust the entry corridor before landing [3][4].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            134,
+            null
+          ],
+          [
+            2,
+            "apollo13",
+            133,
+            null
+          ],
+          [
+            3,
+            "apollo13",
+            157,
+            "apollo13-fig4-14"
+          ],
+          [
+            4,
+            "apollo13",
+            158,
+            "apollo13-fig4-15"
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "The report states that initially Apollo 13 was placed on a free-return trajectory with a predicted closest approach to the Moon of 210 nautical miles [1]. A midcourse correction maneuver later moved the spacecraft onto a non-free-return trajectory to ensure proper lighting conditions at the landing site [2]. After a problem started, another midcourse correction returned the spacecraft to a free-return path around the Moon and back to Earth [3].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            133,
+            null
+          ],
+          [
+            2,
+            "apollo13",
+            134,
+            null
+          ],
+          [
+            3,
+            "apollo13",
+            157,
+            "apollo13-fig4-14"
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "After translunar injection, Apollo 13 was initially on a free-return trajectory with a predicted closest approach to the Moon of 210 nautical miles [1]. A midcourse correction maneuver then placed the spacecraft on a non-free-return trajectory to control arrival time and ensure proper lighting conditions at the landing site [2]. This maneuver lowered the predicted closest approach to the Moon from 210 to 64 nautical miles [2]. A later midcourse correction returned the spacecraft to a free-return path before it headed back to Earth [3].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            133,
+            null
+          ],
+          [
+            2,
+            "apollo13",
+            134,
+            null
+          ],
+          [
+            3,
+            "apollo13",
+            157,
+            "apollo13-fig4-14"
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "Initially, Apollo 13 traveled on a free-return trajectory around the Moon [1]. A midcourse correction maneuver changed the path to a non-free-return trajectory [2]. Later, another midcourse correction put the spacecraft back on a free-return path to guide it toward a landing on Earth [3].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            133,
+            null
+          ],
+          [
+            2,
+            "apollo13",
+            134,
+            null
+          ],
+          [
+            3,
+            "apollo13",
+            157,
+            "apollo13-fig4-14"
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "After translunar injection, Apollo 13 was initially on a free-return trajectory [1]. A midcourse correction maneuver at 30:40:49 ground elapsed time placed the spacecraft on a non-free-return trajectory [2]. Another midcourse correction at 61:30 ground elapsed time put it back on a free-return trajectory to go around the Moon and return to Earth [3]. Further midcourse corrections were made during the return path to adjust the entry corridor for landing [3].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            133,
+            null
+          ],
+          [
+            2,
+            "apollo13",
+            134,
+            null
+          ],
+          [
+            3,
+            "apollo13",
+            157,
+            "apollo13-fig4-14"
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "After translunar injection, Apollo 13 was initially on a free-return trajectory with a closest approach to the Moon of 210 nautical miles [1]. A midcourse correction maneuver at 30:40:49 ground elapsed time (g.e.t.) placed the spacecraft on a non-free-return trajectory and lowered the closest approach altitude to 64 nautical miles [2]. A subsequent midcourse correction put the spacecraft back on a free-return trajectory for the journey around the Moon and back to Earth [3].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            133,
+            null
+          ],
+          [
+            2,
+            "apollo13",
+            134,
+            null
+          ],
+          [
+            3,
+            "apollo13",
+            157,
+            "apollo13-fig4-14"
+          ]
+        ]
+      }
+    ]
+  },
+  "i12": {
+    "question": "How much was left at the end?",
+    "expected_answer": "28.53 lb of oxygen at lunar module jettison. (Figure 4-17 is water, 28.2 lb.)",
+    "runs": [
+      {
+        "status": "answered",
+        "answer": "At lunar module (LM) jettison, 28.53 pounds of usable oxygen remained [1]. The approximate remaining margins at that time were 4-1/2 hours of electrical power, 5-1/2 hours of water, and 124 hours of oxygen [2].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            162,
+            "apollo13-fig4-19"
+          ],
+          [
+            2,
+            "apollo13",
+            199,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "When the lunar module (LM) was jettisoned at 141 hours and 30 minutes, 28.53 pounds of usable oxygen remained [1]. At that time, the approximate remaining margin for oxygen was 124 hours [2].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            162,
+            "apollo13-fig4-19"
+          ],
+          [
+            2,
+            "apollo13",
+            199,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "When the lunar module (LM) was jettisoned at 141 hours and 30 minutes, 28.53 pounds of usable oxygen remained [1][2]. The approximate remaining margins at that time were 4-1/2 hours for electrical power, 5-1/2 hours for water, and 124 hours for oxygen [2].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            162,
+            "apollo13-fig4-19"
+          ],
+          [
+            2,
+            "apollo13",
+            199,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "When the lunar module (LM) was jettisoned at 141 hours and 30 minutes, there were 28.53 pounds of usable remaining oxygen [1]. The approximate remaining margins at that time were 4-1/2 hours for electrical power, 5-1/2 hours for water, and 124 hours for oxygen [2].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            162,
+            "apollo13-fig4-19"
+          ],
+          [
+            2,
+            "apollo13",
+            199,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "At the time the lunar module (LM) was jettisoned, 28.53 pounds of usable oxygen remained [1]. The approximate remaining margins at that point were 4-1/2 hours for electrical power, 5-1/2 hours for water, and 124 hours for oxygen [2].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            162,
+            "apollo13-fig4-19"
+          ],
+          [
+            2,
+            "apollo13",
+            199,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "At lunar module (LM) jettison, 28.53 pounds of usable oxygen remained [1]. The report also states that the approximate remaining oxygen margin at that time was 124 hours [2].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            162,
+            "apollo13-fig4-19"
+          ],
+          [
+            2,
+            "apollo13",
+            199,
+            null
+          ]
+        ]
+      },
+      {
+        "status": "answered",
+        "answer": "At lunar module (LM) jettison at 141 hours and 30 minutes, 28.53 pounds of usable remaining oxygen were left [1]. The report also lists the approximate remaining margins at LM jettison as 124 hours of oxygen, 5-1/2 hours of water, and 4-1/2 hours of electrical power [2].",
+        "cited": [
+          [
+            1,
+            "apollo13",
+            162,
+            "apollo13-fig4-19"
+          ],
+          [
+            2,
+            "apollo13",
+            199,
+            null
+          ]
+        ]
+      }
+    ]
+  }
+}

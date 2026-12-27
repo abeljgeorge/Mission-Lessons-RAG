@@ -206,20 +206,20 @@ Everything that has to be fixed or checked before launch, most important first. 
 
 **Wrong answers (must be fixed: the bar is 0 invented facts)**
 
-- [ ] 1. **t07**, how long the tank heater ran: sometimes says the 8-hour emptying was "during" the countdown test. The report puts it after.
-- [ ] 2. **f05**, the service module with its panel off: describes the foil on the removed panel (figure 4-8) as the inside of the bay.
-- [ ] 3. **t27**, how many recommendations the Apollo 13 board made: declines. The answer is nine.
-- [ ] 4. Run each fixed question at least 5 times. t07 comes and goes, so one good run proves nothing.
+- [x] 1. **t07**, how long the tank heater ran: sometimes says the 8-hour emptying was "during" the countdown test. The report puts it after. *(Fixed: 5 of 5 runs (D-060).)*
+- [x] 2. **f05**, the service module with its panel off: describes the foil on the removed panel (figure 4-8) as the inside of the bay. *(Fixed: 5 of 5 runs (D-060). It also no longer says that the in-flight photo shows oxygen tank 2.)*
+- [x] 3. **t27**, how many recommendations the Apollo 13 board made: declines. The answer is nine. *(Fixed: 5 of 5 runs (D-060).)*
+- [x] 4. Run each fixed question at least 5 times. t07 comes and goes, so one good run proves nothing. *(Done with `eval/repeat.py`.)*
 
 **Weak answers (true, but not the best answer)**
 
-- [ ] 5. t20 (misses the main reasons), t30 (doesn't say outright that no crash on the surface is reported), f06 (says "oxygen tanks"; the photo marks only tank 2's place), f20 (little on the route itself), i12 (asked about the oxygen graph, it adds water and power).
+- [ ] 5. t20 (misses the main reasons), t30 (doesn't say outright that no crash on the surface is reported), f06 (says "oxygen tanks"; the photo marks only tank 2's place), f20 (little on the route itself), i12 (asked about the oxygen graph, it adds water and power). *(t20, t30, f06 and f20 fixed. i12 is true, but still adds power and water in 6 of 8 answers, and once began with "The report does not refer to an end".)*
 
 **Before it goes online**
 
-- [ ] 6. Save the embeddings of the offered questions in a file. Now each start makes them again, out of 1,000 free requests a day.
+- [x] 6. Save the embeddings of the offered questions in a file. Now each start makes them again, out of 1,000 free requests a day. *(Done (D-061).)*
 - [ ] 7. Try 5 to 10 real phone photos of figures, on paper and on a screen. The 20 image tests are made by code. *(Needs the owner's phone.)*
-- [ ] 8. Check that the app with photo matching fits in the memory Streamlit Community Cloud gives.
+- [ ] 8. Check that the app with photo matching fits in the memory Streamlit Community Cloud gives. *(Highest use 637 MB on this computer; 690 MB is guaranteed (D-062). Check again once online.)*
 - [ ] 9. Confirm that the test row in the unanswered-questions Google Sheet looks right, then delete it. *(Owner.)*
 
 **Exit test (from the product plan):** 0 invented facts, 27 of 30 typed questions fully correct, 18 of 20 images matched, page or figure reference correct in 9 of 10 answers, every unanswerable question and unrelated photo declined.

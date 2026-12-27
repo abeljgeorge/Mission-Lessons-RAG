@@ -676,7 +676,7 @@
       0.877
     ],
     "kind": "diagram",
-    "description": "This diagram shows Apollo 13's path around the Moon and back to Earth. The marked events are the start of the problem (55:55) and the MCC to free-return (61:30), both before the Moon; then, after passing behind the Moon, PC + 2 hr for a Pacific landing (79:28), MCC-5 for the entry corridor (105:18) and MCC-7 for the entry corridor (137:40). A solid line leads back to Earth. A dashed line also goes around the Moon, but it misses Earth.",
+    "description": "This diagram shows Apollo 13's path around the Moon and back to Earth. The marked events are the start of the problem (55:55) and the midcourse correction (MCC) to free-return (61:30), both before the Moon; then, after passing behind the Moon, PC + 2 hr for a Pacific landing (79:28), midcourse correction MCC-5 for the entry corridor (105:18) and midcourse correction MCC-7 for the entry corridor (137:40). A solid line leads back to Earth. A dashed line also goes around the Moon, but it misses Earth.",
     "labels": [
       "Start of problem (55:55)",
       "MCC to free-return (61:30)",
@@ -687,7 +687,7 @@
     "described_by": "gemini-3.5-flash-lite",
     "reviewed": true,
     "gemini_description": "This diagram shows the translunar trajectory phase with labeled orbital maneuvers and events. The path begins near the Moon at 'Start of problem (55:55)', followed by 'MCC to free-return (61:30)', 'PC + 2 hr for Pacific landing (79:28)', 'MCC-5 for entry corridor (105:18)', and ends near the Earth at 'MCC-7 for entry corridor (137:40)'.",
-    "check": "**Corrected:** Gemini said the path begins near the Moon and left out the dashed line."
+    "check": "**Corrected:** Gemini said the path begins near the Moon and left out the dashed line. MCC written out as midcourse correction, approved on 2026-12-27."
   },
   {
     "id": "apollo13-fig4-15",
@@ -702,7 +702,7 @@
       0.797
     ],
     "kind": "diagram",
-    "description": "This diagram shows the last part of Apollo 13's flight back to Earth, from right to left. The marked events, in ground elapsed time, are LM power up (133:35), MCC-7 (137:40), SM jettison (138:01), CM power up (140:10), LM jettison (141:30), entry altitude (142:30) and landing (142:54). Small drawings show the service module separating from the other two, then the lunar module separating from the command module.",
+    "description": "This diagram shows the last part of Apollo 13's flight back to Earth, from right to left. The marked events, in ground elapsed time, are LM power up (133:35), midcourse correction MCC-7 (137:40), SM jettison (138:01), CM power up (140:10), LM jettison (141:30), entry altitude (142:30) and landing (142:54). Small drawings show the service module separating from the other two, then the lunar module separating from the command module.",
     "labels": [
       "CM power up G.E.T. 140:10",
       "MCC-7 G.E.T. 137:40",
@@ -716,7 +716,7 @@
     "described_by": "gemini-3.5-flash-lite",
     "reviewed": true,
     "gemini_description": "This diagram illustrates the final trajectory phase of a spacecraft returning to Earth, showing a sequence of mission events along the flight path. The sequence begins on the right with LM power up at G.E.T. 133:35, followed by MCC-7 at G.E.T. 137:40, SM jettison at G.E.T. 138:01, CM power up at G.E.T. 140:10, and LM jettison at G.E.T. 141:30. Near Earth, labeled E, the trajectory reaches entry altitude at G.E.T. 142:30, ending with landing at G.E.T. 142:54.",
-    "check": "Added what the small drawings show. Checked every time."
+    "check": "Added what the small drawings show. Checked every time. MCC written out as midcourse correction, approved on 2026-12-27."
   },
   {
     "id": "apollo13-fig4-16",

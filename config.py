@@ -8,6 +8,9 @@ DATA_DIR = os.path.join(ROOT, "data")
 FIGURES_PATH = os.path.join(DATA_DIR, "figures.json")
 FIGURES_DIR = os.path.join(DATA_DIR, "figures")
 
+# Embeddings of the questions the app offers (tools/save_question_embeddings.py, D-061).
+QUESTION_EMBEDDINGS_PATH = os.path.join(DATA_DIR, "question_embeddings.npz")
+
 APP_NAME = "Mission Lessons Assistant"
 
 # Gemini models. The app answers with GENERATION_MODEL only. TEST_MODEL is for test runs
@@ -15,6 +18,9 @@ APP_NAME = "Mission Lessons Assistant"
 EMBEDDING_MODEL = "gemini-embedding-001"
 GENERATION_MODEL = "gemini-3.5-flash-lite"
 TEST_MODEL = "gemini-3.8-flash"
+# How much the answer model reasons before it writes. It adds about 2 seconds, and stops it from merging two
+# statements that stand side by side in a report (D-060).
+ANSWER_THINKING = "MEDIUM"
 
 # Index
 CHROMA_PATH = os.path.join(ROOT, "chroma_db")

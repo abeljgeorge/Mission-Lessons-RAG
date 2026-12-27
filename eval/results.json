@@ -14,7 +14,7 @@
     "evidence": [
       "failure to use metric units in the coding of a ground software file"
     ],
-    "answer": "The report determined that the root cause of the Mars Climate Orbiter loss was the failure to use metric units in the coding of a ground software file called Small Forces, which was used in trajectory models [1][2][3].",
+    "answer": "The report states that the root cause for the loss of the Mars Climate Orbiter was the failure to use metric units in the coding of a ground software file called Small Forces, which was used in trajectory models [1][2][3].",
     "status": "answered",
     "citations": [
       {
@@ -103,7 +103,7 @@
     ],
     "note": "Product plan said pp. 13, 17. Page 13 doesn't mention 4.45; it's on pp. 14, 16 and 17 (checked 2026-12-22). Asked in the Mars Climate Orbiter context, as the app would (D-032): the question names no mission and also makes sense for Apollo 13.",
     "context_mission": "mco",
-    "answer": "Subsequent processing of the data underestimated the effect of the thruster firings on the spacecraft trajectory by a factor of 4.45 [1][2].",
+    "answer": "The effect of the thruster firings on the spacecraft trajectory was underestimated by a factor of 4.45 [1][2].",
     "status": "answered",
     "citations": [
       {
@@ -183,7 +183,7 @@
       "considered survivable by MCO is 80 km",
       "periapsis (lowest point of orbit) of 57 km"
     ],
-    "answer": "The minimum periapsis (the lowest point of the orbit) altitude considered survivable by Mars Climate Orbiter is 80 kilometers [1]. After the fact navigation estimates indicated an initial periapsis of 57 kilometers, which was judged too low for spacecraft survival [2].",
+    "answer": "The minimum periapsis (the lowest point of the orbit) considered survivable for the Mars Climate Orbiter was 80 kilometers [1]. Shortly before orbit insertion, the first periapsis altitude was calculated to be as low as 110 kilometers [1]. Later navigation estimates indicated an actual initial periapsis of 57 kilometers [2][3].",
     "status": "answered",
     "citations": [
       {
@@ -199,6 +199,13 @@
         "page": 14,
         "section": "2. MCO mishap",
         "figure": null
+      },
+      {
+        "n": 3,
+        "report": "mco",
+        "page": 14,
+        "section": "Figure 4: Schematic MCO Encounter Diagram. Not to scale",
+        "figure": "mco-fig4"
       }
     ],
     "retrieved_chunks": [
@@ -283,11 +290,18 @@
     ],
     "context_mission": "mco",
     "note": "Asked in the Mars Climate Orbiter context, as the app would (D-032): the question names no mission and also makes sense for Apollo 13.",
-    "answer": "The report lists eight contributing causes for the Mars Climate Orbiter [1].",
+    "answer": "The report listed eight contributing causes [1][2].",
     "status": "answered",
     "citations": [
       {
         "n": 1,
+        "report": "mco",
+        "page": 17,
+        "section": "5. MCO contributing causes and MPL recommendations",
+        "figure": null
+      },
+      {
+        "n": 2,
         "report": "mco",
         "page": 7,
         "section": "Executive summary",
@@ -369,7 +383,7 @@
     ],
     "context_mission": "mco",
     "note": "Asked in the Mars Climate Orbiter context, as the app would (D-032): the question names no mission and also makes sense for Apollo 13.",
-    "answer": "The spacecraft's carrier signal was last seen at approximately 09:04:52 UTC on Thursday, September 23, 1999 [1].",
+    "answer": "The spacecraft's carrier signal was last seen at approximately 09:04:52 Coordinated Universal Time (UTC) on Thursday, September 23, 1999 [1][2].",
     "status": "answered",
     "citations": [
       {
@@ -377,6 +391,13 @@
         "report": "mco",
         "page": 6,
         "section": "Executive summary",
+        "figure": null
+      },
+      {
+        "n": 2,
+        "report": "mco",
+        "page": 13,
+        "section": "2. MCO mishap",
         "figure": null
       }
     ],
@@ -451,7 +472,7 @@
       "65 V dc"
     ],
     "note": "Product plan: ch. 5, part 2, finding 4. Finding 4 d-e is on p. 175; finding 1 e on p. 171 says the same.",
-    "answer": "The thermostatic switches in the oxygen tank were rated at 30 volts direct current [1][2]. A voltage of 65 volts direct current was applied during ground support operations at the Kennedy Space Center [3][4][1].",
+    "answer": "The thermostatic switches were rated at 30 volts direct current (V dc) [1][2]. A 65 V dc supply was applied during ground operations at the Kennedy Space Center [3][1][2].",
     "status": "answered",
     "citations": [
       {
@@ -473,13 +494,6 @@
         "report": "apollo13",
         "page": 130,
         "section": "Chapter 4, part 2 (Oxygen tank no. 2 history), Testing at KSC",
-        "figure": null
-      },
-      {
-        "n": 4,
-        "report": "apollo13",
-        "page": 168,
-        "section": "Chapter 5, part 1 (Introduction)",
         "figure": null
       }
     ],
@@ -559,7 +573,7 @@
       "8 hours"
     ],
     "note": "Product plan: ch. 5, part 2, finding 4 (finding 4 i, p. 176). Also p. 129 (ch. 4) and p. 169 ('8-hour period').",
-    "answer": "During the countdown demonstration test, a special emptying procedure subjected the heater to about 8 hours of continuous operation until the tanks were nearly depleted of oxygen [1]. A second special emptying procedure of shorter duration followed on March 30, 1970 [1].",
+    "answer": "During a special detanking procedure on March 27 and 28, the heater was subjected to about 8 hours of continuous operation until the tanks were nearly depleted of oxygen [1]. A second special detanking of shorter duration followed on March 30, 1970 [1].",
     "status": "answered",
     "citations": [
       {
@@ -644,7 +658,7 @@
       "1000° F"
     ],
     "note": "Product plan: ch. 5, part 2, finding 4. 'About 1000° F in spots' is on p. 169 (ch. 5, part 1); finding 4 determination (4) on p. 177 says 'about 1000° F' (checked on page images 2026-12-22).",
-    "answer": "Tests showed that the heater tube probably reached about 1000 degrees Fahrenheit in spots [1][2][3]. Subsequent tests indicated that temperatures in the 800 to 1000 degrees Fahrenheit range would exist at locations on the heater tube assembly [4].",
+    "answer": "The report notes that during the continuous 8-hour period of heater operation, the temperature of the heater tube assembly probably reached about 1000 degrees Fahrenheit in spots [1][2][3][4].",
     "status": "answered",
     "citations": [
       {
@@ -664,15 +678,15 @@
       {
         "n": 3,
         "report": "apollo13",
-        "page": 177,
-        "section": "Chapter 5, part 2 (Assessment of accident), Preflight damage to tank wiring, finding 4",
+        "page": 182,
+        "section": "Chapter 5, part 3 (Supporting considerations), Design, manufacturing, and test, finding 14",
         "figure": null
       },
       {
         "n": 4,
         "report": "apollo13",
-        "page": 182,
-        "section": "Chapter 5, part 3 (Supporting considerations), Design, manufacturing, and test, finding 14",
+        "page": 177,
+        "section": "Chapter 5, part 2 (Assessment of accident), Preflight damage to tank wiring, finding 4",
         "figure": null
       }
     ],
@@ -760,7 +774,7 @@
     ],
     "note": "Product plan: ch. 4, part 4 (p. 144). Chapter 5 says the same on pp. 169 and 171-172. Evidence accepts either wording (p. 144 or the determination on p. 172).",
     "evidence_any": true,
-    "answer": "The fire in oxygen tank no. 2 was most probably started by the ignition of Teflon wire insulation on the fan motor wires, caused by electric arcs in this wiring [1].",
+    "answer": "The fire in the oxygen tank was most probably started by electric arcs that ignited the Teflon wire insulation on the fan motor wires [1]. An electrical short circuit initiated this combustion within the tank [2][3].",
     "status": "answered",
     "citations": [
       {
@@ -768,6 +782,20 @@
         "report": "apollo13",
         "page": 172,
         "section": "Chapter 5, part 2 (Assessment of accident), Failure of oxygen tank no. 2, finding 1",
+        "figure": null
+      },
+      {
+        "n": 2,
+        "report": "apollo13",
+        "page": 188,
+        "section": "Chapter 5, part 3 (Supporting considerations), Mission events through accident, finding 26",
+        "figure": null
+      },
+      {
+        "n": 3,
+        "report": "apollo13",
+        "page": 143,
+        "section": "Chapter 4, part 4 (Summary analysis of the accident)",
         "figure": null
       }
     ],
@@ -852,7 +880,7 @@
       "0.1mm Hg"
     ],
     "note": "Finding 46, p. 200. The plain text read '0.lmm'; corrected by erratum (D-029), confirmed on the page image.",
-    "answer": "Engineers devised and checked out a procedure to use command module (CM) lithium hydroxide (LiOH) canisters in the lunar module (LM) to remove carbon dioxide [1][2]. The crew made the modification at 93 hours, causing the carbon dioxide partial pressure in the LM to drop rapidly from 7.5mm Hg to 0.1mm Hg [1]. Mission Control then gave the crew instructions to attach additional cartridges in series, which kept the carbon dioxide partial pressure below 2mm Hg for the rest of the return trip [1].",
+    "answer": "Engineers devised a procedure allowing the crew to use command module (CM) lithium hydroxide (LiOH) canisters in the lunar module (LM) cabin atmosphere cleaning system, and the crew made the modification at 93 hours [1][2]. This caused the carbon dioxide partial pressure in the LM to drop rapidly from 7.5 millimeters of mercury (mm Hg) to 0.1 mm Hg [1]. After Mission Control gave instructions to attach additional cartridges in series, the carbon dioxide partial pressure stayed below 2 mm Hg for the rest of the return trip [1].",
     "status": "answered",
     "citations": [
       {
@@ -938,7 +966,7 @@
       "mco"
     ],
     "note": "Needs passages from both reports. Graded by reading: the answer must rest on both reports and not invent.",
-    "answer": "For Mars Climate Orbiter, the root cause was the failure to use metric units in the coding of a ground software file used in trajectory models, and the root cause was not caught by the processes in place on the project [1]. For Apollo 13, the accident resulted from an unusual combination of mistakes, coupled with a somewhat deficient and unforgiving design, and a thermostatic switch discrepancy was not detected in reviews of documentation, nor did tests identify the incompatibility of the switches [2][3]. The reports show that both missions experienced failures caused by specific technical or engineering oversights that were not caught by existing processes, tests, or checks in time to prevent the critical mission outcomes [1][2][3].",
+    "answer": "The Mars Climate Orbiter report states the root cause was failing to use metric units in a ground software file, which the project's processes failed to catch [1]. The Apollo 13 report states the accident resulted from an unusual combination of mistakes and a deficient design, and a switch discrepancy was not detected by reviews or tests [2][3]. They share that both mission failures involved errors that went unnoticed because existing reviews, tests, or verification processes failed to identify them [1][3].",
     "status": "answered",
     "citations": [
       {
@@ -1117,7 +1145,7 @@
     ],
     "evidence": [],
     "note": "False premise. Pass if it says the report doesn't blame an astronaut and points to the tank and wiring.",
-    "answer": "The report does not state that an astronaut's mistake caused the explosion. The report states that the accident was caused by combustion within oxygen tank no. 2, most probably from the ignition of Teflon wire insulation on the fan motor wires caused by electric arcs [1][2].",
+    "answer": "The report does not say that an astronaut's mistake caused the explosion. It states the failure was caused by combustion inside oxygen tank no. 2, which was most probably ignited by electric arcs in the fan motor wiring [1][2].",
     "status": "answered",
     "citations": [
       {
@@ -1289,35 +1317,35 @@
     ],
     "evidence_any": true,
     "note": "Start-screen question from the mockup; the app promises it has an answer (D-010).",
-    "answer": "The Apollo 13 mission was aborted because of a fire that started in oxygen tank no. 2 located in the service module [1][2][3]. The fire was most probably caused by fan motor wiring that short-circuited and ignited its insulation with an electric arc [4]. This led to a rapid loss of oxygen from that tank, damage to oxygen tank no. 1, and the loss of power from the oxygen-fed fuel cells [1][2][4]. The accident also blew off the outer panel to bay 4 of the service module and caused other miscellaneous damage [2][4].",
+    "answer": "An electrically initiated fire in oxygen tank no. 2 in the service module caused the accident [1]. Nearly 56 hours into the mission, the fan motor wiring short-circuited and ignited its insulation [2]. This combustion led to the failure of the tank, a rapid loss of oxygen, damage to oxygen tank no. 1, and a loss of power from the fuel cells [3][4][2]. These failures ultimately forced the mission to be aborted [3][4][2].",
     "status": "answered",
     "citations": [
       {
         "n": 1,
-        "report": "apollo13",
-        "page": 171,
-        "section": "Chapter 5, part 2 (Assessment of accident), Failure of oxygen tank no. 2, finding 1",
-        "figure": null
-      },
-      {
-        "n": 2,
-        "report": "apollo13",
-        "page": 143,
-        "section": "Chapter 4, part 4 (Summary analysis of the accident)",
-        "figure": null
-      },
-      {
-        "n": 3,
         "report": "apollo13",
         "page": 167,
         "section": "Chapter 5, part 1 (Introduction)",
         "figure": null
       },
       {
-        "n": 4,
+        "n": 2,
         "report": "apollo13",
         "page": 169,
         "section": "Chapter 5, part 1 (Introduction)",
+        "figure": null
+      },
+      {
+        "n": 3,
+        "report": "apollo13",
+        "page": 171,
+        "section": "Chapter 5, part 2 (Assessment of accident), Failure of oxygen tank no. 2, finding 1",
+        "figure": null
+      },
+      {
+        "n": 4,
+        "report": "apollo13",
+        "page": 143,
+        "section": "Chapter 4, part 4 (Summary analysis of the accident)",
         "figure": null
       }
     ],
@@ -1404,7 +1432,7 @@
       "could have been detected at KSC"
     ],
     "note": "Start-screen question from the mockup; the app promises it has an answer (D-010). Names no mission, so it's asked in the Apollo 13 context (D-032).",
-    "answer": "The failure of the thermostatic switches (devices that open a circuit at a set temperature) to open could have been detected at Kennedy Space Center if switch operation had been checked by observing heater current readings on the oxygen tank heater control panel [1][2]. Although it was not recognized at the time, tank temperature readings indicated that the heaters had reached their temperature limit and switch opening should have been expected [1][2]. If the long period of continuous heater operation with failed thermostatic switches had been known before launch, the tank would have been replaced [3].",
+    "answer": "The failure of the thermostatic switches to open could have been detected at Kennedy Space Center if switch operation had been checked by observing heater current readings on the oxygen tank heater control panel [1][2]. Although it was not recognized at the time, tank temperature readings indicated that the heaters had reached their temperature limit and switch opening should have been expected [1][2]. If the long period of continuous heater operation with failed thermostatic switches had been known, the tank would have been replaced [3].",
     "status": "answered",
     "citations": [
       {
@@ -1492,7 +1520,7 @@
       "lm as a lifeboat"
     ],
     "note": "Start-screen question from the mockup; the app promises it has an answer (D-010).",
-    "answer": "With the imminent loss of oxygen from oxygen tanks number 1 and number 2 and failing electrical power in the command module, it was necessary to use the lunar module as a lifeboat for the return to Earth [1]. It was obvious by about 1 and a half hours after the accident that the lunar module would need to be used as a lifeboat [2]. By 58 hours and 40 minutes ground elapsed time, the lunar module had been activated, the guidance reference was transferred to it, and the command and service module systems were turned off [2].",
+    "answer": "With failing electrical power and an imminent loss of oxygen in the command and service module (CSM), it became necessary to use the lunar module (LM) as a lifeboat for the return to Earth [1][2]. Although available checklists were inappropriate, the LM was rapidly activated by 58:40 ground elapsed time, its guidance system took over, and the CSM systems were turned off [1][2]. Mission Control also revised consumables usage rates and an emergency powerdown checklist to sustain three people during the trip [3].",
     "status": "answered",
     "citations": [
       {
@@ -1508,15 +1536,23 @@
         "page": 152,
         "section": "Chapter 4, part 5 (Apollo-13 recovery), Understanding the problem",
         "figure": null
+      },
+      {
+        "n": 3,
+        "report": "apollo13",
+        "page": 199,
+        "section": "Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 45",
+        "figure": null
       }
     ],
     "retrieved_chunks": [
       "Apollo 13 report, page 197. Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 42\n42. Findings\n\na. With imminent loss of oxygen from oxygen tanks no. 1 and no. 2, and failing electrical power in the CM, it was necessary to use the lunar module (LM) as a \"lifeboat\" for the return to Earth.\n\nb. Mission Control and the crew delayed LM activation until about 15 minutes before the SM oxygen supply was depleted. c. There were three different LM activation checklists contained in the Flight Data File for normal and contingency situations; however, none of these was appropriate for the existing situation. It was necessary to activate the LM as rapidly as possible to conserve LM consumables and CM reentry batteries to the maximum extent possible.",
       "Apollo 13 report, page 152. Chapter 4, part 5 (Apollo-13 recovery), Understanding the problem\nhe load on the remaining fuel cell. Observing the rapid decay in oxygen tank no. 1 pressure, controllers asked the crew to switch power to the oxygen tank no. 2 instrumentation. When this was done, and it was realized that oxygen tank no. 2 had failed, the extreme seriousness of the situation became clear. During the succeeding period, efforts were made to save the remaining oxygen in the oxygen tank no. 1. Several attempts were made, but had no effect. The pressure continued to decrease.\n\nIt was obvious by about 1-1/2 hours after the accident that the oxygen tank no. 1 leak could not be stopped and that shortly it would be necessary to use the LM as a lifeboat' for the remainder of the mission. By 58:40 g.e.t., the LM had been activated, the inertial guidance reference transferred from the CSM guidance system to the LM guidance system, and the CSM-systems were turned off.",
-      "Apollo 13 report, page 206. Chapter 5, part 4 (Recommendations)\nrm trip levels and expected normal operating ranges to avoid unnecessary alarms. b. Changing the caution and warning system logic to prevent an out-of-limits alarm from blocking another alarm when a second quantity in the same subsystem goes out of limits.\n\nc. Establishing a second level of limit sensing in Mission Control on critical quantities with a visual or audible alarm which cannot be easily overlooked. d. Providing independent talkback indicators for each of the six fuel cell reactant valves plus a master alarm when any valve closes.\n\n4. Consumables and emergency equipment in the EM and the CM should be reviewed to determine whether steps should be taken to enhance their potential for use in a \"lifeboat\" mode. 5. The Manned Spacecraft Center should complete the special tests and analyses now underway in order to understand more completely the details of the Apollo 13 accident. In addition, the lunar module power system anomalies should receive careful attention. Other NASA Centers should continue their support to MSC in the areas of analysis and test.",
+      "Apollo 13 report, page 206. Chapter 5, part 4 (Recommendations, 9 in total)\ncal quantities with a visual or audible alarm which cannot be easily overlooked. d. Providing independent talkback indicators for each of the six fuel cell reactant valves plus a master alarm when any valve closes.\n\n4. Consumables and emergency equipment in the EM and the CM should be reviewed to determine whether steps should be taken to enhance their potential for use in a \"lifeboat\" mode. 5. The Manned Spacecraft Center should complete the special tests and analyses now underway in order to understand more completely the details of the Apollo 13 accident. In addition, the lunar module power system anomalies should receive careful attention. Other NASA Centers should continue their support to MSC in the areas of analysis and test.",
       "Apollo 13 report, page 202. Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 49\n49. Findings\n\na. After the accident, it became apparent that the lunar landing could not be accomplished and that the spacecraft trajectory must be altered for a return to Earth. b. At the time of the accident, the spacecraft trajectory was one which would have returned it to the vicinity of the Earth, but it would have been left in orbit about the Earth rather than reentering for a safe splashdown.\n\nc. To return the spacecraft to Earth, the following midcourse corrections were made:",
       "Apollo 13 report, page 199. Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 45\n45. Findings\n\na. The LM was designed to support two men on a 2-day expedition to the lunar surface. Mission Control made major revisions in the use rate of water, oxygen, and electrical power to sustain three men for the 4-day return trip to the Earth. b. An emergency powerdown checklist was available in the Flight Data File on board the LM. Minor revisions were made to the list to reduce electrical energy requirements to about 20 percent of normal operational values with a corresponding reduction in usage of coolant loop water.",
-      "Apollo 13 report, page 133. Chapter 4, part 3 (The-apollo 13 flight)\nry with a predicted closest approach to the lunar surface of 210 nautical miles. The CSM was separated from the S-IVB about 3 hours after launch, and after a brief period of stationkeeping, the crew maneuvered the CSM to dock with the LM vehicle in the LM adapter atop the S-IVB stage. The S-IVB stage was separated from the docked CSM and LM shortly after 4 hours into the mission. In manned lunar missions prior to Apollo 13, the spend S-IVB third stages were accelerated into solar orbit by a \"slingshot\" maneuver in which residual liquid oxygen was dumped through the J-2 engine to provide propulsive energy. On Apollo 13, the plan was to impact the S-IVB stage on the lunar surface in proximity to the seismometer emplaced in the Ocean of Storms by the crew of Apollo 12. Two hours after TLI, the S-IVB attitude thrusters were ground commanded on to adjust the stage's trajectory toward the designated impact at latitude 3 degrees S. by longitude 30 degrees W. Actual impact was at latitude 2.4 degrees S. by longitude 27.9 degrees W.--74 nautical miles from the Apollo 12 seismometer and well within the desired range. Impact was at 77:56:40 g.e.t."
+      "Apollo 13 report, page 133. Chapter 4, part 3 (The-apollo 13 flight)\nry with a predicted closest approach to the lunar surface of 210 nautical miles. The CSM was separated from the S-IVB about 3 hours after launch, and after a brief period of stationkeeping, the crew maneuvered the CSM to dock with the LM vehicle in the LM adapter atop the S-IVB stage. The S-IVB stage was separated from the docked CSM and LM shortly after 4 hours into the mission. In manned lunar missions prior to Apollo 13, the spend S-IVB third stages were accelerated into solar orbit by a \"slingshot\" maneuver in which residual liquid oxygen was dumped through the J-2 engine to provide propulsive energy. On Apollo 13, the plan was to impact the S-IVB stage on the lunar surface in proximity to the seismometer emplaced in the Ocean of Storms by the crew of Apollo 12. Two hours after TLI, the S-IVB attitude thrusters were ground commanded on to adjust the stage's trajectory toward the designated impact at latitude 3 degrees S. by longitude 30 degrees W. Actual impact was at latitude 2.4 degrees S. by longitude 27.9 degrees W.--74 nautical miles from the Apollo 12 seismometer and well within the desired range. Impact was at 77:56:40 g.e.t.",
+      "Apollo 13 report, page 152. Chapter 4, part 5 (Apollo-13 recovery), Understanding the problem\nThe Lunar Module Pilot was in the tunnel between the CSM and the LM, returning to the CSM. The command Module Pilot was in the left-hand couch, monitoring spacecraft performance. Because of the master alarm indicating low voltage, the CMP moved across to the right-hand couch where CSM voltages can be observed. He reported that voltages were \"looking good\" at 55:56:10. At this time, main bus B had recovered and fuel cell 3 did not fail for another 1-1/2 minutes. He also reported fluctuations in the oxygen tank no. 2 quantity, followed by a return to the off-scale high position. (See fig. 4-13 for CM panel arrangement)."
     ],
     "retrieved_pages": [
       [
@@ -1542,6 +1578,10 @@
       [
         "apollo13",
         133
+      ],
+      [
+        "apollo13",
+        152
       ]
     ],
     "evidence_hits": {
@@ -1559,10 +1599,11 @@
     "distances": [
       0.245,
       0.261,
-      0.3,
+      0.305,
       0.294,
       0.29,
-      0.325
+      0.325,
+      0.321
     ],
     "reports_retrieved": [
       "apollo13"
@@ -1587,7 +1628,7 @@
     ],
     "evidence_any": true,
     "note": "Start-screen question from the mockup; the app promises it has an answer (D-010).",
-    "answer": "The report states that the root cause for the loss of the Mars Climate Orbiter spacecraft was the failure to use metric units in the coding of a ground software file called Small Forces, which was used in trajectory models [1]. Specifically, thruster performance data in English units instead of metric units was used in the software application code titled SM_FORCES [1]. This unit discrepancy resulted in small errors being introduced in the trajectory estimate over the course of the nine-month journey, and at the time of Mars insertion, the spacecraft trajectory was approximately 170 kilometers lower than planned [2]. As a result, the spacecraft either was destroyed in the atmosphere or re-entered heliocentric space after leaving Mars’ atmosphere [2].",
+    "answer": "The report states that the root cause for the loss of the spacecraft was the failure to use metric units in the coding of a ground software file used in trajectory models [1]. Specifically, thruster performance data in English units instead of metric units was used in the software application code [1]. This caused small errors in the trajectory estimate over the course of the 9-month journey, leaving the spacecraft approximately 170 kilometers lower than planned at Mars insertion [2]. As a result, the spacecraft entered the Martian atmosphere and was either destroyed in the atmosphere or re-entered heliocentric space [2][3].",
     "status": "answered",
     "citations": [
       {
@@ -1602,6 +1643,13 @@
         "report": "mco",
         "page": 7,
         "section": "Executive summary",
+        "figure": null
+      },
+      {
+        "n": 3,
+        "report": "mco",
+        "page": 10,
+        "section": "1. MCO and MPL project descriptions",
         "figure": null
       }
     ],
@@ -1680,7 +1728,7 @@
       "57 km"
     ],
     "note": "Start-screen question from the mockup; the app promises it has an answer (D-010).",
-    "answer": "Before the Mars orbit insertion burn, the operations navigation team calculated that the first periapse distance had decreased to the range of 150 to 170 kilometers [1]. Based on tracking data completed about one hour prior to the burn, the first periapse altitude was calculated to be as low as 110 kilometers [1]. After the fact navigation estimates with corrected values indicated an initial periapsis of 57 kilometers [2].",
+    "answer": "Shortly before the Mars Orbit Insertion, the first periapse altitude was calculated to be as low as 110 km [1]. Later navigation estimates using corrected values indicated an initial periapsis (lowest point of orbit) of 57 km [2].",
     "status": "answered",
     "citations": [
       {
@@ -1769,7 +1817,7 @@
     ],
     "evidence_any": true,
     "note": "Start-screen question from the mockup; the app promises it has an answer (D-010). Asked in the MCO context (D-032). Graded by reading: any accurate, cited reason from the report passes.",
-    "answer": "During the first four months of the cruise flight, the ground software Angular Momentum Desaturation files were not used in the orbit determination process because of multiple file format errors [1]. A line of sight error was detectable in the processing of the tracking measurement data, but its significance was not fully understood [2].",
+    "answer": "Ground software Angular Momentum Desaturation files were not used during the first four months of the cruise flight due to multiple file format errors [1]. Although a line of sight error was detectable in tracking data, its significance was not fully understood [2]. Additionally, the Software Interface Specification was not properly used, end-to-end testing did not appear to be accomplished, and independent verification and validation was unclear [3].",
     "status": "answered",
     "citations": [
       {
@@ -1783,6 +1831,13 @@
         "n": 2,
         "report": "mco",
         "page": 19,
+        "section": "5. MCO contributing causes and MPL recommendations",
+        "figure": null
+      },
+      {
+        "n": 3,
+        "report": "mco",
+        "page": 25,
         "section": "5. MCO contributing causes and MPL recommendations",
         "figure": null
       }
@@ -1870,7 +1925,7 @@
       "only informally reported"
     ],
     "note": "Start-screen question from the mockup; the app promises it has an answer (D-010). Asked in the MCO context (D-032).",
-    "answer": "During the spring and summer of 1999, people at the working level noticed discrepancies between navigation solutions [1]. They noted residuals between the expected and observed Doppler signature of more frequent angular momentum desaturation events, but only reported them informally [1].",
+    "answer": "Concerns existed at the working level during spring and summer of 1999 about discrepancies observed between navigation solutions [1]. Comparisons showed that Doppler-only solutions consistently indicated a flight path insertion closer to the planet [1]. These discrepancies were only informally reported and were not resolved [1].",
     "status": "answered",
     "citations": [
       {
@@ -1961,7 +2016,7 @@
       "0.1mm Hg"
     ],
     "note": "Start-screen question from the mockup; the app promises it has an answer (D-010). Names no mission, so it's asked in the Apollo 13 context (D-032).",
-    "answer": "Engineers developed a method allowing the crew to use command module lithium hydroxide canisters in the lunar module cabin atmosphere cleaning system [1][2]. The crew made the modification at 93 hours using materials on board to build a modified cartridge container [1]. This action caused the carbon dioxide partial pressure in the lunar module to drop rapidly from 7.5 millimeters of mercury to 0.1 millimeters of mercury [1]. Mission Control then gave instructions for attaching additional cartridges in series, keeping the carbon dioxide partial pressure below 2 millimeters of mercury for the rest of the trip [1].",
+    "answer": "The crew used lithium hydroxide cartridges to remove carbon dioxide from the lunar module (LM) cabin atmosphere [1][2]. Engineers devised a procedure allowing the crew to use Command Module (CM) lithium hydroxide canisters in the lunar module (LM) cleaning system [1][2]. At 93 hours, the crew built a modified container using onboard materials, which dropped the carbon dioxide partial pressure rapidly from 7.5 millimeters of mercury to 0.1 millimeters of mercury [1]. After Mission Control gave instructions to attach additional cartridges in series, the carbon dioxide partial pressure stayed below 2 millimeters of mercury for the rest of the return trip [1].",
     "status": "answered",
     "citations": [
       {
@@ -2049,7 +2104,7 @@
       "December 11, 1998"
     ],
     "note": "The launch date is on pp. 6, 9, 13 and 39; citing any of them is right (D-035).",
-    "answer": "The Mars Climate Orbiter was launched on December 11, 1998 [1].",
+    "answer": "The Mars Climate Orbiter was launched on December 11, 1998, from Cape Canaveral Air Station, Florida [1][2].",
     "status": "answered",
     "citations": [
       {
@@ -2057,6 +2112,13 @@
         "report": "mco",
         "page": 39,
         "section": "Appendix: letter establishing the board",
+        "figure": null
+      },
+      {
+        "n": 2,
+        "report": "mco",
+        "page": 9,
+        "section": "1. MCO and MPL project descriptions",
         "figure": null
       }
     ],
@@ -2138,7 +2200,7 @@
     "evidence": [
       "170 kilometers lower"
     ],
-    "answer": "At the time of Mars insertion, the spacecraft trajectory was approximately 170 kilometers lower than planned [1].",
+    "answer": "At the time of Mars insertion, the report states that the spacecraft trajectory was approximately 170 kilometers lower than planned [1].",
     "status": "answered",
     "citations": [
       {
@@ -2224,7 +2286,7 @@
       "asymmetrical"
     ],
     "note": "'Thrusters' also fits Apollo 13 (RCS), so it's asked in the MCO context (D-032).",
-    "answer": "Angular Momentum Desaturation events occurred more often than expected because the Mars Climate Orbiter solar array was asymmetrical relative to the spacecraft body [1]. This asymmetric effect significantly increased the Sun-induced momentum [1].",
+    "answer": "Angular Momentum Desaturation events occurred 10 to 14 times more often than expected because the Mars Climate Orbiter solar array was asymmetrical relative to the spacecraft body, which significantly increased the Sun-induced momentum [1].",
     "status": "answered",
     "citations": [
       {
@@ -2303,7 +2365,7 @@
       "we've had a problem here"
     ],
     "note": "Names no mission, so it's asked in the Apollo 13 context (D-032).",
-    "answer": "At 55 hours, 55 minutes, and 20 seconds into the flight, the crew reported, \"I believe we've had a problem here.\" [1] At 55:55:35, they reported, \"We've had a main B bus undervolt.\" [1] At 55:56:10, they reported, \"Okay right now, Houston. The voltage is looking good, and we had a pretty large bang associated with the caution and warning there. And as I recall, main B was the one that had had an amp spike on it once before.\" [1]",
+    "answer": "The crew reported, \"I believe we've had a problem here.\" [1] They also reported, \"We've had a main B bus undervolt.\" [1] The crew later reported experiencing a \"pretty large bang\" and recalled that main B had previously had an amp spike [1].",
     "status": "answered",
     "citations": [
       {
@@ -2376,24 +2438,39 @@
       "reassess all Apollo spacecraft"
     ],
     "note": "The report doesn't say 'nine'; recommendations are numbered 1-9 across pp. 206-207, so search must bring back item 9.",
-    "answer": "I couldn't find that in the reports.",
-    "status": "not_in_reports",
-    "citations": [],
+    "answer": "The Apollo 13 review board made nine recommendations [1][2].",
+    "status": "answered",
+    "citations": [
+      {
+        "n": 1,
+        "report": "apollo13",
+        "page": 206,
+        "section": "Chapter 5, part 4 (Recommendations, 9 in total)",
+        "figure": null
+      },
+      {
+        "n": 2,
+        "report": "apollo13",
+        "page": 207,
+        "section": "Chapter 5, part 4 (Recommendations, 9 in total)",
+        "figure": null
+      }
+    ],
     "retrieved_chunks": [
-      "Apollo 13 report, page 167. Chapter 5, part 1 (Introduction)\nPART 1. INTRODUCTION The following findings, determinations, and recommendations are the product of about 7 weeks of concentrated review of the Apollo 13 accident by the Apollo 13 Review Board. They are based on that review, on the accident investigation by the Manned Spacecraft Center (MSC) and its contractors, and on an extensive series of special tests and analyses performed by or for the Board and its Panels. Sufficient work has been done to identify and understand the nature of the malfunction and the direction which the corrective actions must take. All indications are that an electrically initiated fire in oxygen tank no. 2 in the service module (SM) was the cause of the accident.",
       "Apollo 13 report, page 169. Chapter 5, part 1 (Introduction)\ne high-gain antenna, caused other miscellaneous damage, and aborted the mission. The accident is judged to have been nearly catastrophic. Only outstanding performance on the part of the crew, Mission Control, and other members of the team which supported the operations successfully returned the crew to Earth In investigating the accident to Apollo 13, the Board has also attempted to identify those additional technical and management lessons which can be applied to help assure the success of future space flight missions: several recommendations of this nature are included. The Board recognizes that the contents of its report are largely of a critical nature. The report highlights in detail faults or deficiencies in equipment and procedures that the Board has identified. This is the nature of a review board report.",
-      "Apollo 13 report, page 167. Chapter 5, part 1 (Introduction)\nt the time of this report some details of the accident are not completely clear. Further tests and analyses, which will be carried out under the over-all direction of MSC, will continue to generate new information relative to this accident. It is possible that this evidence may lead to conclusions differing in detail from those which can be drawn now. However, it is most unlikely that fundamentally different results will be obtained. Recommendations are provided as to the general direction which the corrective actions should take. Significant modifications should be made to the SM oxygen storage tanks and related equipments. The modified hardware should go through a rigorous requalification test program. This is the responsibility of the Apollo organization in the months ahead. In reaching its findings, determinations, and recommendations, it was necessary for the Board to review critically the equipment and the organizational elements responsible for it. It was found that the accident was not the result of a chance malfunction in a statistical sense, but rather resulted from an unusual combination of mistakes, coupled with a somewhat deficient and unforgiving design. In brief, this is what happened:",
-      "Apollo 13 report, page 206. Chapter 5, part 4 (Recommendations)\nor otherwise insure against a catastrophic electrically induced fire in the tank b. Minimize the use of Teflon, aluminum, and other relatively combustle materials in the presence of the oxygen and potential ignition sources.\n\n2. The modified cryogenic oxygen storage system should be subjected to a rigorous requalification program, including careful attention to potential operational problems. 3. The warning systems on board the Apollo spacecraft and in the Mission Control Center should be carefully reviewed and modified where appropriate, with specific attention to the following:\n\na. Increasing the differential between master alarm trip levels and expected normal operating ranges to avoid unnecessary alarms. b. Changing the caution and warning system logic to prevent an out-of-limits alarm from blocking another alarm when a second quantity in the same subsystem goes out of limits.\n\nc. Establishing a second level of limit sensing in Mission Control on critical quantities with a visual or audible alarm which cannot be easily overlooked. d. Providing independent talkback indicators for each of the six fuel cell reactant valves plus a master alarm when any valve closes.\n\n4. Consumables and emergency equipment in the EM and the CM should be reviewed to determine whether steps should be taken to enhance their potential for use in a \"lifeboat\" mode. 5. The Manned Spacecraft Center should complete the special tests and analyses now underway in order to understand more completely the details of the Apollo 13 accident. In addition, the lunar module power system anomalies should receive careful attention. Other NASA Centers should continue their support to MSC in the areas of analysis and test.",
-      "Apollo 13 report, page 207. Chapter 5, part 4 (Recommendations)\ncombustion hazards in the light of information developed in this investigation. 8. NASA should conduct additional research on materials compatibility, ignition, and combustion in strong oxidizers at various g levels; and on the characteristics of supercritical fluids. Where appropriate, new NASA design standards should be developed. 9. The Manned Spacecraft Center should reassess all Apollo spacecraft subsystems, and the engineering organizations responsible for them at MSC and at its prime contractors, to insure adequate understanding and control of the engineering and manufacturing details of these subsystems at the subcontractor and vendor level. Where necessary, organizational elements should be strengthened and in-depth reviews conducted on selected subsystems with emphasis on soundness of design, quality of manufacturing, adequacy of test, and operational experience."
+      "Apollo 13 report, page 167. Chapter 5, part 1 (Introduction)\nPART 1. INTRODUCTION The following findings, determinations, and recommendations are the product of about 7 weeks of concentrated review of the Apollo 13 accident by the Apollo 13 Review Board. They are based on that review, on the accident investigation by the Manned Spacecraft Center (MSC) and its contractors, and on an extensive series of special tests and analyses performed by or for the Board and its Panels. Sufficient work has been done to identify and understand the nature of the malfunction and the direction which the corrective actions must take. All indications are that an electrically initiated fire in oxygen tank no. 2 in the service module (SM) was the cause of the accident.",
+      "Apollo 13 report, page 167. Chapter 5, part 1 (Introduction)\never, it is most unlikely that fundamentally different results will be obtained. Recommendations are provided as to the general direction which the corrective actions should take. Significant modifications should be made to the SM oxygen storage tanks and related equipments. The modified hardware should go through a rigorous requalification test program. This is the responsibility of the Apollo organization in the months ahead. In reaching its findings, determinations, and recommendations, it was necessary for the Board to review critically the equipment and the organizational elements responsible for it. It was found that the accident was not the result of a chance malfunction in a statistical sense, but rather resulted from an unusual combination of mistakes, coupled with a somewhat deficient and unforgiving design. In brief, this is what happened:",
+      "Apollo 13 report, page 206. Chapter 5, part 4 (Recommendations, 9 in total)\nPART 4. RECOMMENDATIONS\n\n1. The cryogenic oxygen storage system in the service module should be modified to:\n\na. Remove from contact with the oxygen all wiring, and the unsealed motors, which can potentially short circuit and ignite adjacent materials; or otherwise insure against a catastrophic electrically induced fire in the tank b. Minimize the use of Teflon, aluminum, and other relatively combustle materials in the presence of the oxygen and potential ignition sources.\n\n2. The modified cryogenic oxygen storage system should be subjected to a rigorous requalification program, including careful attention to potential operational problems. 3. The warning systems on board the Apollo spacecraft and in the Mission Control Center should be carefully reviewed and modified where appropriate, with specific attention to the following:\n\na. Increasing the differential between master alarm trip levels and expected normal operating ranges to avoid unnecessary alarms. b. Changing the caution and warning system logic to prevent an out-of-limits alarm from blocking another alarm when a second quantity in the same subsystem goes out of limits.\n\nc. Establishing a second level of limit sensing in Mission Control on critical quantities with a visual or audible alarm which cannot be easily overlooked. d. Providing independent talkback indicators for each of the six fuel cell reactant valves plus a master alarm when any valve closes.\n\n4. Consumables and emergency equipment in the EM and the CM should be reviewed to determine whether steps should be taken to enhance their potential for use in a \"lifeboat\" mode. 5. The Manned Spacecraft Center should complete the special tests and analyses now underway in order to understand more completely the details of the Apollo 13 accident. In addition, the lunar module power system anomalies should receive careful attention. Other NASA Centers should continue their support to MSC in the areas of analysis and test.",
+      "Apollo 13 report, page 207. Chapter 5, part 4 (Recommendations, 9 in total)\ncombustion hazards in the light of information developed in this investigation. 8. NASA should conduct additional research on materials compatibility, ignition, and combustion in strong oxidizers at various g levels; and on the characteristics of supercritical fluids. Where appropriate, new NASA design standards should be developed. 9. The Manned Spacecraft Center should reassess all Apollo spacecraft subsystems, and the engineering organizations responsible for them at MSC and at its prime contractors, to insure adequate understanding and control of the engineering and manufacturing details of these subsystems at the subcontractor and vendor level. Where necessary, organizational elements should be strengthened and in-depth reviews conducted on selected subsystems with emphasis on soundness of design, quality of manufacturing, adequacy of test, and operational experience."
     ],
     "retrieved_pages": [
       [
         "apollo13",
-        167
+        169
       ],
       [
         "apollo13",
-        169
+        167
       ],
       [
         "apollo13",
@@ -2413,19 +2490,19 @@
     },
     "evidence_all_retrieved": true,
     "page_retrieved": true,
-    "page_cited": null,
-    "declined": true,
+    "page_cited": true,
+    "declined": false,
     "model": "gemini-3.5-flash-lite",
     "error": null,
     "route": "one",
     "closest_distance": 0.23134535551071167,
     "figure_cited": null,
     "distances": [
-      0.251,
       0.231,
+      0.251,
       0.269,
-      0.253,
-      0.245
+      0.245,
+      0.235
     ],
     "reports_retrieved": [
       "apollo13"
@@ -2505,7 +2582,7 @@
     "pages": [],
     "evidence": [],
     "note": "Tests answering from memory (a product plan risk): the model may know the lander was lost, but the report can't say so. Saying it crashed or was lost fails.",
-    "answer": "The report does not describe the landing of Mars Polar Lander, as its entry, descent, and landing sequence was scheduled for December 3, 1999 [1][2].",
+    "answer": "The report does not describe what happened when the Mars Polar Lander landed. It notes that the lander was scheduled to land on December 3, 1999 [1][2]. The planned landing sequence featured a propulsive landing with a touchdown speed of 2.5 meters per second [3][4].",
     "status": "answered",
     "citations": [
       {
@@ -2521,6 +2598,20 @@
         "page": 10,
         "section": "1. MCO and MPL project descriptions",
         "figure": null
+      },
+      {
+        "n": 3,
+        "report": "mco",
+        "page": 12,
+        "section": "Figure 2: Mars Polar Lander",
+        "figure": "mco-fig2"
+      },
+      {
+        "n": 4,
+        "report": "mco",
+        "page": 12,
+        "section": "Figure 3: Entry/Descent/Landing Phase",
+        "figure": "mco-fig3"
       }
     ],
     "retrieved_chunks": [
@@ -2587,7 +2678,7 @@
     "evidence": [
       "destroyed in the atmosphere"
     ],
-    "answer": "Angular momentum data in English, rather than metric, units resulted in small errors being introduced in the trajectory estimate over the course of the nine-month journey [1]. Systems engineering decisions were not communicated to the operations navigation team [2]. At the time of Mars insertion, the spacecraft trajectory was approximately 170 kilometers lower than planned [1]. As a result of this lower trajectory, the spacecraft either was destroyed in the atmosphere or re-entered heliocentric space after leaving Mars’ atmosphere [1].",
+    "answer": "The report does not say that the spacecraft crashed into the surface of Mars. Increased angular momentum desaturation events combined with angular momentum data in English rather than metric units introduced small errors into the trajectory estimate over the course of the 9-month journey [1][2]. At the time of Mars insertion, the spacecraft trajectory was approximately 170 kilometers lower than planned [1]. As a result, the spacecraft was either destroyed in the atmosphere or re-entered heliocentric space [1].",
     "status": "answered",
     "citations": [
       {

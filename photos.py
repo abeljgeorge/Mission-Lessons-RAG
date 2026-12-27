@@ -47,6 +47,11 @@ def prepare(data):
         picture = Image.open(io.BytesIO(data))
         if picture.width * picture.height > MAX_PIXELS:
             raise UnreadablePhotoError("the picture is too large")
+        # Made smaller first: a 48-megapixel phone photo takes 200 MB at full size (D-062).
+        picture.draft("RGB", (MAX_SIDE, MAX_SIDE))  # JPEG only: opens it at a half, a quarter or an eighth
+        if picture.mode not in ("L", "RGB", "RGBA"):
+            picture = picture.convert("RGBA")
+        picture.thumbnail((MAX_SIDE, MAX_SIDE))
         picture = ImageOps.exif_transpose(picture).convert("RGBA")
     except UnreadablePhotoError:
         raise
@@ -55,7 +60,6 @@ def prepare(data):
     # A transparent diagram would turn black without a white page behind it.
     page = Image.new("RGB", picture.size, "white")
     page.paste(picture, mask=picture.getchannel("A"))
-    page.thumbnail((MAX_SIDE, MAX_SIDE))
     out = io.BytesIO()
     page.save(out, "JPEG", quality=88)
     return out.getvalue()
@@ -70,23 +74,19 @@ def details(picture):
     return np.float32([p.pt for p in points]).reshape(-1, 2), looks, grey.shape
 
 
-_details_lock = threading.Lock()
-
-
-def figure_details(figure_ids):
-    """{figure id: details} for the figures in the index. Takes a second or two, once per process."""
-    with _details_lock:  # two readers at once shouldn't both do the work
-        return _figure_details(tuple(sorted(figure_ids)))
+# Finding a picture's details briefly takes about 200 MB, so it's done for one picture at a time: the host
+# guarantees 690 MB (D-062).
+_one_at_a_time = threading.Lock()
 
 
 @lru_cache(maxsize=1)
-def _figure_details(figure_ids):
+def figure_details(figure_ids):
+    """{figure id: details} for a tuple of figures. Takes about 5 seconds, once per process."""
     def read(figure_id):
         with Image.open(figure_image(figure_id)) as picture:
             return details(picture)
 
-    with ThreadPoolExecutor(4) as pool:
-        return dict(zip(figure_ids, pool.map(read, figure_ids)))
+    return {figure_id: read(figure_id) for figure_id in figure_ids}
 
 
 def matching_places(photo, figure):
@@ -128,10 +128,11 @@ def _possible(fit, size):
 
 def rank_figures(figure_ids, photo):
     """[(matching places, figure id)], best first."""
-    mine = details(Image.open(io.BytesIO(photo)))
-    figures = figure_details(figure_ids)
-    with ThreadPoolExecutor(4) as pool:
-        scores = pool.map(lambda f: matching_places(mine, figures[f]), figures)
+    with _one_at_a_time:
+        mine = details(Image.open(io.BytesIO(photo)))
+        figures = figure_details(tuple(sorted(figure_ids)))
+        with ThreadPoolExecutor(4) as pool:
+            scores = list(pool.map(lambda f: matching_places(mine, figures[f]), figures))
     return sorted(((n, f) for n, f in zip(scores, figures)), reverse=True)
 
 

@@ -6132,7 +6132,7 @@
   "text": "PART 4. RECOMMENDATIONS",
   "pdf_page": 206,
   "score": 1.0,
-  "section": "Chapter 5, part 4 (Recommendations)",
+  "section": "Chapter 5, part 4 (Recommendations, 9 in total)",
   "chapter": 5,
   "part": 4,
   "finding": null
@@ -6141,7 +6141,7 @@
   "text": "1. The cryogenic oxygen storage system in the service module should be modified to:",
   "pdf_page": 206,
   "score": 1.0,
-  "section": "Chapter 5, part 4 (Recommendations)",
+  "section": "Chapter 5, part 4 (Recommendations, 9 in total)",
   "chapter": 5,
   "part": 4,
   "finding": null
@@ -6150,7 +6150,7 @@
   "text": "a. Remove from contact with the oxygen all wiring, and the unsealed motors, which can potentially short circuit and ignite adjacent materials; or otherwise insure against a catastrophic electrically induced fire in the tank",
   "pdf_page": 206,
   "score": 1.0,
-  "section": "Chapter 5, part 4 (Recommendations)",
+  "section": "Chapter 5, part 4 (Recommendations, 9 in total)",
   "chapter": 5,
   "part": 4,
   "finding": null
@@ -6159,7 +6159,7 @@
   "text": "b. Minimize the use of Teflon, aluminum, and other relatively combustle materials in the presence of the oxygen and potential ignition sources.",
   "pdf_page": 206,
   "score": 0.85,
-  "section": "Chapter 5, part 4 (Recommendations)",
+  "section": "Chapter 5, part 4 (Recommendations, 9 in total)",
   "chapter": 5,
   "part": 4,
   "finding": null
@@ -6168,7 +6168,7 @@
   "text": "2. The modified cryogenic oxygen storage system should be subjected to a rigorous requalification program, including careful attention to potential operational problems.",
   "pdf_page": 206,
   "score": 0.85,
-  "section": "Chapter 5, part 4 (Recommendations)",
+  "section": "Chapter 5, part 4 (Recommendations, 9 in total)",
   "chapter": 5,
   "part": 4,
   "finding": null
@@ -6177,7 +6177,7 @@
   "text": "3. The warning systems on board the Apollo spacecraft and in the Mission Control Center should be carefully reviewed and modified where appropriate, with specific attention to the following:",
   "pdf_page": 206,
   "score": 1.0,
-  "section": "Chapter 5, part 4 (Recommendations)",
+  "section": "Chapter 5, part 4 (Recommendations, 9 in total)",
   "chapter": 5,
   "part": 4,
   "finding": null
@@ -6186,7 +6186,7 @@
   "text": "a. Increasing the differential between master alarm trip levels and expected normal operating ranges to avoid unnecessary alarms.",
   "pdf_page": 206,
   "score": 1.0,
-  "section": "Chapter 5, part 4 (Recommendations)",
+  "section": "Chapter 5, part 4 (Recommendations, 9 in total)",
   "chapter": 5,
   "part": 4,
   "finding": null
@@ -6195,7 +6195,7 @@
   "text": "b. Changing the caution and warning system logic to prevent an out-of-limits alarm from blocking another alarm when a second quantity in the same subsystem goes out of limits.",
   "pdf_page": 206,
   "score": 1.0,
-  "section": "Chapter 5, part 4 (Recommendations)",
+  "section": "Chapter 5, part 4 (Recommendations, 9 in total)",
   "chapter": 5,
   "part": 4,
   "finding": null
@@ -6204,7 +6204,7 @@
   "text": "c. Establishing a second level of limit sensing in Mission Control on critical quantities with a visual or audible alarm which cannot be easily overlooked.",
   "pdf_page": 206,
   "score": 1.0,
-  "section": "Chapter 5, part 4 (Recommendations)",
+  "section": "Chapter 5, part 4 (Recommendations, 9 in total)",
   "chapter": 5,
   "part": 4,
   "finding": null
@@ -6213,7 +6213,7 @@
   "text": "d. Providing independent talkback indicators for each of the six fuel cell reactant valves plus a master alarm when any valve closes.",
   "pdf_page": 206,
   "score": 1.0,
-  "section": "Chapter 5, part 4 (Recommendations)",
+  "section": "Chapter 5, part 4 (Recommendations, 9 in total)",
   "chapter": 5,
   "part": 4,
   "finding": null
@@ -6222,7 +6222,7 @@
   "text": "4. Consumables and emergency equipment in the EM and the CM should be reviewed to determine whether steps should be taken to enhance their potential for use in a \"lifeboat\" mode.",
   "pdf_page": 206,
   "score": 0.69,
-  "section": "Chapter 5, part 4 (Recommendations)",
+  "section": "Chapter 5, part 4 (Recommendations, 9 in total)",
   "chapter": 5,
   "part": 4,
   "finding": null
@@ -6231,7 +6231,7 @@
   "text": "5. The Manned Spacecraft Center should complete the special tests and analyses now underway in order to understand more completely the details of the Apollo 13 accident. In addition, the lunar module power system anomalies should receive careful attention. Other NASA Centers should continue their support to MSC in the areas of analysis and test.",
   "pdf_page": 206,
   "score": 1.0,
-  "section": "Chapter 5, part 4 (Recommendations)",
+  "section": "Chapter 5, part 4 (Recommendations, 9 in total)",
   "chapter": 5,
   "part": 4,
   "finding": null
@@ -6240,7 +6240,7 @@
   "text": "6. Whenever significant anomalies occur in critical subsystems during final preparation for launch, standard procedures should require a presentation of all prior anomalies on that particular piece of equipment, including those which have previously been corrected or explained. Furthermore, critical decisions involving the flightworthiness of subsystems should require the presence and full participation of an expert who is intimately familiar with the details of that subsystem.",
   "pdf_page": 207,
   "score": 0.86,
-  "section": "Chapter 5, part 4 (Recommendations)",
+  "section": "Chapter 5, part 4 (Recommendations, 9 in total)",
   "chapter": 5,
   "part": 4,
   "finding": null
@@ -6249,7 +6249,7 @@
   "text": "7. NASA should conduct a thorough reexamination of all of its spacecraft, launch vehicle, and ground systems which contain high-density oxygen, or other strong oxidizers, to identify and evaluate potential combustion hazards in the light of information developed in this investigation.",
   "pdf_page": 207,
   "score": 1.0,
-  "section": "Chapter 5, part 4 (Recommendations)",
+  "section": "Chapter 5, part 4 (Recommendations, 9 in total)",
   "chapter": 5,
   "part": 4,
   "finding": null
@@ -6258,7 +6258,7 @@
   "text": "8. NASA should conduct additional research on materials compatibility, ignition, and combustion in strong oxidizers at various g levels; and on the characteristics of supercritical fluids. Where appropriate, new NASA design standards should be developed.",
   "pdf_page": 207,
   "score": 1.0,
-  "section": "Chapter 5, part 4 (Recommendations)",
+  "section": "Chapter 5, part 4 (Recommendations, 9 in total)",
   "chapter": 5,
   "part": 4,
   "finding": null
@@ -6267,7 +6267,7 @@
   "text": "9. The Manned Spacecraft Center should reassess all Apollo spacecraft subsystems, and the engineering organizations responsible for them at MSC and at its prime contractors, to insure adequate understanding and control of the engineering and manufacturing details of these subsystems at the subcontractor and vendor level. Where necessary, organizational elements should be strengthened and in-depth reviews conducted on selected subsystems with emphasis on soundness of design, quality of manufacturing, adequacy of test, and operational experience.",
   "pdf_page": 207,
   "score": 0.95,
-  "section": "Chapter 5, part 4 (Recommendations)",
+  "section": "Chapter 5, part 4 (Recommendations, 9 in total)",
   "chapter": 5,
   "part": 4,
   "finding": null

@@ -489,3 +489,40 @@ Template:
   - The reader sees their picture next to the matched figure, so they can judge the match.
   - A declined photo is logged with its question and the reason only, never the picture.
 - Not chosen: sending the photo to the answer model (it could read things wrongly, and the answer couldn't be checked against the report).
+
+## D-060. How the wrong answers were fixed: a reasoning step, and rules next to the question
+- Date: 2026-12-26 · Stage: 7 · Status: Decided.
+- Decision:
+  - The answer model reasons before it writes (`ANSWER_THINKING = "MEDIUM"`). Same model, same free limits. It adds about 2 seconds to an answer.
+  - Three checks are placed right after the question (`LAST_CHECKS`): what the question takes for granted, the timing of events, and totals given in a heading.
+  - New rules in the instructions: a picture is described from its own excerpt only; "tank location" on a label doesn't mean the tank is there; use a figure that shows what was asked; for "how did it go unnoticed", cover the checks that should have caught it.
+  - The section name of the Apollo 13 recommendations now gives their number, "Recommendations, 9 in total". `ingest.py` counts them from the report's own numbering, and stops if they aren't in order.
+  - With a photo, other figures aren't given to the answer model.
+- Why: each mistake was asked 5 times before and after, with `eval/repeat.py`, because they come and go.
+
+  | Test | Before | Rules only | Rules and reasoning |
+  | --- | --- | --- | --- |
+  | t07, 8-hour emptying put "during" the countdown test | wrong in 2 of 5 | wrong in 4, then 3 of 5 | right in 5 of 5 |
+  | t27, number of recommendations | declined in 5 of 5 | nine in 5 of 5 | nine in 5 of 5 |
+  | t30, corrects "crash into the surface" | 0 of 5 | 2 of 5 | 5 of 5 |
+
+  - On t07, the MINIMAL and LOW levels still made the mistake. MEDIUM got it right in 4 of 4 trial runs.
+- Not chosen: more wording against the t07 mistake (tried twice, no better); changing the report's text; a second model call to check each answer (twice the requests); the HIGH level (slower, and MEDIUM was enough).
+
+## D-061. Embeddings of the offered questions are saved in a file
+- Date: 2026-12-26 · Stage: 7 · Status: Decided.
+- Decision: `data/question_embeddings.npz` holds the embeddings of the questions the app offers, their search wording and the text that ranks summary passages. `rag_system.embed_texts` looks there first. `tools/save_question_embeddings.py` makes the file, and must be run again after changing `questions.py`, `OVERVIEW_QUERY` or the embedding model.
+- Why: the free tier allows 1,000 embedding requests a day. Each start of the app used 17, and each offered question one more. Now they use none.
+- If the file is missing or was made with another model, the app embeds the texts as before.
+
+## D-062. Memory limits for photos
+- Date: 2026-12-26 · Stage: 7 · Status: Decided.
+- Decision: one photo is processed at a time, figures are prepared one after another, and a large photo is made smaller while it's opened.
+- Why: Streamlit Community Cloud guarantees 690 MB (2.7 GB at most). The first photo took the app to 993 MB. Now the highest is 637 MB, with a 48-megapixel photo. Normal use is about 410 MB. Measured on Windows, so it has to be checked again once the app is online.
+- Cost: the first photo after a start takes about 5 seconds, and photos sent at the same moment wait for each other, under 1 second each.
+
+## D-063. "MCC" is written out in the descriptions of figures 4-14 and 4-15
+- Date: 2026-12-27 · Stage: 7 · Status: Decided (owner approved 2026-12-27).
+- Decision: the two descriptions now say "midcourse correction" next to MCC, MCC-5 and MCC-7. The list of labels stays exactly as printed. The two figures were embedded again.
+- Why: the report uses MCC for two things, Mission Control Center and midcourse correction. In 1 of 5 answers about the route (f20), the MCC in figure 4-14 was explained as Mission Control Center. Chapter 3 of the report calls the last one "a final midcourse correction (MCC-7)". After the change, 9 of 9 answers got it right.
+- Not chosen: a rule about MCC in the instructions (it belongs to two figures, not to every answer).
