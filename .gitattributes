@@ -1,0 +1,3 @@
+# Never change line endings in these: the index would break.
+chroma_db/** binary
+*.npz binary

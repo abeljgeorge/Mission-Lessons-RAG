@@ -177,7 +177,7 @@ Template:
 - Also: `load_collection` treats an empty collection as not built, because an interrupted build leaves one behind.
 
 ## D-027. Don't commit the index until deploy
-- Date: 2026-12-22 · Stage: 1 · Status: Decided (changes the rule inherited from RAG Policy Assistant)
+- Date: 2026-12-22 · Stage: 1 · Status: Done: the index is committed since 2026-12-27 (D-068). Decided (changes the rule inherited from RAG Policy Assistant)
 - Decision: `chroma_db/` is in `.gitignore` until stage 7, when the deployed app needs it. What it's built from is committed: the PDFs, `config.py`, `ingest.py` and the chunks in `data/processed/`.
 - Why: the index is a 6 MB binary file that changes with every rebuild (stage 2 adds Apollo 13, stage 5 adds figures). Committing each version would bloat the repo history with copies nobody can diff. Anyone can rebuild it with `python ingest.py`.
 
@@ -559,3 +559,13 @@ Template:
 - Why: 3 of 75 test questions failed through all 5 tries on 2026-12-27. With 60 seconds for each request, a reader could have waited over 5 minutes, then seen "something went wrong" and had to enter everything again. 30 normal answers took 1.9 to 8.3 seconds, so 20 seconds is plenty.
 - Cost: questions still fail while Gemini is overloaded for longer than this. Building the index keeps the 60 seconds.
 - Not chosen: a second model as a backup (its answers haven't been graded, D-048); more tries (a longer wait, and failed tries count against the daily limit, D-041); billing (owner stays on the free tier).
+
+## D-068. The index is on GitHub, and is sent again only after a rebuild
+- Date: 2026-12-27 · Stage: 7 · Status: Decided (owner approved adding it). Ends the wait in D-027.
+- Decision:
+  - `chroma_db/` (15 MB) is committed, because Streamlit Community Cloud runs the app from GitHub. It holds only the 774 passages and figure descriptions, and their embeddings.
+  - It's committed again only after `python ingest.py` changes it. Using the app also changes two of its files, without changing any passage. Those changes are undone with `git restore chroma_db`.
+  - `.gitattributes` marks it as binary, so git never touches its line endings.
+  - `numpy` and `pillow` now have fixed versions too, so the online app runs what was tested.
+  - Python 3.14 online, the version all tests ran on. It can't be changed later without creating the app again.
+- Not chosen: building the index online at each start (774 of the 1,000 free embedding requests a day); hiding the changes from git with a local setting (a real rebuild could then be forgotten).

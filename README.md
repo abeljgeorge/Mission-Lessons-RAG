@@ -67,6 +67,7 @@ You can also add a photo or screenshot of a figure. The app compares its small d
 - [Product plan](docs/product-plan.md): what it does and doesn't do
 - [Build plan](docs/BUILD_PLAN.md): stages, tasks and tests
 - [Decisions](docs/DECISIONS.md): every decision and why
+- [Put it online](docs/DEPLOY.md): steps for Streamlit Community Cloud
 - [Build log](docs/BUILD_LOG.md): what was done in each session
 - [Test results](docs/eval-results.md): 50 tests, every miss and what the results don't show
 

@@ -8,7 +8,7 @@ python-dotenv==1.2.4
 pypdfium2==5.16.0
 # Compares a reader's photo with the reports' figures (D-056). Headless: no window system needed.
 opencv-python-headless==5.1.0.95
-numpy
-pillow
+numpy==2.5.5
+pillow==13.0.0
 # Newer SQLite for ChromaDB on Linux; no Windows build, so skipped locally.
 pysqlite3-binary; sys_platform == "linux"

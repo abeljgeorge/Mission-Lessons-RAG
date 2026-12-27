@@ -15,6 +15,19 @@ Template:
 
 ---
 
+## 2026-12-27 · Stage 7: ready to go online
+
+- **Done:**
+  - The search index is on GitHub (D-068), with fixed versions of `numpy` and `pillow`.
+  - [DEPLOY.md](DEPLOY.md): steps for the owner to create the app on Streamlit Community Cloud, and what to check afterwards.
+- **Tests:**
+  - A fresh copy of the repo, with the Gemini key only in Streamlit's Secrets: screen checks 20 of 20, upload checks 15 of 15.
+  - All required packages have ready-made versions for Debian 11, which Streamlit's servers run, on Python 3.12 and 3.14. OpenCV needs no extra system packages. The app itself has only been run on Windows with Python 3.14.
+  - The index holds nothing but the 774 passages and descriptions: no keys, addresses or file paths from this computer.
+- **Found:** the owner looked at the right Sheet. The second test row arrived; the first never did, though the script answered "ok". The cause isn't known. The checks in DEPLOY.md include a new row.
+- **Decisions:** D-068. D-027 marked.
+- **Next:** the owner creates the app. Then check it online: a new row in the Sheet, a photo straight from a phone, and memory (launch queue item 8).
+
 ## 2026-12-27 · Stage 7: busy Gemini, faster first photo, test report
 
 - **Done:**
