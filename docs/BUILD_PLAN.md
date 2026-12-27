@@ -210,6 +210,8 @@ Everything that has to be fixed or checked before launch, most important first. 
 - [x] 2. **f05**, the service module with its panel off: describes the foil on the removed panel (figure 4-8) as the inside of the bay. *(Fixed: 5 of 5 runs (D-060). It also no longer says that the in-flight photo shows oxygen tank 2.)*
 - [x] 3. **t27**, how many recommendations the Apollo 13 board made: declines. The answer is nine. *(Fixed: 5 of 5 runs (D-060).)*
 - [x] 4. Run each fixed question at least 5 times. t07 comes and goes, so one good run proves nothing. *(Done with `eval/repeat.py`.)*
+- [x] 10. **Figure 4-14**, the route: 1 of 6 answers to a photo of it called the engine burn at 79:28 "a landing event". Make the description clearer: "an engine burn at PC + 2 hr (79:28) to move the landing point to the Pacific". *(Done (D-065): 0 of 7 answers.)*
+- [x] 11. **Stray words** in an answer, seen twice: "in Regents atmosphere" (t30) and "path around crystalline phases" (figure 4-14). Find out how often it happens and stop it. *(The app now checks for them and asks again (D-064). The cause isn't known: watch the log.)*
 
 **Weak answers (true, but not the best answer)**
 
@@ -218,9 +220,11 @@ Everything that has to be fixed or checked before launch, most important first. 
 **Before it goes online**
 
 - [x] 6. Save the embeddings of the offered questions in a file. Now each start makes them again, out of 1,000 free requests a day. *(Done (D-061).)*
-- [ ] 7. Try 5 to 10 real phone photos of figures, on paper and on a screen. The 20 image tests are made by code. *(Needs the owner's phone.)*
+- [x] 7. Try 5 to 10 real phone photos of figures, on paper and on a screen. The 20 image tests are made by code. *(8 photos of a screen: 8 of 8 right. No paper copies to try.)*
 - [ ] 8. Check that the app with photo matching fits in the memory Streamlit Community Cloud gives. *(Highest use 637 MB on this computer; 690 MB is guaranteed (D-062). Check again once online.)*
 - [ ] 9. Confirm that the test row in the unanswered-questions Google Sheet looks right, then delete it. *(Owner.)*
+- [ ] 12. Make the first photo after a start faster. It took 6 to 15 seconds here, and the online computer may be slower.
+- [ ] 13. When Gemini is overloaded, a question can fail after 5 tries. It happened to 3 of 75 test questions on 2026-12-27. Check what the reader sees, and how long they wait.
 
 **Exit test (from the product plan):** 0 invented facts, 27 of 30 typed questions fully correct, 18 of 20 images matched, page or figure reference correct in 9 of 10 answers, every unanswerable question and unrelated photo declined.
 

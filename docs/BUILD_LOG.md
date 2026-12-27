@@ -15,6 +15,52 @@ Template:
 
 ---
 
+## 2026-12-27 · Stage 7: stray words and the route figure
+
+- **Done:**
+  - An answer with a word that doesn't belong is asked for once more (`stray_words.py`, `data/everyday_words.txt`, D-064).
+  - The description of figure 4-14 explains "PC + 2 hr" as an engine burn, approved by the owner (D-065). 1 figure embedded again; the index still holds 774.
+- **Tests, all rerun after the changes:**
+
+  | Test set | Result |
+  | --- | --- |
+  | 30 typed tests | 30 of 30, no wrong details. Evidence 23 of 23, right page cited in 25 of 25 |
+  | 20 image tests | 20 of 20 |
+  | 25 figure questions | 25 of 25, no wrong details. Figure and right page cited 24 of 25 (f08, as before) |
+  | 8 phone photos | 8 of 8, with 14 answers to the 7 figures read |
+  | Screen and upload checks | 20 of 20 and 15 of 15 |
+
+  - A photo of figure 4-14 without a question: "landing event" in 0 of 7 answers, before 1 of 6.
+  - No stray words in any answer. The check asked again 3 times, each for an ordinary word (nearby, initializing, stood), now on the list.
+- **Found:** t11, t12 and i08 got no answer in the main run, because Gemini was overloaded (503) through all 5 tries. They passed when run again. A reader would have seen an error message, so it's in the launch queue.
+- **Decisions:** D-064, D-065.
+- **Next:** launch queue items 5, 8, 9, 12 and 13, then `docs/eval-results.md`.
+
+## 2026-12-27 · Stage 7: real phone photos
+
+- **Done:** the owner took 8 phone photos of a laptop screen showing the reports. Each was asked about twice, once without a question and once with one. The photos stay out of git (`data/phone_photos/` is in `.gitignore`), because they show a room and a screen.
+- **Tests: 8 of 8 had the right outcome.** A match needs at least 12 matching places (D-057).
+
+  | Photo | Result | Matching places |
+  | --- | --- | --- |
+  | Apollo 13 page 8, straight on | right figure | 240 |
+  | Apollo 13 page 112, figure 4-1, angled | right figure | 54 |
+  | Apollo 13 page 120, figure 4-6, straight on | right figure | 392 |
+  | Apollo 13 page 157, figure 4-14, from further away | right figure | 48 |
+  | Apollo 13 page 159, figure 4-16, cut off | right figure | 127 |
+  | Apollo 13 page 162, figure 4-19, angled | right figure | 30 |
+  | Mars Climate Orbiter page 14, figure 4 | right figure | 105 |
+  | Apollo 13 page 176, text only | declined | 4 |
+
+  - The files were 1280 pixels high, so they were probably made smaller when they were sent to the computer. Full-size photos straight from a phone are still to be tried, once the app is online.
+- **Found:**
+  - **Wrong detail:** one answer about figure 4-14 said it marks "a landing event at 79:28". That was the engine burn that moved the landing point to the Pacific (page 202). The description says "PC + 2 hr for a Pacific landing (79:28)". It came up in 1 of 6 answers. With clearer wording, tried without changing the approved text, 0 of 5 had it. That's too few to prove a fix.
+  - **Stray words:** 1 of those answers said "path around crystalline phases". On 2026-12-26, t30 had "in Regents atmosphere". It's rare, and the cause isn't known.
+  - The first photo after a start took 6 to 15 seconds, not the 5 in D-062. Later ones took 0.4 to 1.7 seconds.
+  - The report gives two speeds for the 79:28 burn: 860.5 fps in chapter 3, and 81 fps on page 202. The app says 81, as page 202 does. Checked on the PDF page: it isn't a reading error.
+- **Decisions:** none.
+- **Next:** launch queue items 10 to 12.
+
 ## 2026-12-27 · Stage 7: launch queue, all tests rerun
 
 - **Done:**

@@ -12,6 +12,7 @@ from google import genai
 from google.genai import errors
 from google.genai import types
 
+import stray_words
 from search import KeywordIndex, chunk_body, fuse, route_question
 from config import (
     ANSWER_THINKING,
@@ -257,13 +258,9 @@ def answer_query(collection, query, trace=None, mission=None, search_text=None, 
     contents = f"{excerpts}\n{note}\nQuestion: {query}\n{LAST_CHECKS}"
 
     started = time.perf_counter()
-    raw, model = _generate(contents)
+    status, text, model, stray = _write_answer(contents, collection, query)
     result["model"] = model
-    try:
-        reply = json.loads(raw)
-        status, text = reply["status"], join_sentences(reply.get("sentences") or [])
-    except (ValueError, KeyError, TypeError, AttributeError):
-        logging.warning("Answer model returned something that isn't the expected JSON: %r", raw[:300])
+    if status == "error":
         _trace(trace, "generate", started, model=model, status="error")
         return {**result, "answer": ERROR_MESSAGE, "status": "error"}
 
@@ -281,8 +278,41 @@ def answer_query(collection, query, trace=None, mission=None, search_text=None, 
         if dropped:
             logging.warning("Dropped citation markers that point to no excerpt: %s", dropped)
     _trace(trace, "generate", started, model=model, status=result["status"],
-           citations=len(result["citations"]))
+           citations=len(result["citations"]), stray_words=stray)
     return result
+
+
+def _read_reply(raw):
+    """(status, text) from the answer model's JSON, or ("error", "") if it isn't what was asked for."""
+    try:
+        reply = json.loads(raw)
+        return reply["status"], join_sentences(reply.get("sentences") or [])
+    except (ValueError, KeyError, TypeError, AttributeError):
+        logging.warning("Answer model returned something that isn't the expected JSON: %r", (raw or "")[:300])
+        return "error", ""
+
+
+def _write_answer(contents, collection, query):
+    """(status, text, model, stray words). An answer with a word that doesn't belong is asked for once more (D-064).
+
+    `stray words` are those of the first answer, [] normally. If the second has some too, the one with fewer is
+    used: a word in both is most likely an ordinary one that isn't on the list.
+    """
+    raw, model = _generate(contents)
+    status, text = _read_reply(raw)
+    known = _keyword_index(collection).stems
+    stray = stray_words.find(text, known, query) if status == "answered" else []
+    if stray:
+        logging.warning("Words that don't belong in the answer, asking again: %s", stray)
+        try:
+            second, _ = _generate(contents)
+        except (errors.APIError, httpx.HTTPError):
+            logging.warning("Asking again failed; the first answer is used")
+        else:
+            new_status, new_text = _read_reply(second)
+            if new_status != "error" and len(stray_words.find(new_text, known, query)) < len(stray):
+                status, text = new_status, new_text
+    return status, text, model, stray
 
 
 # Placed right after the question, because the same rules inside SYSTEM_PROMPT weren't kept (D-060).
@@ -540,7 +570,9 @@ def _keyword_index(collection):
     key = (collection.name, collection.count())
     if key not in _keyword_cache:
         _keyword_cache.clear()
-        _keyword_cache[key] = KeywordIndex.from_collection(collection)
+        index = KeywordIndex.from_collection(collection)
+        index.stems = stray_words.known_stems(index.idf)  # every word in the reports, to spot ones that aren't (D-064)
+        _keyword_cache[key] = index
     return _keyword_cache[key]
 
 

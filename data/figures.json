@@ -676,7 +676,7 @@
       0.877
     ],
     "kind": "diagram",
-    "description": "This diagram shows Apollo 13's path around the Moon and back to Earth. The marked events are the start of the problem (55:55) and the midcourse correction (MCC) to free-return (61:30), both before the Moon; then, after passing behind the Moon, PC + 2 hr for a Pacific landing (79:28), midcourse correction MCC-5 for the entry corridor (105:18) and midcourse correction MCC-7 for the entry corridor (137:40). A solid line leads back to Earth. A dashed line also goes around the Moon, but it misses Earth.",
+    "description": "This diagram shows Apollo 13's path around the Moon and back to Earth. The marked events are the start of the problem (55:55) and the midcourse correction (MCC) to free-return (61:30), both before the Moon; then, after passing behind the Moon, an engine burn at PC + 2 hr (79:28) to move the landing point to the Pacific, midcourse correction MCC-5 for the entry corridor (105:18) and midcourse correction MCC-7 for the entry corridor (137:40). A solid line leads back to Earth. A dashed line also goes around the Moon, but it misses Earth.",
     "labels": [
       "Start of problem (55:55)",
       "MCC to free-return (61:30)",
@@ -687,7 +687,7 @@
     "described_by": "gemini-3.5-flash-lite",
     "reviewed": true,
     "gemini_description": "This diagram shows the translunar trajectory phase with labeled orbital maneuvers and events. The path begins near the Moon at 'Start of problem (55:55)', followed by 'MCC to free-return (61:30)', 'PC + 2 hr for Pacific landing (79:28)', 'MCC-5 for entry corridor (105:18)', and ends near the Earth at 'MCC-7 for entry corridor (137:40)'.",
-    "check": "**Corrected:** Gemini said the path begins near the Moon and left out the dashed line. MCC written out as midcourse correction, approved on 2026-12-27."
+    "check": "**Corrected:** Gemini said the path begins near the Moon and left out the dashed line. MCC written out as midcourse correction, and PC + 2 hr explained as an engine burn (page 202), both approved on 2026-12-27."
   },
   {
     "id": "apollo13-fig4-15",

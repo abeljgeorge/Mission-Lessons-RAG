@@ -526,3 +526,17 @@ Template:
 - Decision: the two descriptions now say "midcourse correction" next to MCC, MCC-5 and MCC-7. The list of labels stays exactly as printed. The two figures were embedded again.
 - Why: the report uses MCC for two things, Mission Control Center and midcourse correction. In 1 of 5 answers about the route (f20), the MCC in figure 4-14 was explained as Mission Control Center. Chapter 3 of the report calls the last one "a final midcourse correction (MCC-7)". After the change, 9 of 9 answers got it right.
 - Not chosen: a rule about MCC in the instructions (it belongs to two figures, not to every answer).
+
+## D-064. An answer with a word that doesn't belong is written again
+- Date: 2026-12-27 · Stage: 7 · Status: Decided.
+- Decision: `stray_words.py` checks each answer for words that are in neither the reports, the question nor `data/everyday_words.txt`. If it finds one, the app asks for the answer once more and uses the one with fewer such words. The warning goes to the app's log.
+- Why: twice, a good sentence had an unrelated word in it: "in Regents atmosphere" and "path around crystalline phases". It's rare, but a reader would stop trusting the answer.
+- Measured: it catches both slips. Of 556 saved answers it flagged 6, all with ordinary words that were then added to the list. Of 62 unrelated words picked by hand, it catches 61.
+- Limits: it can't catch a stray word that the reports also use, or one of three letters or fewer. If both tries have one, the reader still sees it. A flagged answer takes one more request and a few more seconds.
+- The cause isn't known. Google's guide for Gemini 3 advises against a temperature below 1.0, because of "unexpected behavior", and the app uses 0.2 (https://ai.google.dev/gemini-api/docs/interactions/gemini-3). That may be the cause, but at about 1 in 100 answers, proving it would take hundreds of requests, and changing it changes every answer.
+- Not chosen: changing the temperature now (see above; worth trying if the log shows it often); a second model call to check every answer (twice the requests); showing an error instead of the answer (most flagged words will be ordinary ones).
+
+## D-065. "PC + 2 hr" is explained in the description of figure 4-14
+- Date: 2026-12-27 · Stage: 7 · Status: Decided (owner approved 2026-12-27).
+- Decision: "PC + 2 hr for a Pacific landing (79:28)" became "an engine burn at PC + 2 hr (79:28) to move the landing point to the Pacific". The labels stay as printed. The figure was embedded again.
+- Why: 1 of 6 answers to a photo of the figure called it "a landing event at 79:28". Page 202 of the report describes the burn.
