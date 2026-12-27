@@ -15,6 +15,16 @@ Template:
 
 ---
 
+## 2026-12-27 · Old app name removed from the docs and the history
+
+- **Done:**
+  - The name of the earlier app this code came from was still in 8 lines of BUILD_LOG, BUILD_PLAN and DECISIONS, and in the message of the first commit. Those lines now say "old" or "RAG Policy Assistant".
+  - The git history was rewritten so that past versions don't have it either, and `main` on GitHub was replaced.
+- **Found:** it was never in the code of this repo, only in the docs.
+- **Tests:** all 429 objects in the rewritten history searched: name not found. Still 24 commits, with the same authors and dates; only the three documents differ. No code changed, so the question tests weren't run.
+- **Decisions:** D-070.
+- **Note:** every commit has a new id. A copy cloned before this has to be cloned again.
+
 ## 2026-12-27 · Stage 7: case study
 
 - **Done:**
@@ -186,7 +196,7 @@ Template:
 ## 2026-12-26 · Stage 6: photo questions (stage 6 done)
 
 - **Done:**
-  - Stage 5 committed and pushed (`820bf7f`).
+  - Stage 5 committed and pushed (`6fa115b`).
   - A photo can be added in the question box, with or without a question. `photos.py` finds the figure, `rag_system.answer_query(figure=...)` answers from its checked description and the report. The page shows both pictures side by side.
   - A typed follow-up stays on the figure. A picture that isn't one of the figures is declined and logged without the picture. A file that isn't a picture gets a message.
   - Photos are turned upright and saved again in memory without their metadata, such as the place they were taken.

@@ -575,3 +575,9 @@ Template:
 - Decision: in windows up to 1200 pixels wide, the question box has more space under it.
 - Why: Streamlit Community Cloud shows its own badges in the bottom right corner, and on a phone the red one covered part of the send button. It can't be seen when the app runs on our own computer.
 - Not chosen: hiding the badges (they belong to Streamlit's page around the app, which our styles can't reach).
+
+## D-070. The old app name is removed from the git history too
+- Date: 2026-12-27 · Stage: 7 · Status: Decided (owner asked for it).
+- Decision: the name of the earlier app is taken out of the three documents, all their past versions and the first commit's message. The history on GitHub is replaced. Only the wording of old entries changed, not what they decided.
+- Why: the repo is public, and the name has nothing to do with this project.
+- Not chosen: changing only the current documents (the name would still show in past versions and in the first commit).
