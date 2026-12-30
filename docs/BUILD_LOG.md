@@ -15,6 +15,17 @@ Template:
 
 ---
 
+## 2026-12-30 · After launch: "What is this?"
+
+- **Found:** the owner asked "what is this?" on the live app, meaning the app, and got an answer about seven unrelated figures that began "The excerpts describe". The limit for a close match is 0.35 and this question scores 0.348. In capitals it scores 0.358, which is why the log had it as declined. "What is this page?", "What is this for?", "What am I looking at?", "Explain this" and "What's going on here?" also got through.
+- **Done:** these, "How does this work?" and "How do I use this?" now get the reply about the app when no figure is on the screen (D-073).
+  - Under an answer that shows a figure, they are about that figure, photo or not. The first version gave the reply about the app there, and the owner asked for the figure to be explained.
+- **Tests:**
+  - `eval/check_about.py`: 123 of 123 for the reply about the app, and 35 of 35 for pointing at a figure.
+  - In the app: "what is this?" on the start screen gets the reply. Sent with a photo of figure 4-16 it still explains the figure, and so does "What is this for?" typed afterwards. Typed under an answer that shows the ground test photo (page 7), it explains that photo, and "What does this picture show?" explains the Mars path diagram. "What is the capital of France?" is still declined after that. An offered question is still answered with sources. The full question tests were not run again: none of them gets this reply.
+- **Also seen:** the check for stray words (D-064) flagged another ordinary word, "drove". Not changed.
+- **Decisions:** D-073.
+
 ## 2026-12-30 · After launch: questions about the app itself
 
 - **Done:**

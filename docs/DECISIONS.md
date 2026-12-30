@@ -592,5 +592,13 @@ Template:
 - Date: 2026-12-30 · Stage: 7 · Status: Decided (owner asked for it).
 - Decision: a question that is only about the app, such as "What is this chatbot about?" or "What's this about?", gets a fixed text with no citation. It isn't logged as unanswered. This is the one exception to "answers come only from the reports", and the text says nothing about the missions beyond their names, years and that they went wrong.
 - Why: visitors asked it and were told "I couldn't find that in the reports", which reads as if the app were broken. The product plan wants nobody to hit a dead end.
-- How it's recognised: the whole question has to match a short list of wordings. "This" counts as the app only when the reader isn't asking about a figure. "What is this?" alone is still declined, as before.
+- How it's recognised: the whole question has to match a short list of wordings. "This" counts as the app only when the reader isn't asking about a figure. "What is this?" alone is still declined, as before. *(Replaced by D-073.)*
 - Not chosen: letting Gemini write the reply (costs a request from the 500 a day, and could say something untrue about the app). Loosening the distance limit (unrelated questions would get through too).
+
+## D-073. "What is this?" is about the figure on the screen, or else about the app
+- Date: 2026-12-30 · Stage: 7 · Status: Decided. Replaces one point of D-072.
+- Decision: a question that says only "this" or "here", such as "What is this?", "Explain this" or "How does this work?", is about the figure on the screen: the one the reader's photo matched, or else the first one shown with the answer (the owner asked for this). With no figure on the screen it gets the reply about the app. A question that points at a figure in other words, such as "What does this picture show?" or "What's the part on the left?", works the same way under an answer that shows one.
+- Why: such a question names nothing to search for, yet some just pass the distance check (0.348 against a limit of 0.35) and get an answer about random figures.
+- After that, the figure stays the subject of typed follow-ups, as it does after a photo (D-059).
+- Known limit: if an answer shows two figures, the first one is explained.
+- Not chosen: treating every follow-up under a figure as being about it (most are about the mission, and the distance check would be skipped). A lower distance limit (it was set so that real questions aren't declined, and one question isn't a reason to move it).

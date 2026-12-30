@@ -14,6 +14,7 @@ import os
 
 import streamlit as st
 
+import about
 import photos
 import questions
 import ui
@@ -151,11 +152,13 @@ def mission_in_context(text):
 
 
 def figure_in_context(text):
-    """The figure the current answer is about, so "What is the part on the left?" can follow a photo."""
+    """The figure a typed question is about: the one from the reader's photo, so "What is the part on the left?"
+    can follow it, or the first one shown with the answer, if the question points at it: "What is this?" (D-073)."""
     current = st.session_state.current
     if not current or not current["answer"] or route_question(text)[0] != "all":
         return None
-    return current["answer"]["figure"]
+    shown = next((c for c in current["answer"]["citations"] if c.get("figure")), None)
+    return current["answer"]["figure"] or (shown if about.points_at_figure(text) else None)
 
 
 # asked: questions asked this session, so Surprise me and the follow-ups offer new ones.
