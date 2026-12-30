@@ -95,6 +95,11 @@ def surprise(asked):
     return random.choice([q for q in ALL if q.text not in asked] or ALL)
 
 
+def starters(asked):
+    """One question per mission, not asked yet if possible, and the one about both: for the reply about the app (D-072)."""
+    return [next((q for q in card["questions"] if q.text not in asked), card["questions"][0]) for card in CARDS] + [COMMON]
+
+
 def follow_ups(current, asked, vectors=None, embedding=None, mission=None, k=3):
     """The k questions to offer after an answer: the closest in meaning not asked yet (D-010).
 

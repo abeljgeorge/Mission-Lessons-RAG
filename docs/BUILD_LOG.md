@@ -15,6 +15,18 @@ Template:
 
 ---
 
+## 2026-12-30 · After launch: questions about the app itself
+
+- **Done:**
+  - The owner went through the unanswered questions logged so far: 11 rows, all from 2026-12-27, most of them our own tests. "What is this chatbot about", asked twice, should get a reply. The other declines are right.
+  - Questions about the app now get a fixed reply that says what it covers, where answers come from and how to ask (D-072). It's in the new `about.py`, checked before the search. Under it, the app offers one question per mission and the one about both.
+- **Found:** both questions were stopped by the distance check, before the answer model saw them, so a change to the instructions alone wouldn't have helped.
+- **Tests:**
+  - `eval/check_about.py` (new, no Gemini requests): 110 of 110. 15 wordings get the reply. 95 questions don't, among them all the test questions and all those the app offers.
+  - In the app, with Streamlit's test runner: the reply appears on the start screen and after an answer, with no Gemini request and nothing logged. An offered question is still answered with sources, and "What is the capital of France?" is still declined and logged.
+  - The question tests weren't run again: none of them gets the new reply, and nothing else in how they're answered changed.
+- **Decisions:** D-072.
+
 ## 2026-12-30 · After launch: the oxygen graph answer, tested
 
 - **Done:** tested the change from 2026-12-27 that names the figure in a photo question. It works and stays (D-071). Launch queue item 5 is closed, and with it the queue.

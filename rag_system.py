@@ -13,6 +13,7 @@ from google import genai
 from google.genai import errors
 from google.genai import types
 
+import about
 import stray_words
 from search import KeywordIndex, chunk_body, fuse, route_question
 from config import (
@@ -253,14 +254,18 @@ def answer_query(collection, query, trace=None, mission=None, search_text=None, 
     from a reader's photo (D-059): it's always the first excerpt. `on_wait` is called each time Gemini
     is busy and has to be asked again. If it stays busy, the error is raised (D-067). Returns a dict:
       answer     text shown to the reader, with citation markers [1], [2] ... in order
-      status     answered | not_in_reports | refused | weak_evidence | uncited | error
-      declined   True unless status is "answered"
+      status     answered | about_app | not_in_reports | refused | weak_evidence | uncited | error
+      declined   True unless status is "answered" or "about_app"
       citations  [{"n", "id", "report", "label", "page", "section", "text"}] for each marker
       model      the answer model used, or None if it wasn't called
       route, mission    which report(s) were searched
       query_embedding   the question's embedding, used to pick follow-up questions
     If `trace` is a list, one dict per step is appended to it, for "How this answer was found".
     """
+    if about.asks_about_app(query, figure):
+        return {"answer": about.MESSAGE, "status": "about_app", "declined": False, "citations": [], "model": None,
+                "route": "all", "mission": mission, "query_embedding": None}
+
     patience = Patience(on_wait)
     started = time.perf_counter()
     query_embedding = embed_texts([search_text or query], task_type="RETRIEVAL_QUERY", patience=patience)[0]

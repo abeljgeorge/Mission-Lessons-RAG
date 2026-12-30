@@ -112,6 +112,8 @@ def answer(text, mission=None, search_text=None, photo=None, figure=None, on_wai
         vectors = None
     follow = questions.follow_ups(text, st.session_state.asked, vectors, result.get("query_embedding"),
                                   mission=result.get("mission", mission))
+    if result.get("status") == "about_app":
+        follow = questions.starters(st.session_state.asked)
     return {"content": content, "citations": result.get("citations", []), "trace": trace,
             "mission": result.get("mission", mission), "follow_ups": follow, "figure": figure, "failed": failed}
 

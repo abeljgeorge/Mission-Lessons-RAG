@@ -587,3 +587,10 @@ Template:
 - Decision: when a photo is matched, the answer model gets "Question, asked while looking at Figure 4-19: Usable remaining oxygen" in place of just "Question".
 - Why: asked "How much was left at the end?" about one supply graph, 12 of 13 answers added the other supplies, because one passage on page 199 lists all three. With the figure named, 12 of 12 give only the supply shown, and a question that asks for a comparison still gets all three. The 20 image tests still pass.
 - Not chosen: a rule in the instructions for photo questions (tried: 4 of 4 answers still added the others). Leaving it as it was (the answers were true, but said more than was asked).
+
+## D-072. Questions about the app get a fixed reply
+- Date: 2026-12-30 · Stage: 7 · Status: Decided (owner asked for it).
+- Decision: a question that is only about the app, such as "What is this chatbot about?" or "What's this about?", gets a fixed text with no citation. It isn't logged as unanswered. This is the one exception to "answers come only from the reports", and the text says nothing about the missions beyond their names, years and that they went wrong.
+- Why: visitors asked it and were told "I couldn't find that in the reports", which reads as if the app were broken. The product plan wants nobody to hit a dead end.
+- How it's recognised: the whole question has to match a short list of wordings. "This" counts as the app only when the reader isn't asking about a figure. "What is this?" alone is still declined, as before.
+- Not chosen: letting Gemini write the reply (costs a request from the 500 a day, and could say something untrue about the app). Loosening the distance limit (unrelated questions would get through too).
