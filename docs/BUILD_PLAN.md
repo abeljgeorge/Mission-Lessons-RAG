@@ -192,7 +192,7 @@ Tasks:
 
 Tasks:
 
-- [ ] Clear the launch queue below.
+- [x] Clear the launch queue below. *(Last item closed on 2026-12-30.)*
 - [x] Run all 50 tests. Score search and answer separately. *(30 of 30 typed, 20 of 20 pictures, 0 invented facts.)*
 - [x] Record every miss with its cause (search, answer, page, figure) in [eval-results.md](eval-results.md).
 - [x] Fix, rerun, and record each round.
@@ -215,7 +215,7 @@ Everything that has to be fixed or checked before launch, most important first. 
 
 **Weak answers (true, but not the best answer)**
 
-- [ ] 5. t20 (misses the main reasons), t30 (doesn't say outright that no crash on the surface is reported), f06 (says "oxygen tanks"; the photo marks only tank 2's place), f20 (little on the route itself), i12 (asked about the oxygen graph, it adds water and power). *(t20, t30, f06 and f20 fixed. i12 is true, but still adds power and water in 6 of 8 answers, and once began with "The report does not refer to an end".)*
+- [x] 5. t20 (misses the main reasons), t30 (doesn't say outright that no crash on the surface is reported), f06 (says "oxygen tanks"; the photo marks only tank 2's place), f20 (little on the route itself), i12 (asked about the oxygen graph, it adds water and power). *(All fixed. i12 last, on 2026-12-30: the question now names the figure, and 12 of 12 answers about the three supply graphs give only the supply shown (D-071).)*
 
 **Before it goes online**
 

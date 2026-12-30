@@ -23,7 +23,7 @@
       ],
       "width": 900
     },
-    "answer": "The photo shows the service module against dark space with bay 4 open and damaged [1]. Labels mark fuel cells 1 and 3, the locations of oxygen tank 2, the oxygen panel, the hydrogen tank, and the damaged reflector and feeder horn of the high gain antenna [1]. Additional labels mark the command module and service module umbilical, reaction control system quads, access panel, environmental control system radiator, and scan antenna [1]. Photos taken by the crew later in the mission show the panel missing, the fuel cells on the shelf above the oxygen shelf tilted, and the high-gain antenna damaged [2].",
+    "answer": "The figure shows an inflight, black and white photograph of the service module against dark space, with bay 4 open and damaged [1]. Labels mark fuel cells 1 and 3, the locations of oxygen tank 2, the oxygen panel, the hydrogen tank, and the damaged reflector and feeder horn of the high-gain antenna [1]. The report notes that photographs taken by the crew show the missing panel covering bay 4, the fuel cells tilted, and the high-gain antenna damaged [2][3].",
     "status": "answered",
     "citations": [
       {
@@ -38,6 +38,13 @@
         "report": "apollo13",
         "page": 135,
         "section": "Chapter 4, part 3 (The-apollo 13 flight)",
+        "figure": null
+      },
+      {
+        "n": 3,
+        "report": "apollo13",
+        "page": 173,
+        "section": "Chapter 5, part 2 (Assessment of accident), Secondary effects of tank failure, finding 2",
         "figure": null
       }
     ],
@@ -127,7 +134,7 @@
       ],
       "width": 900
     },
-    "answer": "The black and white photograph shows the Apollo command and service module standing in a ground test, with the bay 4 panel removed so the inside of the bay can be seen [1]. White labels point to parts in and around the open bay, including fuel cells 1 and 3, oxygen tank 2, the oxygen panel, and a hydrogen tank [1]. Two oxygen tanks are mounted on a shelf in bay 4 of the service module [2].",
+    "answer": "The black and white photo shows the Apollo command and service module standing in a ground test with the bay 4 panel removed to reveal the inside of the bay [1]. The cone-shaped command module is on top, three people in hard hats stand at the bottom left, and white labels point to parts including fuel cells 1 and 3, oxygen tank 2, the oxygen panel, and a hydrogen tank [1]. Two oxygen tanks are mounted on a shelf in bay 4 of the service module [2].",
     "status": "answered",
     "citations": [
       {
@@ -237,7 +244,7 @@
       ],
       "width": 900
     },
-    "answer": "The photo shows a modified lithium hydroxide canister that the crew used to remove carbon dioxide [1]. Engineers devised this procedure to use command module (CM) lithium hydroxide canisters because the lunar module (LM) ones would have become ineffective from saturation [2].",
+    "answer": "The crew used the modified lithium hydroxide canister to remove carbon dioxide [1][2]. Engineers devised this procedure because the original lunar module (LM) cartridges would have become ineffective due to saturation at about 100 hours, allowing the use of command module (CM) canisters instead [2].",
     "status": "answered",
     "citations": [
       {
@@ -365,7 +372,7 @@
       ],
       "width": 1000
     },
-    "answer": "The actual trajectory passed Mars at 57 kilometers, which was an initial periapsis (lowest point of the orbit) of 57 kilometers [1][2]. Prior to Mars Orbit Insertion, the first periapse altitude was calculated to be as low as 110 kilometers [3]. At the time of Mars insertion, the spacecraft trajectory was approximately 170 kilometers lower than planned [4].",
+    "answer": "The actual path of the spacecraft passed Mars at 57 kilometers [1][2]. This lowest point of the orbit, called the periapsis, was judged too low for the vehicle to survive [2].",
     "status": "answered",
     "citations": [
       {
@@ -380,20 +387,6 @@
         "report": "mco",
         "page": 14,
         "section": "2. MCO mishap",
-        "figure": null
-      },
-      {
-        "n": 3,
-        "report": "mco",
-        "page": 13,
-        "section": "2. MCO mishap",
-        "figure": null
-      },
-      {
-        "n": 4,
-        "report": "mco",
-        "page": 7,
-        "section": "Executive summary",
         "figure": null
       }
     ],
@@ -508,7 +501,7 @@
       "tilt": 0.2,
       "seed": 501
     },
-    "answer": "The service module's bay 4 is damaged and its outer panel is missing [1][2][3][4][5]. The high-gain antenna is damaged, including its reflector and feeder horn [1][2][3][4][6][5]. Additionally, oxygen tank no. 2 lost pressure integrity and oxygen tank no. 1 developed a leak [2][4][5].",
+    "answer": "The photograph shows bay 4 open and damaged, as well as the damaged reflector and feeder horn of the high-gain antenna [1]. Other observations show the outer panel of bay 4 missing, the high-gain antenna damaged, and a leak in oxygen tank no. 1 [2][3].",
     "status": "answered",
     "citations": [
       {
@@ -528,29 +521,8 @@
       {
         "n": 3,
         "report": "apollo13",
-        "page": 190,
-        "section": "Chapter 5, part 3 (Supporting considerations), Mission events through accident, finding 31",
-        "figure": null
-      },
-      {
-        "n": 4,
-        "report": "apollo13",
         "page": 169,
         "section": "Chapter 5, part 1 (Introduction)",
-        "figure": null
-      },
-      {
-        "n": 5,
-        "report": "apollo13",
-        "page": 173,
-        "section": "Chapter 5, part 2 (Assessment of accident), Secondary effects of tank failure, finding 2",
-        "figure": null
-      },
-      {
-        "n": 6,
-        "report": "apollo13",
-        "page": 191,
-        "section": "Chapter 5, part 3 (Supporting considerations), Mission events through accident, finding 31",
         "figure": null
       }
     ],
@@ -653,7 +625,7 @@
       "tilt": 0.22,
       "seed": 502
     },
-    "answer": "The photograph shows the modified lithium hydroxide canister used by the crew to remove carbon dioxide, which is a tall box with rounded corners [1]. Clear plastic is taped over its top half with strips of tape, and a curved piece of stiff material arches over the top underneath the plastic [1]. Engineers devised the modification so command module canisters could be used in the lunar module, and the crew built it at 93 hours [2]. This modification caused the carbon dioxide partial pressure in the lunar module to drop rapidly from 7.5 millimeters of mercury to 0.1 millimeters of mercury [2].",
+    "answer": "The photo shows the modified lithium hydroxide (LiOH) canister used by the crew to remove carbon dioxide, which is a tall box with rounded corners having clear plastic taped over the top half with strips of tape and a curved piece of stiff material arching over the top under the plastic [1]. Engineers at the Manned Spacecraft Center devised a procedure and instructions for building this modified cartridge container using command module (CM) canisters and materials in the spacecraft [2].",
     "status": "answered",
     "citations": [
       {
@@ -764,7 +736,7 @@
       "tilt": 0.2,
       "seed": 503
     },
-    "answer": "Small errors were introduced into the trajectory estimate over the 9-month journey because angular momentum data was in English units instead of metric units [1]. The reported small forces velocity changes were low by a factor of 4.45 because the impulse bit data contained in the angular momentum desaturation file was delivered in pound-seconds rather than Newton-seconds [2]. Furthermore, incorrect modeling of thruster effects caused an undetected systematic error because the primary component of thrust during an angular momentum desaturation event was perpendicular to the flight path and line-of-sight [3].",
+    "answer": "Small errors were introduced into the trajectory estimate over the nine-month journey because angular momentum and impulse data was in English rather than metric units [1]. The small forces velocity changes reported for orbit determination solutions were low by a factor of 4.45 because the impulse bit data was delivered in lb-sec instead of the specified and expected units of Newton-sec [2]. Incorrect modeling of thruster effects meant a systematic error was present, resulting in the actual trajectory being lower than estimated by the navigators [3].",
     "status": "answered",
     "citations": [
       {
@@ -887,7 +859,7 @@
       ],
       "width": 750
     },
-    "answer": "The photo shows the Apollo command and service module standing in a ground test with the bay 4 panel removed so the inside of the bay can be seen [1]. White labels point to parts in and around the open bay, including fuel cells 1 and 3, oxygen tank 2, an oxygen panel, and a hydrogen tank [1]. The report states that two oxygen tanks are mounted on a shelf in bay 4 of the service module [2].",
+    "answer": "The photo shows the Apollo command and service module in a ground test with the bay 4 panel removed so the inside of the bay can be seen [1]. White labels point to parts in and around the open bay, including fuel cells 1 and 3, oxygen tank 2, an oxygen panel, and a hydrogen tank [1]. Two oxygen tanks are mounted on a shelf in bay 4 of the service module [2].",
     "status": "answered",
     "citations": [
       {
@@ -985,7 +957,7 @@
       ],
       "width": 700
     },
-    "answer": "The diagram shows two paths of the Mars Climate Orbiter approaching Mars, with the upper estimated trajectory passing at 226 kilometers and the lower actual trajectory passing at 57 kilometers [1]. Small arrows pointing down along both lines show velocity changes, and a thicker arrow on each line marks Trajectory Correction Maneuver-4 [1].",
+    "answer": "The figure shows a schematic diagram of two paths of the Mars Climate Orbiter approaching Mars [1]. The upper line is the estimated path passing Mars at 226 km, and the lower line is the actual path passing at 57 km [1]. Small arrows along both lines show velocity changes from small forces, which are larger on the actual path and drive it down relative to the ecliptic plane [1]. A thicker arrow on each line marks trajectory correction maneuver-4 [1].",
     "status": "answered",
     "citations": [
       {
@@ -1107,7 +1079,7 @@
       "blur": 6,
       "width": 1000
     },
-    "answer": "The modified carbon dioxide filter canister is made of clear plastic taped over the top half and a curved piece of stiff material arching underneath the plastic [1]. This container was built using materials available inside the spacecraft following instructions devised by engineers [2].",
+    "answer": "The modified lithium hydroxide canister features clear plastic taped over the top half with strips of tape and a curved piece of stiff material arching over the top underneath the plastic [1]. The report explains that this cartridge container was built using materials available in the spacecraft [2].",
     "status": "answered",
     "citations": [
       {
@@ -1242,7 +1214,7 @@
       "blur": 6,
       "width": 1000
     },
-    "answer": "The photograph shows the service module against dark space with bay 4 open and damaged [1]. Labels mark fuel cells 1 and 3, the locations of oxygen tank 2, the oxygen panel, the hydrogen tank, and the damaged reflector and feeder horn of the high gain antenna [1]. Additional labels indicate the umbilical, reaction control system quads, access panel, environmental control system radiator, and scan antenna [1]. Other sections of the report note that crew photographs show the missing panel, the tilted fuel cells, and the damaged high-gain antenna [2][3].",
+    "answer": "The photograph shows the service module against dark space with bay 4 open and damaged [1]. It features labels marking fuel cells 1 and 3, the locations of oxygen tank 2, the oxygen panel, the hydrogen tank, and the damaged parts of the high-gain antenna [1]. Other sections explain that the crew took these photographs after escaping oxygen removed the panel, tilted the fuel cells, and damaged the high-gain antenna [2][3].",
     "status": "answered",
     "citations": [
       {
@@ -1348,7 +1320,7 @@
       "tilt": 0.15,
       "seed": 504
     },
-    "answer": "When the lunar module (LM) was jettisoned, 28.53 pounds of usable remaining oxygen were left [1]. The report states that the approximate remaining margins at that time were 124 hours of oxygen, 5-1/2 hours of water, and 4-1/2 hours of electrical power [2].",
+    "answer": "At the lunar module (LM) jettison, 28.53 pounds of usable remaining oxygen were left [1].",
     "status": "answered",
     "citations": [
       {
@@ -1357,13 +1329,6 @@
         "page": 162,
         "section": "Figure 4-19: Usable remaining oxygen",
         "figure": "apollo13-fig4-19"
-      },
-      {
-        "n": 2,
-        "report": "apollo13",
-        "page": 199,
-        "section": "Chapter 5, part 3 (Supporting considerations), Mission events after accident, finding 45",
-        "figure": null
       }
     ],
     "retrieved_chunks": [
@@ -1470,7 +1435,7 @@
       ],
       "width": 800
     },
-    "answer": "The color photo shows the oxygen tank shelf inside the open bay of the service module, with a large bare metal sphere sitting through the shelf at left center and the bay around it lined with crumpled silver foil [1][2]. A dark, shiny metal dome shows at the bottom and the lower ends of the fuel cells show at the top [1]. The report identifies the sphere as oxygen tank no. 2 [1][2].",
+    "answer": "The color photo shows the oxygen tank shelf inside the open bay of the service module, featuring a large bare metal sphere at left center [1]. The surrounding bay is lined with crumpled silver foil, a dark, shiny metal dome appears at the bottom, and the lower ends of the fuel cells show at the top [1]. The report states that the sphere is oxygen tank no. 2, and another section notes that the figure shows the oxygen tank shelf with oxygen tank no. 2 at left center [1][2].",
     "status": "answered",
     "citations": [
       {
@@ -1569,7 +1534,7 @@
       "blur": 1.5,
       "width": 900
     },
-    "answer": "The lunar module (LM) was jettisoned at 141:30 ground elapsed time [1][2].",
+    "answer": "The lunar module (LM) was jettisoned at ground elapsed time 141:30 [1][2].",
     "status": "answered",
     "citations": [
       {

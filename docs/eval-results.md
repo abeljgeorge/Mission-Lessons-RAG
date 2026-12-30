@@ -2,7 +2,7 @@
 
 How well the Mission Lessons Assistant answers, tested on 50 questions before launch. The questions and pass bars come from the [product plan](product-plan.md).
 
-**Result: every pass bar is met.** The scored run is from 27 December 2026. Later that day the app was changed to handle a busy Gemini better and to match photos faster. The 50 tests were then run once more, with the same result.
+**Result: every pass bar is met.** The scored run is from 27 December 2026. Later that day the app was changed to handle a busy Gemini better and to match photos faster. The 50 tests were then run once more, with the same result. On 30 December, after a change to photo questions (D-071), the 20 pictures were tested again: 20 of 20.
 
 | Measure | Bar | Result |
 | --- | --- | --- |
@@ -127,6 +127,7 @@ Scores of the 30 typed questions over time:
 | f20 | Read "MCC" as Mission Control Center instead of midcourse correction | Figure description | The descriptions spell it out (D-063) |
 | Phone photo of figure 4-14 | Called an engine burn "a landing event" | Figure description | Clearer wording (D-065) |
 | t30, figure 4-14 | An unrelated word in a sentence, seen twice | Answer: cause unknown | The app checks for such words and asks again (D-064) |
+| i12 | Gave the oxygen left, but often added the water and power left. True, but more than was asked | Answer: one passage lists all three | The question names the figure (D-071) |
 | t11, t12, i08 | No answer at first, on 27 December | Gemini was overloaded | They passed when asked again. Readers now get a clear message and a Try again button (D-067) |
 
 Two answers in the first run also cited a wrong page (t19 and t20), because they used the wrong passage. No later run did.
@@ -138,7 +139,6 @@ Two answers in the first run also cited a wrong page (t19 and t20), because they
 - **Answers vary.** The same question gets slightly different wording each time. The mistakes fixed on 26 and 27 December were asked at least 5 times afterwards (`eval/repeat.py`), but a rare mistake can still come up.
 - **Most test pictures are made by code.** The 14 pictures of figures are pages tilted, cropped or blurred by a script. The 8 real photos show a laptop screen, and no printed copy was tried.
 - **Only chapters 4 and 5 of the Apollo 13 report are searchable**, plus its two photos of the service module.
-- **One answer often says more than was asked.** Asked how much oxygen was left (i12), the app gives the right amount and often adds the water and power left.
 
 ## Run the tests
 

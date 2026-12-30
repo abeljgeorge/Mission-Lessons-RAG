@@ -15,6 +15,34 @@ Template:
 
 ---
 
+## 2026-12-30 · After launch: the oxygen graph answer, tested
+
+- **Done:** tested the change from 2026-12-27 that names the figure in a photo question. It works and stays (D-071). Launch queue item 5 is closed, and with it the queue.
+- **Tests:**
+
+  | Test | Result |
+  | --- | --- |
+  | Photos of the three supply graphs, "How much was left at the end?" | 12 of 12 give only the supply shown: oxygen 6, water 3, power 3. Before: 1 of 13 |
+  | Oxygen graph, "How does this compare with the water and power that were left?" | 3 of 3 give all three |
+  | 20 image tests | 20 of 20: 14 matched, 6 declined, right page cited 14 of 14, 0 invented facts |
+
+  The new image results are in `eval/results_images.json`. The photos of the water and power graphs were made with `tools/make_test_photos.py` and aren't in the test set. The typed questions weren't run again, because the change only affects questions about a photo.
+- **Found:**
+  - The check for stray words (D-064) flagged "fell", an ordinary word, in one comparison answer. Asking again failed, so the first answer was used, and it was right. A false alarm costs one extra Gemini answer. Not changed.
+  - Gemini was briefly overloaded 5 times. The retries handled it.
+- **Decisions:** D-071.
+- **Next:** the owner adds the project to the portfolio.
+
+## 2026-12-27 · After launch: the oxygen graph answer
+
+- **Done:**
+  - Measured the problem on photos of all three supply graphs, asking "How much was left at the end?". 12 of 13 answers added the other supplies. The cause is one passage on page 199 that lists all three together.
+  - First try, a rule in the instructions for photo questions: no better, 4 of 4 answers still added them. Taken out.
+  - Second try: the question now names the figure, "Question, asked while looking at Figure 4-19: Usable remaining oxygen". The typed questions that name the supply (f23 to f25) don't have the problem. Not tested that day: the daily limit was reached.
+- **Found: the free limit is 500 answers a day** (`GenerateRequestsPerDayPerProjectPerModel-FreeTier`). The day's test runs used it up at about 21:00 IST. The live app shares it, so until about 13:30 IST on 2026-12-28 it tells visitors that the daily limit is reached. DEPLOY.md said 1,000, which is the limit for embeddings; corrected.
+- **Decisions:** none that day.
+- **Next**, after the reset, about 45 answers: the three graphs (6, 3 and 3 times), a question that asks for a comparison, and the 20 image tests. If they pass, commit and push.
+
 ## 2026-12-27 · Old app name removed from the docs and the history
 
 - **Done:**

@@ -291,9 +291,12 @@ def answer_query(collection, query, trace=None, mission=None, search_text=None, 
         for n, h in enumerate(hits, 1)
     )
     note = _both_missions_note(hits) if found["route"] == "both" else ""
+    asked = "Question"
     if figure:
         note += FIGURE_NOTE
-    contents = f"{excerpts}\n{note}\nQuestion: {query}\n{LAST_CHECKS}"
+        # "How much was left?" next to the oxygen graph means oxygen, not every supply on the page.
+        asked += f", asked while looking at {hits[0]['section']}"
+    contents = f"{excerpts}\n{note}\n{asked}: {query}\n{LAST_CHECKS}"
 
     started = time.perf_counter()
     status, text, model, stray = _write_answer(contents, collection, query, patience)

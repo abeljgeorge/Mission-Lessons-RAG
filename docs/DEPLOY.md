@@ -66,7 +66,7 @@ Read what you copy from the log before sharing it, and leave out keys and addres
 ## Good to know
 
 - **Anyone can open it.** An app from a public repo is public. To limit it, go to **Settings**, **Sharing**.
-- **All visitors share your free Gemini limits:** about 15 answers a minute, and 1,000 new questions a day. After that, visitors see a message to come back the next day.
+- **All visitors share your free Gemini limits:** about 15 answers a minute and 500 a day. After that, visitors see a message to come back the next day. The count starts again at about 13:30 Indian time. **Test runs on your computer use the same 500**, so a long test run can stop the live app for the rest of the day.
 - **It sleeps after 12 hours without visitors.** Anyone can wake it with **Yes, get this app back up!**
 - **It updates by itself.** A push to `main` changes the live app, usually within minutes.
 

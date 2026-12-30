@@ -581,3 +581,9 @@ Template:
 - Decision: the name of the earlier app is taken out of the three documents, all their past versions and the first commit's message. The history on GitHub is replaced. Only the wording of old entries changed, not what they decided.
 - Why: the repo is public, and the name has nothing to do with this project.
 - Not chosen: changing only the current documents (the name would still show in past versions and in the first commit).
+
+## D-071. A question about a photo names the figure
+- Date: 2026-12-30 · Stage: 7 · Status: Decided.
+- Decision: when a photo is matched, the answer model gets "Question, asked while looking at Figure 4-19: Usable remaining oxygen" in place of just "Question".
+- Why: asked "How much was left at the end?" about one supply graph, 12 of 13 answers added the other supplies, because one passage on page 199 lists all three. With the figure named, 12 of 12 give only the supply shown, and a question that asks for a comparison still gets all three. The 20 image tests still pass.
+- Not chosen: a rule in the instructions for photo questions (tried: 4 of 4 answers still added the others). Leaving it as it was (the answers were true, but said more than was asked).
